@@ -32,7 +32,7 @@ export default function Contact() {
       icon: Phone,
       label: t.contact.phone,
       value: contactInfo.phone,
-      href: `https://wa.me/${contactInfo.whatsapp}`,
+      href: `tel:${contactInfo.phoneRaw}`,
     },
     {
       icon: Mail,
@@ -50,7 +50,7 @@ export default function Contact() {
       icon: MapPin,
       label: t.contact.address,
       value: contactInfo.address,
-      href: null,
+      href: `https://maps.google.com/maps/search/?api=1&query=Marrakesh+Derb+Tizougarine+rue+Dar+El+Bacha+40030+Marrakech+Morocco`,
     },
   ];
 
@@ -67,17 +67,16 @@ export default function Contact() {
             {t.contact.getInTouch}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            {t.contact.bookAdventure}
+            Book Your Private Desert Tour or Group Adventure in Marrakech
           </h2>
           <p className="text-lg text-sand-300 max-w-2xl mx-auto">
-            {t.contact.intro}
+            Contact our team to customize your perfect Marrakech desert experience
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <div className="space-y-4">
             {contactCards.map((card, i) => {
-              const isEmailCard = card.label === t.contact.email;
               const content = (
                 <div className="flex items-center gap-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-all duration-300 hover:-translate-y-0.5">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-500/20 flex-shrink-0">
@@ -87,26 +86,17 @@ export default function Contact() {
                     <p className="text-xs text-sand-400 uppercase tracking-wide mb-1">
                       {card.label}
                     </p>
-                    {isEmailCard ? (
-                      <a
-                        href={card.href ?? undefined}
-                        className="text-white font-medium underline decoration-terracotta-400/80 underline-offset-4 break-all"
-                      >
-                        {card.value}
-                      </a>
-                    ) : (
-                      <p className="text-white font-medium">{card.value}</p>
-                    )}
+                    <p className="text-white font-medium">{card.value}</p>
                   </div>
                 </div>
               );
-              return card.href && !isEmailCard ? (
+              return card.href ? (
                 <a
                   key={i}
                   href={card.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
+                  target={card.href.startsWith("tel:") || card.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={card.href.startsWith("tel:") || card.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  className="block hover:opacity-75 transition-opacity"
                 >
                   {content}
                 </a>

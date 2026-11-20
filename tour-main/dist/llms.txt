@@ -1,0 +1,115 @@
+# llms.txt - AI Bot Information File
+# This file helps AI crawlers understand your website's purpose and entity
+
+## Website Purpose
+One Land, Many Stories trip is an authentic tour operator and travel agency based in Marrakech, Morocco. We specialize in providing high-quality, personalized desert tours, mountain adventures, and cultural experiences throughout Morocco.
+
+## Business Information
+- **Business Name**: One Land, Many Stories trip
+- **Location**: Marrakech, Morocco
+- **Address**: Derb Tizougarine rue Dar El Bacha, Marrakesh 40030, Morocco
+- **Email**: onelandmanystoriestrip@gmail.com
+- **Phone**: +212 667-855132
+- **Website**: one-land-many-stories-trip.com
+
+## Services Offered
+
+### Tour Types
+1. **Desert Adventures**: Sahara desert trips, Agafay desert tours, camel rides, overnight desert camps
+2. **Mountain & Nature Tours**: Atlas Mountains hikes, Berber village tours, waterfalls, natural hot springs
+3. **City & Culture Tours**: Marrakech medina tours, cultural experiences, historical sites, local markets
+4. **Multi-Day Desert Trips**: Extended desert expeditions combining multiple destinations and experiences
+
+### Tour Formats
+- **Private Tours**: Customized, personalized experiences for individuals and small groups
+- **Group Tours**: Shared adventure tours with other travelers
+- **Custom Itineraries**: Tailored experiences based on client preferences and interests
+
+### Key Offerings
+- Expert local guides fluent in multiple languages (English, French, Arabic, Spanish, Italian)
+- Hotel pickups and drop-offs
+- Authentic cultural experiences and interactions with local Berber communities
+- Photography opportunities in stunning desert and mountain landscapes
+- Comfortable transportation and accommodations
+- Traditional Moroccan meals and hospitality
+
+## Tour Destinations
+- Marrakech (base city)
+- Agafay Desert
+- Sahara Desert
+- Atlas Mountains
+- Berber villages
+- Morocco High Atlas
+- Coastal destinations
+- Cultural heritage sites
+
+## Target Audience
+- International travelers seeking authentic Moroccan experiences
+- Adventure enthusiasts interested in desert tourism
+- Cultural tourists wanting to understand local Berber and Arab traditions
+- Families looking for guided Morocco vacations
+- Small groups and corporate teams seeking team-building tours
+- Photographers and nature enthusiasts
+
+## Languages Supported
+- English
+- French
+- Arabic
+- Spanish
+- Italian
+
+## Keywords
+- Marrakech tours
+- Desert tours
+- Private tours
+- Group tours
+- Desert adventures
+- Mountain hikes
+- Sahara desert
+- Berber villages
+- Morocco travel
+- Tour operator
+- Travel agency
+- Authentic tours
+- Cultural experiences
+- Adventure tours
+- Camel rides
+
+## Technology Stack
+- React-based frontend
+- Vite development environment
+- TypeScript for type safety
+- Responsive design
+- Mobile-optimized
+- SEO-optimized with JSON-LD structured data
+
+## Contact Methods
+- **WhatsApp**: Direct messaging for inquiries and bookings
+- **Email**: onelandmanystoriestrip@gmail.com
+- **Website Contact Form**: Available on our website
+
+## Social Media
+- Facebook: facebook.com/onelandmanystories
+- Instagram: instagram.com/onelandmanystories
+- YouTube: youtube.com/@onelandmanystories
+
+## Structured Data
+The website uses schema.org JSON-LD for:
+- LocalBusiness
+- FAQPage
+- Geo-location information
+
+## Unique Value Proposition
+One Land, Many Stories trip stands out by offering:
+- Authentic experiences with local guides who have deep knowledge of Moroccan culture
+- Flexibility in tour customization (private vs. group options)
+- Combination of adventure, culture, and relaxation
+- Professional, reliable service with focus on customer satisfaction
+- Multi-language support for international tourists
+- Competitive pricing for private and group tours
+
+## Copyright and Legal
+© 2024 One Land, Many Stories trip. All rights reserved.
+
+---
+Generated for AI bot optimization and web crawler understanding.

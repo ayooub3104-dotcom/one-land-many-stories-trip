@@ -1,15 +1,10 @@
-import { Award, Users, MapPinned, Clock } from "lucide-react";
+import { Award, Users, Clock } from "lucide-react";
 import { useLanguage } from "../i18n";
 
 export default function About() {
   const { t } = useLanguage();
 
   const features = [
-    {
-      icon: MapPinned,
-      title: t.about.features.localGuides,
-      description: t.about.features.localGuidesText,
-    },
     {
       icon: Users,
       title: t.about.features.groups,
@@ -35,14 +30,14 @@ export default function About() {
             {t.about.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sand-900 mb-6">
-            {t.about.heading}
+            Why Choose Our Private & Group Marrakech Tours
           </h2>
           <p className="text-lg text-sand-700 max-w-3xl mx-auto leading-relaxed">
-            {t.about.description}
+            Experience authentic desert adventures in Marrakech with expert local guides offering personalized private tours and group desert trips
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, i) => (
             <div
               key={i}

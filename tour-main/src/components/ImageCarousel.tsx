@@ -27,6 +27,10 @@ export default function ImageCarousel({
   const nextSlide = () => goTo(currentIndex + 1);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("a, button, input, textarea, select")) {
+      return;
+    }
+
     event.preventDefault();
     event.stopPropagation();
     startXRef.current = event.clientX;

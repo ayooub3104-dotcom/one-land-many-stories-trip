@@ -23,9 +23,13 @@ export interface Tour {
   inclusions: string;
   groupPrice: string;
   privatePrice: string;
+  currency?: string;
+  groupPriceLabel?: string;
+  privatePriceLabel?: string;
   pickUpTime: string;
   duration: string;
   image: string;
+  mapEmbedUrl?: string;
   highlights: string[];
   options?: TourOption[];
 }
@@ -34,10 +38,16 @@ export const contactInfo = {
   phone: "+212 667-855132",
   phoneRaw: "+212667855132",
   whatsapp: "212667855132",
-  website: "www.onelandmanystoriestrip.com",
+  website: "one-land-many-stories-trip.com",
   email: "onelandmanystoriestrip@gmail.com",
   address: "Marrakesh Derb Tizougarine rue Dar El Bacha, 40030",
 };
+
+export function getTourWhatsAppLink(tour: Pick<Tour, "name" | "duration" | "groupPrice">) {
+  const price = tour.groupPrice ? ` Price from ${tour.groupPrice}.` : "";
+  const message = `Hello! I'm interested in the tour: ${tour.name} (${tour.duration}).${price} Can you send me more information?`;
+  return `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(message)}`;
+}
 
 export const categories: TourCategory[] = [
   "Desert Adventures",
@@ -47,6 +57,77 @@ export const categories: TourCategory[] = [
 ];
 
 const baseTours: Tour[] = [
+  {
+    id: "ultimate-11-day-moroccan-discovery",
+    name: "From North to South: 11-Day Moroccan Discovery",
+    category: "Multi-Day Desert Trips",
+    shortDescription:
+      "A private journey from Tangier through Chefchaouen, Fes, the Sahara, Ait Ben Haddou, and Marrakech.",
+    description:
+      "Travel from Tangier's Mediterranean charm to the golden dunes of the Sahara and the vibrant streets of Marrakech. Discover Morocco at a beautifully considered pace, with private transport, local guides, a camel trek, and two nights around Merzouga.",
+    inclusions: "Private transport + driver-guide + accommodation",
+    groupPrice: "1500 €",
+    privatePrice: "1500 €",
+    pickUpTime: "Tangier",
+    duration: "11 Days / 10 Nights",
+    image: "/Desert Merzouga 6.jpg",
+    highlights: [
+      "Chefchaouen and Akchour Waterfalls",
+      "Fes medina and Marrakech souks",
+      "Two nights in Merzouga with camel trekking",
+      "Ait Ben Haddou and the High Atlas",
+    ],
+  },
+  {
+    id: "casablanca-morocco-journey",
+    name: "10-Day Moroccan Journey – Begin and End in Casablanca 🌞",
+    category: "Multi-Day Desert Trips",
+    shortDescription:
+      "A private journey starting and ending in Casablanca, through Chefchaouen, Fes, the Sahara, Todra Gorges, Ait Ben Haddou and Marrakech.",
+    description:
+      "Travel from Casablanca through Morocco's blue mountain towns, imperial medinas, Sahara dunes, dramatic gorges, and Marrakech before returning to Casablanca.",
+    inclusions: "Transportation + guide + hotel, riad & camp accommodation",
+    groupPrice: "800 €",
+    privatePrice: "1800 €",
+    pickUpTime: "Casablanca",
+    duration: "10 Days / 9 Nights",
+    image: "/Casablanca 1.png",
+    mapEmbedUrl:
+      "https://maps.google.com/maps/d/embed?mid=1efZQbk4SW9PkskSyr5d7Kq2Egveg4FE&ehbc=2E312F",
+    highlights: [
+      "Casablanca landmarks: Hassan II Mosque and a warm welcome at the gateway to Morocco",
+      "Chefchaouen and Akchour Waterfalls in the Rif Mountains",
+      "Fes medina, Al Quaraouiyine University, souks and artisan workshops",
+      "Sahara camel trek, Berber drum party and solar-powered luxury camp",
+      "Todra Gorges and the High Atlas crossing via Tizi n'Tichka Pass",
+      "Ait Ben Haddou, Marrakech gardens, palaces and traditional souks",
+    ],
+  },
+  {
+    id: "fes-desert-marrakech-10-nights",
+    name: "Explore Morocco in 10 Nights – Fes, Desert & Marrakech",
+    category: "Multi-Day Desert Trips",
+    shortDescription:
+      "A private journey from Fes through Chefchaouen, the Sahara, Dadès Gorges, Ait Ben Haddou, and Marrakech.",
+    description:
+      "Discover Morocco from the blue streets of Chefchaouen and the ancient medina of Fes to the Sahara, Dadès Gorges, Ait Ben Haddou, and Marrakech.",
+    inclusions: "Transportation + guide + hotel, riad & camp accommodation",
+    groupPrice: "1500 €",
+    privatePrice: "2000 €",
+    pickUpTime: "Fes",
+    duration: "11 Days / 10 Nights",
+    image: "/Fes Tours 1.png",
+    mapEmbedUrl:
+      "https://maps.google.com/maps/d/embed?mid=1PVEgup3feetdScwDWNCaI-HwNETWhGY&ehbc=2E312F",
+    highlights: [
+      "Imperial Cities: Fes medina and Marrakech's souks",
+      "Blue Pearl: Chefchaouen and Akchour Waterfalls",
+      "Sahara Experience: camel trekking and two desert nights",
+      "UNESCO Sites: Ait Ben Haddou and ancient medinas",
+      "Dramatic Landscapes: High Atlas, Todra and Dades Gorges",
+      "Gardens, hammams and traditional Moroccan crafts",
+    ],
+  },
   {
     id: "agafay-desert",
     name: "Agafay Desert",
@@ -195,7 +276,7 @@ const baseTours: Tour[] = [
     description:
       "Experience the magic of a sunrise hot air balloon flight over the Palmeraie plains and traditional Berber villages. Take in breathtaking panoramic views of the Atlas Mountains as the golden light washes over the landscape. After landing, enjoy a traditional Berber breakfast in the heart of the countryside.",
     inclusions: "Transportation + balloon + breakfast",
-    groupPrice: "130 €",
+    groupPrice: "75 €",
     privatePrice: "285 €",
     pickUpTime: "5:00 AM",
     duration: "Half day",
@@ -216,7 +297,7 @@ const baseTours: Tour[] = [
       "Day trip with a 3-hour scenic drive, guided hike along 110-meter cascades, wild monkey spotting, optional boat ride, and lunch views.",
     description:
       "Journey through the Moroccan countryside on a 3-hour scenic drive to the magnificent Ouzoud Waterfalls, the highest cascades in North Africa at 110 meters. Take a guided hike along the falls, spot wild Barbary macaque monkeys in their natural habitat, enjoy an optional boat ride to the base of the falls, and savor lunch with stunning waterfall views.",
-    inclusions: "Transportation + guide + boat",
+    inclusions: "Transportation",
     groupPrice: "20 €",
     privatePrice: "155 €",
     pickUpTime: "8:00 AM",
@@ -408,6 +489,31 @@ const baseTours: Tour[] = [
       "Overnight desert camp under the stars",
     ],
   },
+  {
+    id: "private-local-guide-marrakech",
+    name: "Private Local Expert Guide in Marrakech",
+    category: "City & Culture",
+    shortDescription:
+      "Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.",
+    description:
+      "Discover Marrakech with a private local expert guide who was born and raised in the city. Explore the medina, souks, history, culture, and food with a flexible itinerary tailored to you. Choose a half-day or full-day experience, focused entirely on Marrakech.",
+    inclusions: "Private local guide in Marrakech",
+    groupPrice: "60 €",
+    privatePrice: "120 €",
+    currency: "€",
+    groupPriceLabel: "Half Day",
+    privatePriceLabel: "Full Day",
+    pickUpTime: "Marrakech",
+    duration: "Half Day / Full Day",
+    image: "/local-guide.jpg",
+    highlights: [
+      "Local expert guide, born and raised in Marrakech",
+      "Multilingual guide: English, French, Spanish, Arabic, and more",
+      "In-depth knowledge of the medina, souks, history, culture, and food",
+      "Flexible half-day or full-day itinerary",
+      "Marrakech only, with no multi-day trips or other cities",
+    ],
+  },
 ];
 
 const categoryLabels: Record<LanguageCode, Record<TourCategory, string>> = {
@@ -444,8 +550,65 @@ const categoryLabels: Record<LanguageCode, Record<TourCategory, string>> = {
 };
 
 const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
-  en: {},
+  en: {
+    "private-local-guide-marrakech": {
+      name: "Private Local Expert Guide in Marrakech",
+      shortDescription:
+        "Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.",
+      description:
+        "Discover Marrakech with a private local expert guide who was born and raised in the city. Explore the medina, souks, history, culture, and food with a flexible itinerary tailored to you. Choose a half-day or full-day experience, focused entirely on Marrakech.",
+      inclusions: "Private local guide in Marrakech",
+      groupPriceLabel: "Half Day",
+      privatePriceLabel: "Full Day",
+      pickUpTime: "Marrakech",
+      duration: "Half Day / Full Day",
+      highlights: [
+        "Local expert guide, born and raised in Marrakech",
+        "Multilingual guide: English, French, Spanish, Arabic, and more",
+        "In-depth knowledge of the medina, souks, history, culture, and food",
+        "Flexible half-day or full-day itinerary",
+        "Marrakech only, with no multi-day trips or other cities",
+      ],
+    },
+    "fes-desert-marrakech-10-nights": {
+      name: "Explore Morocco in 10 Nights – Fes, Desert & Marrakech",
+      shortDescription: "A private journey from Fes through Chefchaouen, the Sahara, Dadès Gorges, Ait Ben Haddou, and Marrakech.",
+      description: "Discover Morocco from the blue streets of Chefchaouen and the ancient medina of Fes to the Sahara, Dadès Gorges, Ait Ben Haddou, and Marrakech.",
+      inclusions: "Transportation + guide + hotel, riad & camp accommodation",
+      pickUpTime: "Fes",
+      duration: "11 Days / 10 Nights",
+      highlights: ["Imperial Cities: Fes medina and Marrakech's souks", "Blue Pearl: Chefchaouen and Akchour Waterfalls", "Sahara Experience: camel trekking and two desert nights", "UNESCO Sites: Ait Ben Haddou and ancient medinas", "Dramatic Landscapes: High Atlas, Todra and Dades Gorges", "Gardens, hammams and traditional Moroccan crafts"],
+    },
+    "casablanca-morocco-journey": {
+      name: "10-Day Moroccan Journey – Begin and End in Casablanca 🌞",
+      shortDescription: "A private journey starting and ending in Casablanca, through Chefchaouen, Fes, the Sahara, Todra Gorges, Ait Ben Haddou and Marrakech.",
+      description: "Travel from Casablanca through Morocco's blue mountain towns, imperial medinas, Sahara dunes, dramatic gorges, and Marrakech before returning to Casablanca.",
+      inclusions: "Transportation + guide + hotel, riad & camp accommodation",
+      pickUpTime: "Casablanca",
+      duration: "10 Days / 9 Nights",
+      highlights: ["Casablanca landmarks and the Hassan II Mosque", "Chefchaouen and Akchour Waterfalls", "Fes medina, souks and artisan workshops", "Sahara camel trek and luxury desert camp", "Todra Gorges and the High Atlas", "Ait Ben Haddou and Marrakech gardens"],
+    },
+  },
   fr: {
+    "private-local-guide-marrakech": {
+      name: "Guide local privé expert à Marrakech",
+      shortDescription:
+        "Explorez Marrakech avec un guide local né et élevé dans la ville, qui parle plusieurs langues et la connaît parfaitement. Profitez d'une expérience sur mesure, de la médina et des souks aux lieux cachés hors des sentiers battus.",
+      description:
+        "Découvrez Marrakech avec un guide local privé, expert, né et élevé dans la ville. Explorez la médina, les souks, l'histoire, la culture et la gastronomie grâce à un itinéraire flexible adapté à vos envies. Choisissez une demi-journée ou une journée complète, entièrement consacrée à Marrakech.",
+      inclusions: "Guide local privé à Marrakech",
+      groupPriceLabel: "Demi-journée",
+      privatePriceLabel: "Journée complète",
+      pickUpTime: "Marrakech",
+      duration: "Demi-journée / Journée complète",
+      highlights: [
+        "Guide local expert, né et élevé à Marrakech",
+        "Guide multilingue : anglais, français, espagnol, arabe et plus",
+        "Connaissance approfondie de la médina, des souks, de l'histoire, de la culture et de la gastronomie",
+        "Itinéraire flexible d'une demi-journée ou d'une journée complète",
+        "Marrakech uniquement, sans circuit de plusieurs jours ni autre ville",
+      ],
+    },
     "agafay-desert": {
       name: "Désert d'Agafay",
       shortDescription: "Choisissez un forfait désert avec quad, chameau, accès piscine ou expériences dîner.",
@@ -643,8 +806,61 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Nuit en camp désertique sous les étoiles",
       ],
     },
+    "ultimate-11-day-moroccan-discovery": {
+      name: "Du Nord au Sud : l'ultime découverte du Maroc en 11 jours",
+      shortDescription:
+        "Un voyage privé de Tanger à Marrakech, en passant par Chefchaouen, Fès, le Sahara et Aït Ben Haddou.",
+      description:
+        "De la douceur méditerranéenne de Tanger aux dunes dorées du Sahara et aux rues animées de Marrakech, découvrez le Maroc à un rythme soigneusement pensé, avec transport privé, guides locaux, trek à dos de chameau et deux nuits près de Merzouga.",
+      inclusions: "Transport privé + chauffeur-guide + hébergement",
+      pickUpTime: "Tanger",
+      duration: "11 jours / 10 nuits",
+      highlights: [
+        "Chefchaouen et les cascades d'Akchour",
+        "La médina de Fès et les souks de Marrakech",
+        "Deux nuits à Merzouga avec trek à dos de chameau",
+        "Aït Ben Haddou et le Haut Atlas",
+      ],
+    },
+    "fes-desert-marrakech-10-nights": {
+      name: "Explorez le Maroc en 10 nuits – Fès, désert et Marrakech",
+      shortDescription: "Un voyage privé de Fès à Marrakech, à travers Chefchaouen, le Sahara, les gorges du Dadès et Aït Ben Haddou.",
+      description: "Découvrez le Maroc des ruelles bleues de Chefchaouen et de l'ancienne médina de Fès jusqu'au Sahara, aux gorges du Dadès, à Aït Ben Haddou et à Marrakech.",
+      inclusions: "Transport + guide + hôtels, riad et campement",
+      pickUpTime: "Fès",
+      duration: "11 jours / 10 nuits",
+      highlights: ["Villes impériales : médina de Fès et souks de Marrakech", "Perle bleue : Chefchaouen et cascades d'Akchour", "Expérience saharienne : trek à dos de chameau et deux nuits dans le désert", "Sites UNESCO : Aït Ben Haddou et médinas historiques", "Paysages grandioses : Haut Atlas, gorges du Todra et du Dadès", "Jardins, hammams traditionnels et artisanat marocain"],
+    },
+    "casablanca-morocco-journey": {
+      name: "Voyage marocain de 10 jours – Départ et arrivée à Casablanca 🌞",
+      shortDescription: "Un voyage privé au départ et à l'arrivée de Casablanca, entre Chefchaouen, Fès, le Sahara, les gorges du Todra, Aït Ben Haddou et Marrakech.",
+      description: "De Casablanca aux villes bleues des montagnes, aux médinas impériales, aux dunes du Sahara, aux gorges grandioses et à Marrakech, avant de retrouver Casablanca.",
+      inclusions: "Transport + guide + hôtels, riad et campement",
+      pickUpTime: "Casablanca",
+      duration: "10 jours / 9 nuits",
+      highlights: ["Casablanca et la mosquée Hassan II", "Chefchaouen et les cascades d'Akchour", "Médina de Fès, souks et ateliers d'artisans", "Trek à chameau et camp de luxe dans le Sahara", "Gorges du Todra et traversée du Haut Atlas", "Aït Ben Haddou et jardins de Marrakech"],
+    },
   },
   ar: {
+    "private-local-guide-marrakech": {
+      name: "مرشد محلي خاص وخبير في مراكش",
+      shortDescription:
+        "استكشف مراكش مع مرشد محلي وُلد ونشأ فيها، ويتحدث عدة لغات ويعرف المدينة جيدًا. استمتع بتجربة مصممة لك، من المدينة القديمة والأسواق إلى الأماكن الخفية بعيدًا عن المسارات المعتادة.",
+      description:
+        "اكتشف مراكش برفقة مرشد محلي خاص وخبير وُلد ونشأ في المدينة. تعرّف على المدينة القديمة والأسواق والتاريخ والثقافة والمأكولات ضمن برنامج مرن يناسبك. اختر جولة لنصف يوم أو ليوم كامل، تركز بالكامل على مراكش.",
+      inclusions: "مرشد محلي خاص في مراكش",
+      groupPriceLabel: "نصف يوم",
+      privatePriceLabel: "يوم كامل",
+      pickUpTime: "مراكش",
+      duration: "نصف يوم / يوم كامل",
+      highlights: [
+        "مرشد محلي خبير وُلد ونشأ في مراكش",
+        "مرشد يتحدث الإنجليزية والفرنسية والإسبانية والعربية وغيرها",
+        "معرفة عميقة بالمدينة القديمة والأسواق والتاريخ والثقافة والمأكولات",
+        "برنامج مرن لنصف يوم أو يوم كامل",
+        "مراكش فقط، دون رحلات متعددة الأيام أو مدن أخرى",
+      ],
+    },
     "agafay-desert": {
       name: "صحراء أغافي",
       shortDescription: "اختر باقة صحراوية مع كواد، جمل، وصول إلى المسبح أو تجارب العشاء.",
@@ -842,8 +1058,61 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "مخيم صحراوي ليلًا تحت النجوم",
       ],
     },
+    "ultimate-11-day-moroccan-discovery": {
+      name: "من الشمال إلى الجنوب: اكتشاف المغرب في 11 يومًا",
+      shortDescription:
+        "رحلة خاصة من طنجة عبر شفشاون وفاس والصحراء وآيت بن حدّو وصولًا إلى مراكش.",
+      description:
+        "من سحر طنجة المتوسطي إلى كثبان الصحراء الذهبية وشوارع مراكش النابضة بالحياة، اكتشف المغرب بإيقاع متوازن ومدروس، مع نقل خاص ومرشدين محليين ورحلة على ظهر الجمل وليلتين في منطقة مرزوكة.",
+      inclusions: "نقل خاص + سائق ومرشد + إقامة",
+      pickUpTime: "طنجة",
+      duration: "11 يومًا / 10 ليالٍ",
+      highlights: [
+        "شفشاون وشلالات أقشور",
+        "مدينة فاس العتيقة وأسواق مراكش",
+        "ليلتان في مرزوكة مع رحلة على ظهر الجمل",
+        "آيت بن حدّو وجبال الأطلس الكبير",
+      ],
+    },
+    "fes-desert-marrakech-10-nights": {
+      name: "اكتشف المغرب في 10 ليالٍ – فاس والصحراء ومراكش",
+      shortDescription: "رحلة خاصة من فاس عبر شفشاون والصحراء ومضايق دادس وآيت بن حدّو وصولًا إلى مراكش.",
+      description: "اكتشف المغرب من أزقة شفشاون الزرقاء ومدينة فاس العتيقة إلى الصحراء ومضايق دادس وآيت بن حدّو ومراكش.",
+      inclusions: "النقل + المرشد + إقامة في الفنادق والرياض والمخيم",
+      pickUpTime: "فاس",
+      duration: "١١ يومًا / ١٠ ليالٍ",
+      highlights: ["المدن الإمبراطورية: مدينة فاس العتيقة وأسواق مراكش", "اللؤلؤة الزرقاء: شفشاون وشلالات أقشور", "تجربة الصحراء: ركوب الجمال وليلتان في الصحراء", "مواقع اليونسكو: آيت بن حدّو والمدن العتيقة", "مناظر مهيبة: جبال الأطلس ومضايق تودرا ودادس", "الحدائق والحمّامات التقليدية والحرف المغربية"],
+    },
+    "casablanca-morocco-journey": {
+      name: "رحلة مغربية لمدة ١٠ أيام – البداية والنهاية في الدار البيضاء 🌞",
+      shortDescription: "رحلة خاصة تبدأ وتنتهي في الدار البيضاء، مرورًا بشفشاون وفاس والصحراء ومضايق تودرا وآيت بن حدّو ومراكش.",
+      description: "من الدار البيضاء إلى المدن الجبلية الزرقاء والمدن العتيقة الإمبراطورية وكثبان الصحراء والمضايق الساحرة ومراكش، ثم العودة إلى الدار البيضاء.",
+      inclusions: "النقل + المرشد + الإقامة في الفنادق والرياض والمخيم",
+      pickUpTime: "الدار البيضاء",
+      duration: "١٠ أيام / ٩ ليالٍ",
+      highlights: ["معالم الدار البيضاء ومسجد الحسن الثاني", "شفشاون وشلالات أقشور", "مدينة فاس العتيقة والأسواق وورش الحرف", "ركوب الجمال ومخيم فاخر في الصحراء", "مضايق تودرا وعبور الأطلس الكبير", "آيت بن حدّو وحدائق مراكش"],
+    },
   },
   es: {
+    "private-local-guide-marrakech": {
+      name: "Guía local privado experto en Marrakech",
+      shortDescription:
+        "Explora Marrakech con un guía local nacido y criado en la ciudad, que habla varios idiomas y la conoce a fondo. Disfruta de una experiencia a medida, desde la medina y los zocos hasta rincones ocultos fuera de las rutas habituales.",
+      description:
+        "Descubre Marrakech con un guía local privado, experto y nacido en la ciudad. Explora la medina, los zocos, la historia, la cultura y la gastronomía con un itinerario flexible y personalizado. Elige una experiencia de medio día o día completo, centrada exclusivamente en Marrakech.",
+      inclusions: "Guía local privado en Marrakech",
+      groupPriceLabel: "Medio día",
+      privatePriceLabel: "Día completo",
+      pickUpTime: "Marrakech",
+      duration: "Medio día / Día completo",
+      highlights: [
+        "Guía local experto, nacido y criado en Marrakech",
+        "Guía multilingüe: inglés, francés, español, árabe y más",
+        "Amplio conocimiento de la medina, los zocos, la historia, la cultura y la gastronomía",
+        "Itinerario flexible de medio día o día completo",
+        "Solo Marrakech, sin viajes de varios días ni otras ciudades",
+      ],
+    },
     "agafay-desert": {
       name: "Desierto de Agafay",
       shortDescription: "Elige un paquete del desierto con quad, camello, acceso a la piscina o experiencias de cena.",
@@ -1041,8 +1310,61 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Campamento del desierto bajo las estrellas",
       ],
     },
+    "ultimate-11-day-moroccan-discovery": {
+      name: "Del norte al sur: el descubrimiento definitivo de Marruecos en 11 días",
+      shortDescription:
+        "Un viaje privado desde Tánger por Chefchaouen, Fez, el Sáhara y Ait Ben Haddou hasta Marrakech.",
+      description:
+        "Desde el encanto mediterráneo de Tánger hasta las dunas doradas del Sáhara y las calles llenas de vida de Marrakech, descubre Marruecos a un ritmo cuidadosamente equilibrado, con transporte privado, guías locales, paseo en camello y dos noches en la zona de Merzouga.",
+      inclusions: "Transporte privado + conductor-guía + alojamiento",
+      pickUpTime: "Tánger",
+      duration: "11 días / 10 noches",
+      highlights: [
+        "Chefchaouen y las cascadas de Akchour",
+        "La medina de Fez y los zocos de Marrakech",
+        "Dos noches en Merzouga con paseo en camello",
+        "Ait Ben Haddou y el Alto Atlas",
+      ],
+    },
+    "fes-desert-marrakech-10-nights": {
+      name: "Explora Marruecos en 10 noches – Fez, desierto y Marrakech",
+      shortDescription: "Un viaje privado desde Fez por Chefchaouen, el Sáhara, las gargantas del Dades y Ait Ben Haddou hasta Marrakech.",
+      description: "Descubre Marruecos desde las calles azules de Chefchaouen y la antigua medina de Fez hasta el Sáhara, las gargantas del Dades, Ait Ben Haddou y Marrakech.",
+      inclusions: "Transporte + guía + alojamiento en hoteles, riad y campamento",
+      pickUpTime: "Fez",
+      duration: "11 días / 10 noches",
+      highlights: ["Ciudades imperiales: la medina de Fez y los zocos de Marrakech", "La Perla Azul: Chefchaouen y las cascadas de Akchour", "Experiencia sahariana: paseo en camello y dos noches en el desierto", "Patrimonio UNESCO: Ait Ben Haddou y antiguas medinas", "Paisajes espectaculares: Alto Atlas y gargantas del Todra y del Dades", "Jardines, hammams tradicionales y artesanía marroquí"],
+    },
+    "casablanca-morocco-journey": {
+      name: "Viaje marroquí de 10 días – Comienza y termina en Casablanca 🌞",
+      shortDescription: "Un viaje privado con salida y llegada en Casablanca, pasando por Chefchaouen, Fez, el Sáhara, las gargantas del Todra, Ait Ben Haddou y Marrakech.",
+      description: "De Casablanca a las ciudades azules de las montañas, las medinas imperiales, las dunas del Sáhara, las gargantas y Marrakech, antes de regresar a Casablanca.",
+      inclusions: "Transporte + guía + alojamiento en hotel, riad y campamento",
+      pickUpTime: "Casablanca",
+      duration: "10 días / 9 noches",
+      highlights: ["Casablanca y la mezquita Hassan II", "Chefchaouen y las cascadas de Akchour", "Medina de Fez, zocos y talleres artesanos", "Paseo en camello y campamento de lujo en el Sáhara", "Gargantas del Todra y travesía del Alto Atlas", "Ait Ben Haddou y jardines de Marrakech"],
+    },
   },
   it: {
+    "private-local-guide-marrakech": {
+      name: "Guida locale privata esperta a Marrakech",
+      shortDescription:
+        "Esplora Marrakech con una guida locale nata e cresciuta in città, poliglotta e profonda conoscitrice del luogo. Vivi un'esperienza su misura, dalla medina e i souk agli angoli nascosti fuori dai percorsi più battuti.",
+      description:
+        "Scopri Marrakech con una guida locale privata, esperta, nata e cresciuta in città. Esplora la medina, i souk, la storia, la cultura e la cucina con un itinerario flessibile e personalizzato. Scegli un'esperienza di mezza giornata o giornata intera, interamente dedicata a Marrakech.",
+      inclusions: "Guida locale privata a Marrakech",
+      groupPriceLabel: "Mezza giornata",
+      privatePriceLabel: "Giornata intera",
+      pickUpTime: "Marrakech",
+      duration: "Mezza giornata / Giornata intera",
+      highlights: [
+        "Guida locale esperta, nata e cresciuta a Marrakech",
+        "Guida multilingue: inglese, francese, spagnolo, arabo e altre lingue",
+        "Conoscenza approfondita di medina, souk, storia, cultura e cucina",
+        "Itinerario flessibile di mezza giornata o giornata intera",
+        "Solo Marrakech, senza tour di più giorni o altre città",
+      ],
+    },
     "agafay-desert": {
       name: "Deserto di Agafay",
       shortDescription: "Scegli un pacchetto desertico con quad, cammello, accesso alla piscina o esperienze a cena.",
@@ -1240,6 +1562,40 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Campo del deserto sotto le stelle",
       ],
     },
+    "ultimate-11-day-moroccan-discovery": {
+      name: "Da nord a sud: la scoperta definitiva del Marocco in 11 giorni",
+      shortDescription:
+        "Un viaggio privato da Tangeri attraverso Chefchaouen, Fes, il Sahara e Ait Ben Haddou fino a Marrakech.",
+      description:
+        "Dal fascino mediterraneo di Tangeri alle dune dorate del Sahara e alle strade vivaci di Marrakech, scopri il Marocco con un ritmo ben calibrato, trasporto privato, guide locali, un'escursione in cammello e due notti nella zona di Merzouga.",
+      inclusions: "Trasporto privato + autista-guida + alloggio",
+      pickUpTime: "Tangeri",
+      duration: "11 giorni / 10 notti",
+      highlights: [
+        "Chefchaouen e le cascate di Akchour",
+        "La medina di Fes e i souk di Marrakech",
+        "Due notti a Merzouga con escursione in cammello",
+        "Ait Ben Haddou e l'Alto Atlante",
+      ],
+    },
+    "fes-desert-marrakech-10-nights": {
+      name: "Scopri il Marocco in 10 notti – Fes, deserto e Marrakech",
+      shortDescription: "Un viaggio privato da Fes attraverso Chefchaouen, il Sahara, le gole del Dades e Ait Ben Haddou fino a Marrakech.",
+      description: "Scopri il Marocco dalle strade blu di Chefchaouen e dall'antica medina di Fes fino al Sahara, alle gole del Dades, ad Ait Ben Haddou e a Marrakech.",
+      inclusions: "Trasporto + guida + alloggio in hotel, riad e campo nel deserto",
+      pickUpTime: "Fes",
+      duration: "11 giorni / 10 notti",
+      highlights: ["Città imperiali: la medina di Fes e i souk di Marrakech", "La Perla Blu: Chefchaouen e le cascate di Akchour", "Esperienza nel Sahara: trekking in cammello e due notti nel deserto", "Siti UNESCO: Ait Ben Haddou e antiche medine", "Paesaggi spettacolari: Alto Atlante e gole del Todra e del Dades", "Giardini, hammam tradizionali e artigianato marocchino"],
+    },
+    "casablanca-morocco-journey": {
+      name: "Viaggio in Marocco di 10 giorni – Partenza e arrivo a Casablanca 🌞",
+      shortDescription: "Un viaggio privato con partenza e arrivo a Casablanca, attraverso Chefchaouen, Fes, il Sahara, le gole del Todra, Ait Ben Haddou e Marrakech.",
+      description: "Da Casablanca alle città blu delle montagne, alle medine imperiali, alle dune del Sahara, alle gole spettacolari e a Marrakech, prima di tornare a Casablanca.",
+      inclusions: "Trasporto + guida + alloggio in hotel, riad e campo nel deserto",
+      pickUpTime: "Casablanca",
+      duration: "10 giorni / 9 notti",
+      highlights: ["Casablanca e la moschea Hassan II", "Chefchaouen e le cascate di Akchour", "Medina di Fes, souk e botteghe artigiane", "Trekking in cammello e campo di lusso nel Sahara", "Gole del Todra e attraversamento dell'Alto Atlante", "Ait Ben Haddou e i giardini di Marrakech"],
+    },
   },
 };
 
@@ -1262,6 +1618,8 @@ export function getLocalizedTours(language: LanguageCode = "en"): Tour[] {
       inclusions: translation.inclusions ?? tour.inclusions,
       groupPrice: translation.groupPrice ?? tour.groupPrice,
       privatePrice: translation.privatePrice ?? tour.privatePrice,
+      currency: translation.currency ?? tour.currency,
+      privatePriceLabel: translation.privatePriceLabel ?? tour.privatePriceLabel,
       pickUpTime: translation.pickUpTime ?? tour.pickUpTime,
       duration: translation.duration ?? tour.duration,
       highlights: translation.highlights ?? tour.highlights,

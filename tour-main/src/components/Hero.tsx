@@ -4,24 +4,23 @@ import { useLanguage } from "../i18n";
 export default function Hero() {
   const { t } = useLanguage();
 
-  const scrollToTours = () => {
-    const el = document.querySelector("#tours");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToContact = () => {
-    const el = document.querySelector("#contact");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
-        <img
-          src="https://images.pexels.com/photos/24193958/pexels-photo-24193958.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="Agafay Desert at sunset with camels"
-          className="h-full w-full object-cover"
-        />
+        {/* Optimized responsive image with modern formats */}
+        <picture>
+          <source
+            srcSet="https://images.pexels.com/photos/24193958/pexels-photo-24193958.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/24193958/pexels-photo-24193958.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w"
+            sizes="100vw"
+          />
+          <img
+            src="https://images.pexels.com/photos/24193958/pexels-photo-24193958.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            alt="Agafay Desert at sunset with camels - Marrakech desert tours"
+            loading="eager"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-sand-900/60 via-sand-900/40 to-sand-900/70" />
       </div>
 
@@ -42,22 +41,22 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-          <button onClick={scrollToTours} className="btn-primary">
+          <a href="#tours" className="btn-primary">
             {t.hero.exploreTours}
-          </button>
-          <button onClick={scrollToContact} className="btn-secondary">
+          </a>
+          <a href="#contact" className="btn-secondary">
             {t.hero.contactUs}
-          </button>
+          </a>
         </div>
       </div>
 
-      <button
-        onClick={scrollToTours}
+      <a
+        href="#tours"
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/70 hover:text-white transition-colors animate-bounce"
-        aria-label="Scroll down"
+        aria-label="Scroll down to tours section"
       >
         <ChevronDown className="h-8 w-8" />
-      </button>
+      </a>
     </section>
   );
 }

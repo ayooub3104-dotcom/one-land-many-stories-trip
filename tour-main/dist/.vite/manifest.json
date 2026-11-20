@@ -1,0 +1,23 @@
+{
+  "_client-LcdozQnc.js": {
+    "file": "assets/client-LcdozQnc.js",
+    "name": "client",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "index.html": {
+    "file": "assets/app-D_7AzHrc.js",
+    "name": "app",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "_client-LcdozQnc.js",
+      "_client-LcdozQnc.js"
+    ],
+    "css": [
+      "assets/app-0T2xV6kL.css"
+    ]
+  }
+}

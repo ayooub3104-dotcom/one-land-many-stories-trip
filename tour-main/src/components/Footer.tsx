@@ -1,15 +1,10 @@
-import { Phone, Mail, MapPin, Globe } from "lucide-react";
+import { Phone, Mail, MapPin, Globe, Facebook, Instagram, Youtube } from "lucide-react";
 import { contactInfo, getLocalizedTours } from "../data/tours";
 import { useLanguage } from "../i18n";
 
 export default function Footer() {
   const { t, language } = useLanguage();
   const localizedTours = getLocalizedTours(language);
-  const scrollTo = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <footer className="bg-sand-900 border-t border-white/5">
       <div className="container-px mx-auto max-w-7xl py-14">
@@ -30,6 +25,36 @@ export default function Footer() {
             <p className="text-sm text-sand-400 leading-relaxed">
               {t.footer.description}
             </p>
+            {/* Social Media Links */}
+            <div className="flex gap-3 mt-6">
+              <a
+                href="https://facebook.com/profile.php?id=61593375271673"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-terracotta-500 transition-colors"
+              >
+                <Facebook className="h-5 w-5 text-white" />
+              </a>
+              <a
+                href="https://instagram.com/onelandmanystories"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-terracotta-500 transition-colors"
+              >
+                <Instagram className="h-5 w-5 text-white" />
+              </a>
+              <a
+                href="https://youtube.com/@onelandmanystories"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Subscribe on YouTube"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-terracotta-500 transition-colors"
+              >
+                <Youtube className="h-5 w-5 text-white" />
+              </a>
+            </div>
           </div>
 
           <div>
@@ -38,24 +63,24 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <button onClick={() => scrollTo("#home")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href="/#home" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.home}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo("#tours")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href="/#tours" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.tours}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo("#about")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href="/#about" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.about}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => scrollTo("#contact")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href="/#contact" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.contact}
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -67,9 +92,9 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {localizedTours.slice(0, 5).map((tour) => (
                 <li key={tour.id}>
-                  <button onClick={() => scrollTo("#tours")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors text-left">
+                  <a href={`/tours/${tour.id}`} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors text-left">
                     {tour.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -81,7 +106,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href={`https://wa.me/${contactInfo.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href={`tel:${contactInfo.phoneRaw}`} className="flex items-start gap-2.5 text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   <Phone className="h-4 w-4 flex-shrink-0 mt-0.5" />
                   {contactInfo.phone}
                 </a>
@@ -101,9 +126,19 @@ export default function Footer() {
                   {contactInfo.website}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-sm text-sand-400">
-                <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                {contactInfo.address}
+              <li>
+                <a
+                  href="https://maps.google.com/maps/search/?api=1&query=Marrakesh+Derb+Tizougarine+rue+Dar+El+Bacha+40030+Marrakech+Morocco"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 text-sm text-sand-400 hover:text-terracotta-400 transition-colors"
+                >
+                  <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <span className="block font-semibold text-sand-300">Marrakech, Morocco</span>
+                    <span className="block text-xs text-sand-500 mt-1">{contactInfo.address}</span>
+                  </div>
+                </a>
               </li>
             </ul>
           </div>

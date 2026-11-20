@@ -44,8 +44,6 @@ export type TranslationSet = {
     heading: string;
     description: string;
     features: {
-      localGuides: string;
-      localGuidesText: string;
       groups: string;
       groupsText: string;
       pickup: string;
@@ -204,9 +202,6 @@ export const translations: Record<LanguageCode, TranslationSet> = {
       description:
         "One Land, Many Stories trip is a tour and excursion operator based in the heart of Marrakech. We specialize in authentic, immersive experiences that go beyond the typical tourist trail — whether that's riding camels across the Agafay Desert, hiking to hidden waterfalls in the Atlas Mountains, or sharing a tagine with a Berber family in their home.",
       features: {
-        localGuides: "Local Expert Guides",
-        localGuidesText:
-          "Born and raised in Marrakech, our guides share authentic stories and take you off the beaten path.",
         groups: "Small Groups & Private Tours",
         groupsText:
           "Choose affordable group tours or fully private experiences tailored just for you and your travel companions.",
@@ -384,8 +379,6 @@ export const translations: Record<LanguageCode, TranslationSet> = {
       description:
         "One Land, Many Stories trip est un opérateur de circuits et d'excursions basé au cœur de Marrakech. Nous proposons des expériences authentiques et immersives qui vont au-delà des sentiers touristiques classiques — que ce soit la balade à dos de chameau dans le désert d'Agafay, la randonnée vers des cascades cachées dans l'Atlas, ou le partage d'un tagine avec une famille berbère.",
       features: {
-        localGuides: "Guides locaux experts",
-        localGuidesText: "Nés et élevés à Marrakech, nos guides partagent des histoires authentiques et vous font découvrir les chemins moins fréquentés.",
         groups: "Petits groupes & voyages privés",
         groupsText: "Choisissez des excursions en groupe à prix abordable ou des expériences entièrement privées adaptées à vous et à vos compagnons.",
         pickup: "Horaires de prise en charge flexibles",
@@ -559,8 +552,6 @@ export const translations: Record<LanguageCode, TranslationSet> = {
       description:
         "One Land, Many Stories trip هي شركة رحلات وتجارب تقع في قلب مراكش. نحن متخصصون في تجارب أصيلة وملموسة تتجاوز المسارات السياحية التقليدية — سواء كان ذلك ركوب الإبل عبر صحراء أقفي، أو المشي إلى شلالات مخفية في الأطلس، أو مشاركة طبق الطاجين مع عائلة أمازيغية في منزلها.",
       features: {
-        localGuides: "مرشدون محليون خبراء",
-        localGuidesText: "ولدنا ونشأنا في مراكش، ويشاركوننا قصصًا أصيلة ويأخذونك بعيدًا عن المسارات التقليدية.",
         groups: "مجموعات صغيرة وجولات خاصة",
         groupsText: "اختر رحلات جماعية بأسعار مناسبة أو تجارب خاصة بالكامل مصممة لك ولرفاقك.",
         pickup: "أوقات استلام مرنة",
@@ -734,8 +725,6 @@ export const translations: Record<LanguageCode, TranslationSet> = {
       description:
         "One Land, Many Stories trip es un operador de excursiones y tours con sede en el corazón de Marrakech. Nos especializamos en experiencias auténticas y envolventes que van más allá del recorrido turístico típico — ya sea montar en camello por el desierto de Agafay, caminar hasta cascadas ocultas en el Atlas, o compartir un tagine con una familia bereber en su hogar.",
       features: {
-        localGuides: "Guías locales expertos",
-        localGuidesText: "Nacidos y criados en Marrakech, nuestros guías comparten historias auténticas y te llevan fuera de los caminos más frecuentes.",
         groups: "Grupos pequeños y tours privados",
         groupsText: "Elige tours grupales asequibles o experiencias totalmente privadas adaptadas a ti y a tus acompañantes.",
         pickup: "Horarios flexibles de recogida",
@@ -909,8 +898,6 @@ export const translations: Record<LanguageCode, TranslationSet> = {
       description:
         "One Land, Many Stories trip è un operatore di tour ed escursioni nel cuore di Marrakech. Ci specializziamo in esperienze autentiche e coinvolgenti che vanno oltre il percorso turistico classico — sia che si tratti di cavalcare cammelli nel deserto di Agafay, camminare verso cascate nascoste nell'Atlas, o condividere un tagine con una famiglia berbera a casa sua.",
       features: {
-        localGuides: "Guide locali esperte",
-        localGuidesText: "Nati e cresciuti a Marrakech, i nostri guida condividono storie autentiche e ti portano fuori dai sentieri più battuti.",
         groups: "Piccoli gruppi e tour privati",
         groupsText: "Scegli tour di gruppo a prezzi accessibili oppure esperienze completamente private pensate per te e i tuoi compagni di viaggio.",
         pickup: "Orari di ritiro flessibili",
@@ -1067,16 +1054,16 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-function getInitialLanguage(): LanguageCode {
-  if (typeof window === "undefined") return "en";
-  const saved = window.localStorage.getItem("preferred-language");
-  if (saved && saved in translations) return saved as LanguageCode;
-  return "en";
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageCode>(getInitialLanguage);
+  const [language, setLanguageState] = useState<LanguageCode>("en");
   const dir = language === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("preferred-language");
+    if (saved && saved in translations) {
+      setLanguageState(saved as LanguageCode);
+    }
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem("preferred-language", language);

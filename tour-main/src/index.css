@@ -4,7 +4,9 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* Don't use smooth scroll globally - let ScrollToTop handle instant scrolls,
+       and we'll use smooth behavior only for intentional user actions */
+    scroll-behavior: auto;
   }
   body {
     @apply bg-sand-50 text-sand-900 font-body antialiased;
@@ -33,6 +35,11 @@
   .card-shadow-hover {
     @apply hover:shadow-2xl hover:shadow-sand-900/10;
   }
+}
+
+/* Enable smooth scroll behavior for element scroll animations (e.g., navigation clicks) */
+html.scroll-smooth {
+  scroll-behavior: smooth;
 }
 
 ::-webkit-scrollbar {

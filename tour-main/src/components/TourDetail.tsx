@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { X, Clock, CheckCircle2, Users, User, Calendar, MessageCircle } from "lucide-react";
-import type { Tour } from "../data/tours";
-import { contactInfo } from "../data/tours";
+import { getLocalizedCategory, type Tour } from "../data/tours";
+import { getTourWhatsAppLink } from "../data/tours";
 import { useLanguage } from "../i18n";
 import ImageCarousel from "./ImageCarousel";
 
@@ -102,7 +102,7 @@ interface TourDetailProps {
 }
 
 export default function TourDetail({ tour, onClose }: TourDetailProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -132,13 +132,11 @@ export default function TourDetail({ tour, onClose }: TourDetailProps) {
 
     const min = Math.min(...values);
     const max = Math.max(...values);
-    return `${min} € – ${max} €`;
+    const currency = tour.currency ?? "€";
+    return `${min} ${currency} – ${max} ${currency}`;
   };
 
-  const whatsappMessage = encodeURIComponent(
-    `Hello! I'm interested in booking the "${tour.name}" tour with One Land, Many Stories trip. Could you please share availability and details?`
-  );
-  const whatsappLink = `https://wa.me/${contactInfo.whatsapp}?text=${whatsappMessage}`;
+  const whatsappLink = getTourWhatsAppLink(tour);
   const carouselImages =
     tour.id === "agafay-desert"
       ? AGAFAY_IMAGES
@@ -162,7 +160,9 @@ export default function TourDetail({ tour, onClose }: TourDetailProps) {
                           ? [tour.image, ...DESERT_CHEGAGA_IMAGES]
                           : tour.id === "desert-merzouga"
                             ? DESERT_MERZOUGA_IMAGES
-                            : [tour.image];
+                            : tour.id === "private-local-guide-marrakech"
+                              ? ["/local-guide.jpg"]
+                              : [tour.image];
 
   return (
     <div
@@ -196,7 +196,7 @@ export default function TourDetail({ tour, onClose }: TourDetailProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-sand-900/70 via-sand-900/20 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 z-30 p-6">
               <span className="mb-3 inline-block rounded-full bg-terracotta-500 px-3 py-1.5 text-xs font-semibold text-white">
-                {tour.category}
+                {getLocalizedCategory(tour.category, language)}
               </span>
               <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
                 {tour.name}
@@ -251,9 +251,13 @@ export default function TourDetail({ tour, onClose }: TourDetailProps) {
             <div className="bg-sand-50 rounded-xl p-5 border border-sand-200">
               <div className="flex items-center gap-2 mb-2">
                 <Users className="h-5 w-5 text-sand-600" />
-                <p className="text-sm font-semibold text-sand-700">{t.detail.groupPrice}</p>
+                <p className="text-sm font-semibold text-sand-700">
+                  {tour.groupPriceLabel ?? t.detail.groupPrice}
+                </p>
               </div>
-              <p className="text-xs text-sand-500 mb-1">{t.detail.perPerson}</p>
+              {!tour.groupPriceLabel && (
+                <p className="text-xs text-sand-500 mb-1">{t.detail.perPerson}</p>
+              )}
               <p className="font-display text-2xl font-bold text-sand-900">
                 {tour.options ? getRange("group") : tour.groupPrice}
               </p>
@@ -261,9 +265,13 @@ export default function TourDetail({ tour, onClose }: TourDetailProps) {
             <div className="bg-terracotta-50 rounded-xl p-5 border border-terracotta-200">
               <div className="flex items-center gap-2 mb-2">
                 <User className="h-5 w-5 text-terracotta-600" />
-                <p className="text-sm font-semibold text-terracotta-700">{t.detail.privatePrice}</p>
+                <p className="text-sm font-semibold text-terracotta-700">
+                  {tour.privatePriceLabel ?? t.detail.privatePrice}
+                </p>
               </div>
-              <p className="text-xs text-terracotta-600 mb-1">{t.detail.forTwo}</p>
+              {!tour.privatePriceLabel && (
+                <p className="text-xs text-terracotta-600 mb-1">{t.detail.forTwo}</p>
+              )}
               <p className="font-display text-2xl font-bold text-terracotta-700">
                 {tour.options ? getRange("private") : tour.privatePrice}
               </p>
