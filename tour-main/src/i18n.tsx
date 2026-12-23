@@ -3,11 +3,12 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { languageFromPath, localizePath, stripLanguage, type LanguageCode } from "./lang";
 
-export type LanguageCode = "fr" | "ar" | "en" | "es" | "it";
+export type { LanguageCode } from "./lang";
 
 export const languageOptions = [
   { code: "fr", label: "FR - Français", native: "Français", flag: "🇫🇷" },
@@ -188,9 +189,9 @@ export const translations: Record<LanguageCode, TranslationSet> = {
     },
     hero: {
       location: "Marrakech, Morocco",
-      titleLine1: "Authentic Moroccan",
-      titleLine2: "Adventures",
-      titleLine3: "Await",
+      titleLine1: "Day Trips & Desert Tours",
+      titleLine2: "from Marrakech",
+      titleLine3: "",
       description:
         "From desert dunes to mountain waterfalls, coastal escapes to Berber villages — discover the real Morocco with local guides who know every trail, every story, and every secret.",
       exploreTours: "Explore Tours",
@@ -365,9 +366,9 @@ export const translations: Record<LanguageCode, TranslationSet> = {
     },
     hero: {
       location: "Marrakech, Maroc",
-      titleLine1: "Des aventures",
-      titleLine2: "authentiques",
-      titleLine3: "marocaines",
+      titleLine1: "Excursions & désert",
+      titleLine2: "depuis Marrakech",
+      titleLine3: "",
       description:
         "Des dunes du désert aux cascades de montagne, en passant par les villages berbères et les escapades côtières — découvrez le vrai Maroc avec des guides locaux qui connaissent chaque chemin, chaque histoire et chaque secret.",
       exploreTours: "Découvrir les circuits",
@@ -538,9 +539,9 @@ export const translations: Record<LanguageCode, TranslationSet> = {
     },
     hero: {
       location: "مراكش، المغرب",
-      titleLine1: "مغامرات",
-      titleLine2: "مغربية",
-      titleLine3: "أصيلة",
+      titleLine1: "رحلات يومية وصحراء",
+      titleLine2: "من مراكش",
+      titleLine3: "",
       description:
         "من الكثبان الصحراوية إلى شلالات الجبال، ومن المدن الساحلية إلى القرى الأمازيغية — اكتشف المغرب الحقيقي مع مرشدين محليين يعرفون كل طريق وكل قصة وكل سر.",
       exploreTours: "استكشف الرحلات",
@@ -711,9 +712,9 @@ export const translations: Record<LanguageCode, TranslationSet> = {
     },
     hero: {
       location: "Marrakech, Marruecos",
-      titleLine1: "Aventuras",
-      titleLine2: "marroquíes",
-      titleLine3: "auténticas",
+      titleLine1: "Excursiones y desierto",
+      titleLine2: "desde Marrakech",
+      titleLine3: "",
       description:
         "Desde dunas del desierto hasta cascadas de montaña, pasando por pueblos bereberes y escapadas costeras — descubre el Marruecos real con guías locales que conocen cada sendero, cada historia y cada secreto.",
       exploreTours: "Explorar tours",
@@ -884,9 +885,9 @@ export const translations: Record<LanguageCode, TranslationSet> = {
     },
     hero: {
       location: "Marrakech, Marocco",
-      titleLine1: "Avventure",
-      titleLine2: "marocchine",
-      titleLine3: "autentiche",
+      titleLine1: "Escursioni e deserto",
+      titleLine2: "da Marrakech",
+      titleLine3: "",
       description:
         "Dalle dune del deserto alle cascate montane, passando per villaggi berberi ed escape costiere — scopri il vero Marocco con guide locali che conoscono ogni sentiero, ogni storia e ogni segreto.",
       exploreTours: "Esplora i tour",
@@ -1050,23 +1051,25 @@ interface LanguageContextValue {
   setLanguage: (language: LanguageCode) => void;
   t: TranslationSet;
   languages: typeof languageOptions;
+  /** Internal link in the current language: path("/tours/x") -> "/fr/tours/x" */
+  path: (to: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageCode>("en");
+  // The address decides the language, so every translation can be linked, shared and indexed.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const language = languageFromPath(location.pathname);
   const dir = language === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("preferred-language");
-    if (saved && saved in translations) {
-      setLanguageState(saved as LanguageCode);
+    try {
+      window.localStorage.setItem("preferred-language", language);
+    } catch {
+      /* storage unavailable (private mode, in-app browsers) */
     }
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem("preferred-language", language);
     document.documentElement.lang = language;
     document.documentElement.dir = dir;
   }, [language, dir]);
@@ -1074,10 +1077,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LanguageContextValue>(() => ({
     language,
     dir,
-    setLanguage: setLanguageState,
+    setLanguage: (next) =>
+      navigate(`${localizePath(stripLanguage(location.pathname), next)}${location.search}${location.hash}`),
     t: translations[language],
     languages: languageOptions,
-  }), [language, dir]);
+    path: (to) => localizePath(to, language),
+  }), [language, dir, navigate, location.pathname, location.search, location.hash]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

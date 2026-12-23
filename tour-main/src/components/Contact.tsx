@@ -1,7 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Phone, Mail, MapPin, Globe, MessageCircle, Send, User, Calendar, Users } from "lucide-react";
 import { contactInfo, getLocalizedTours } from "../data/tours";
 import { useLanguage } from "../i18n";
+import { reportLead } from "../lead";
+import { siteText } from "../data/siteText";
 
 export default function Contact() {
   const { t, language } = useLanguage();
@@ -14,17 +16,25 @@ export default function Contact() {
     people: "",
   });
 
+  const ui = siteText[language];
+  const [today, setToday] = useState<string>();
+  useEffect(() => {
+    const now = new Date();
+    setToday(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+  }, []);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const message = encodeURIComponent(
       `Hello! I'd like to book a tour with One Land, Many Stories trip.\n\n` +
         `Name: ${form.name}\n` +
-        `Email: ${form.email}\n` +
+        (form.email ? `Email: ${form.email}\n` : "") +
         `Tour: ${form.tour || "Not specified"}\n` +
         `Preferred date: ${form.date || "Not specified"}\n` +
         `Number of people: ${form.people || "Not specified"}`
     );
     window.open(`https://wa.me/${contactInfo.whatsapp}?text=${message}`, "_blank");
+    reportLead("form");
   };
 
   const contactCards = [
@@ -67,10 +77,10 @@ export default function Contact() {
             {t.contact.getInTouch}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Book Your Private Desert Tour or Group Adventure in Marrakech
+            {ui.contactHeading}
           </h2>
           <p className="text-lg text-sand-300 max-w-2xl mx-auto">
-            Contact our team to customize your perfect Marrakech desert experience
+            {ui.contactText}
           </p>
         </div>
 
@@ -112,7 +122,7 @@ export default function Contact() {
               className="btn-primary w-full mt-2"
             >
               <MessageCircle className="h-5 w-5" />
-              Chat on WhatsApp
+              {t.contact.chatWhatsApp}
             </a>
           </div>
 
@@ -126,44 +136,48 @@ export default function Contact() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-sand-700 mb-1.5">
+                <label htmlFor="contact-name" className="block text-sm font-medium text-sand-700 mb-1.5">
                   {t.contact.yourName}
                 </label>
                 <div className="relative">
                   <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-sand-400" />
                   <input
                     type="text"
+                    id="contact-name"
+                    autoComplete="name"
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Enter your name"
+                    placeholder={t.contact.placeholderName}
                     className="w-full pl-10 pr-4 py-3 rounded-xl bg-sand-50 border border-sand-200 text-sand-900 placeholder-sand-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-400 transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-sand-700 mb-1.5">
-                  {t.contact.email}
+                <label htmlFor="contact-email" className="block text-sm font-medium text-sand-700 mb-1.5">
+                  {t.contact.email} <span className="font-normal text-sand-600">({ui.optional})</span>
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-sand-400" />
                   <input
                     type="email"
-                    required
+                    id="contact-email"
+                    autoComplete="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="your@email.com"
+                    placeholder={t.contact.placeholderEmail}
                     className="w-full pl-10 pr-4 py-3 rounded-xl bg-sand-50 border border-sand-200 text-sand-900 placeholder-sand-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-400 transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-sand-700 mb-1.5">
+                <label htmlFor="contact-tour" className="block text-sm font-medium text-sand-700 mb-1.5">
                   {t.contact.selectTour}
                 </label>
                 <select
+                  id="contact-tour"
                   value={form.tour}
                   onChange={(e) => setForm({ ...form, tour: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl bg-sand-50 border border-sand-200 text-sand-900 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-400 transition-all"
@@ -179,13 +193,15 @@ export default function Contact() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-sand-700 mb-1.5">
+                  <label htmlFor="contact-date" className="block text-sm font-medium text-sand-700 mb-1.5">
                     {t.contact.preferredDate}
                   </label>
                   <div className="relative">
                     <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-sand-400 pointer-events-none" />
                     <input
                       type="date"
+                      id="contact-date"
+                      min={today}
                       value={form.date}
                       onChange={(e) => setForm({ ...form, date: e.target.value })}
                       className="w-full pl-10 pr-4 py-3 rounded-xl bg-sand-50 border border-sand-200 text-sand-900 focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-400 transition-all"
@@ -193,13 +209,14 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-sand-700 mb-1.5">
+                  <label htmlFor="contact-people" className="block text-sm font-medium text-sand-700 mb-1.5">
                     {t.contact.people}
                   </label>
                   <div className="relative">
                     <Users className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-sand-400" />
                     <input
                       type="number"
+                      id="contact-people"
                       min="1"
                       value={form.people}
                       onChange={(e) => setForm({ ...form, people: e.target.value })}

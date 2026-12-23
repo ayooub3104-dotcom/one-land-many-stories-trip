@@ -1,115 +1,48 @@
-# llms.txt - AI Bot Information File
-# This file helps AI crawlers understand your website's purpose and entity
+# One Land, Many Stories trip
 
-## Website Purpose
-One Land, Many Stories trip is an authentic tour operator and travel agency based in Marrakech, Morocco. We specialize in providing high-quality, personalized desert tours, mountain adventures, and cultural experiences throughout Morocco.
+> Local tour operator based in Marrakech, Morocco. We organise private and small-group day trips from Marrakech, multi-day Sahara desert trips and complete Morocco tours, with local guides, transport and accommodation arranged for travellers.
 
-## Business Information
-- **Business Name**: One Land, Many Stories trip
-- **Location**: Marrakech, Morocco
-- **Address**: Derb Tizougarine rue Dar El Bacha, Marrakesh 40030, Morocco
-- **Email**: onelandmanystoriestrip@gmail.com
-- **Phone**: +212 667-855132
-- **Website**: one-land-many-stories-trip.com
+Contact: WhatsApp / phone +212 667-855132 · onelandmanystoriestrip@gmail.com · Derb Tizougarine, rue Dar El Bacha, Marrakech 40030, Morocco.
+Guides speak English, French, Spanish and Arabic. Website languages: English (https://one-land-many-stories-trip.com/), French (/fr), Spanish (/es), Italian (/it) and Arabic (/ar).
 
-## Services Offered
+## Multi-day tours
 
-### Tour Types
-1. **Desert Adventures**: Sahara desert trips, Agafay desert tours, camel rides, overnight desert camps
-2. **Mountain & Nature Tours**: Atlas Mountains hikes, Berber village tours, waterfalls, natural hot springs
-3. **City & Culture Tours**: Marrakech medina tours, cultural experiences, historical sites, local markets
-4. **Multi-Day Desert Trips**: Extended desert expeditions combining multiple destinations and experiences
+- [From North to South: 11-Day Moroccan Discovery](https://one-land-many-stories-trip.com/tours/ultimate-11-day-moroccan-discovery): 11 Days / 10 Nights. A private journey from Tangier through Chefchaouen, Fes, the Sahara, Ait Ben Haddou, and Marrakech.
+- [10-Day Moroccan Journey – Begin and End in Casablanca](https://one-land-many-stories-trip.com/tours/casablanca-morocco-journey): 10 Days / 9 Nights. A private journey starting and ending in Casablanca, through Chefchaouen, Fes, the Sahara, Todra Gorges, Ait Ben Haddou and Marrakech.
+- [Explore Morocco in 10 Nights – Fes, Desert & Marrakech](https://one-land-many-stories-trip.com/tours/fes-desert-marrakech-10-nights): 11 Days / 10 Nights. A private journey from Fes through Chefchaouen, the Sahara, Dadès Gorges, Ait Ben Haddou, and Marrakech.
+- [Desert Chegaga (3 Days / 2 Nights)](https://one-land-many-stories-trip.com/tours/desert-chegaga): 3 days / 2 nights. Traverses Tizi n'Tichka, Agdz, Draa Valley, M'hamid, and Foum Zguid with guesthouse and desert camp stays with nomadic music.
+- [Desert Merzouga (3 Days / 2 Nights)](https://one-land-many-stories-trip.com/tours/desert-merzouga): 3 days / 2 nights. Travels through Dades Gorge, Todra Gorge, and Erg Chebbi dunes with camel trekking and an overnight desert camp stay.
 
-### Tour Formats
-- **Private Tours**: Customized, personalized experiences for individuals and small groups
-- **Group Tours**: Shared adventure tours with other travelers
-- **Custom Itineraries**: Tailored experiences based on client preferences and interests
+## Day trips and experiences from Marrakech
 
-### Key Offerings
-- Expert local guides fluent in multiple languages (English, French, Arabic, Spanish, Italian)
-- Hotel pickups and drop-offs
-- Authentic cultural experiences and interactions with local Berber communities
-- Photography opportunities in stunning desert and mountain landscapes
-- Comfortable transportation and accommodations
-- Traditional Moroccan meals and hospitality
+- [Agafay Desert](https://one-land-many-stories-trip.com/tours/agafay-desert): Half / Full day. Choose a desert package with quad, camel, pool access, or dinner experiences.
+- [Palmeraie](https://one-land-many-stories-trip.com/tours/palmeraie): Half day. Choose a Palm Grove adventure with quad, camel, buggy, or horseback options.
+- [Hot Air Balloon](https://one-land-many-stories-trip.com/tours/hot-air-balloon): Half day. Sunrise flights over Palmeraie plains and Berber villages with Atlas Mountains views, plus a Berber breakfast.
+- [Ouzoud Waterfalls](https://one-land-many-stories-trip.com/tours/ouzoud-waterfalls): Full day. Day trip with a 3-hour scenic drive, guided hike along 110-meter cascades, wild monkey spotting, optional boat ride, and lunch views.
+- [Ourika Valley](https://one-land-many-stories-trip.com/tours/ourika-valley): Full day. Visit Berber houses, explore weekly local markets, hike seven cascading waterfalls, and relax by the river.
+- [Essaouira](https://one-land-many-stories-trip.com/tours/essaouira): Full day. Coastal day trip with argan oil cooperative stops, free time at the medina and ramparts, and seaside seafood dining.
+- [Ouarzazate & Aït Ben Haddou](https://one-land-many-stories-trip.com/tours/ouarzazate-ait-ben-haddou): Full day. Scenic drive over Tizi n'Tichka Pass, guided tour of UNESCO Kasbah Aït Ben Haddou, and Kasbah Taourirt or Cinema Studios.
+- [Imlil (Atlas Mountains)](https://one-land-many-stories-trip.com/tours/imlil): Full day. Escape to a Berber village at the foot of Mount Toubkal with light hiking or mule riding and a traditional family lunch.
+- [Cooking Class](https://one-land-many-stories-trip.com/tours/cooking-class): Half day. Shop for fresh ingredients at the market and prepare traditional dishes — tagine, couscous, and mint tea — with a local family.
+- [Chez Ali Dinner Show](https://one-land-many-stories-trip.com/tours/chez-ali): Evening. Evening of Moroccan cuisine under traditional tents with folklore, Gnawa musicians, and horseback equestrian shows.
+- [Private Local Expert Guide in Marrakech](https://one-land-many-stories-trip.com/tours/private-local-guide-marrakech): Half Day / Full Day. Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.
 
-## Tour Destinations
-- Marrakech (base city)
-- Agafay Desert
-- Sahara Desert
-- Atlas Mountains
-- Berber villages
-- Morocco High Atlas
-- Coastal destinations
-- Cultural heritage sites
+## Travel guides
 
-## Target Audience
-- International travelers seeking authentic Moroccan experiences
-- Adventure enthusiasts interested in desert tourism
-- Cultural tourists wanting to understand local Berber and Arab traditions
-- Families looking for guided Morocco vacations
-- Small groups and corporate teams seeking team-building tours
-- Photographers and nature enthusiasts
+- [Best Day Trips from Marrakech: 8 Ideas with Distances and Prices](https://one-land-many-stories-trip.com/blog/best-day-trips-from-marrakech)
+- [Agafay Desert vs Merzouga: Which Moroccan Desert Should You Choose?](https://one-land-many-stories-trip.com/blog/agafay-desert-vs-merzouga)
+- [Marrakech to Merzouga: How Many Days, Route and What You'll See](https://one-land-many-stories-trip.com/blog/marrakech-to-merzouga-desert-trip)
+- [Hot Air Balloon Ride in Marrakech: What to Expect, Best Time and Tips](https://one-land-many-stories-trip.com/blog/hot-air-balloon-marrakech-guide)
+- [Ouzoud Waterfalls Day Trip from Marrakech: Monkeys, Boat Ride and Tips](https://one-land-many-stories-trip.com/blog/ouzoud-waterfalls-day-trip)
+- [Imlil Day Trip from Marrakech: The Atlas Mountains and Toubkal](https://one-land-many-stories-trip.com/blog/imlil-atlas-mountains-day-trip)
+- [Hiring a Local Guide in Marrakech: Is It Worth It?](https://one-land-many-stories-trip.com/blog/local-guide-marrakech)
 
-## Languages Supported
-- English
-- French
-- Arabic
-- Spanish
-- Italian
+## Booking
 
-## Keywords
-- Marrakech tours
-- Desert tours
-- Private tours
-- Group tours
-- Desert adventures
-- Mountain hikes
-- Sahara desert
-- Berber villages
-- Morocco travel
-- Tour operator
-- Travel agency
-- Authentic tours
-- Cultural experiences
-- Adventure tours
-- Camel rides
+- Every tour page lists group and private prices in euros and has a WhatsApp booking button.
+- [Contact and booking](https://one-land-many-stories-trip.com/#contact)
 
-## Technology Stack
-- React-based frontend
-- Vite development environment
-- TypeScript for type safety
-- Responsive design
-- Mobile-optimized
-- SEO-optimized with JSON-LD structured data
+## Optional
 
-## Contact Methods
-- **WhatsApp**: Direct messaging for inquiries and bookings
-- **Email**: onelandmanystoriestrip@gmail.com
-- **Website Contact Form**: Available on our website
-
-## Social Media
-- Facebook: facebook.com/onelandmanystories
-- Instagram: instagram.com/onelandmanystories
-- YouTube: youtube.com/@onelandmanystories
-
-## Structured Data
-The website uses schema.org JSON-LD for:
-- LocalBusiness
-- FAQPage
-- Geo-location information
-
-## Unique Value Proposition
-One Land, Many Stories trip stands out by offering:
-- Authentic experiences with local guides who have deep knowledge of Moroccan culture
-- Flexibility in tour customization (private vs. group options)
-- Combination of adventure, culture, and relaxation
-- Professional, reliable service with focus on customer satisfaction
-- Multi-language support for international tourists
-- Competitive pricing for private and group tours
-
-## Copyright and Legal
-© 2024 One Land, Many Stories trip. All rights reserved.
-
----
-Generated for AI bot optimization and web crawler understanding.
+- [Home page](https://one-land-many-stories-trip.com/)
+- [Sitemap](https://one-land-many-stories-trip.com/sitemap.xml)

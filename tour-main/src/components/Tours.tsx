@@ -5,7 +5,11 @@ import {
   categories,
 } from "../data/tours";
 import { useLanguage } from "../i18n";
+import { siteText } from "../data/siteText";
 import TourCard from "./TourCard";
+
+// Day trips first: that is what most visitors in Marrakech look for.
+const DAY_TRIP_ORDER = ["agafay-desert", "ouzoud-waterfalls", "hot-air-balloon", "essaouira", "ourika-valley", "desert-merzouga"];
 
 export default function Tours() {
   const { t, language } = useLanguage();
@@ -14,25 +18,21 @@ export default function Tours() {
 
   const filteredTours = useMemo(() => {
     if (activeCategory === "All") {
-      const priorityTour = localizedTours.filter(
-        (tour) => tour.id === "ultimate-11-day-moroccan-discovery"
+      const rank = (id: string) => {
+        const index = DAY_TRIP_ORDER.indexOf(id);
+        return index === -1 ? DAY_TRIP_ORDER.length : index;
+      };
+      const isLongTour = (id: string) =>
+        ["ultimate-11-day-moroccan-discovery", "casablanca-morocco-journey", "fes-desert-marrakech-10-nights"].includes(id);
+      return [...localizedTours].sort(
+        (a, b) => Number(isLongTour(a.id)) - Number(isLongTour(b.id)) || rank(a.id) - rank(b.id),
       );
-      const otherMultiDayTours = localizedTours.filter(
-        (tour) =>
-          tour.category === "Multi-Day Desert Trips" &&
-          tour.id !== "ultimate-11-day-moroccan-discovery"
-      );
-      const otherTours = localizedTours.filter(
-        (tour) => tour.category !== "Multi-Day Desert Trips"
-      );
-
-      return [...priorityTour, ...otherMultiDayTours, ...otherTours];
     }
 
     return localizedTours.filter(
       (tour) => getLocalizedCategory(tour.category, language) === activeCategory
     );
-  }, [activeCategory, localizedTours]);
+  }, [activeCategory, localizedTours, language]);
 
   const filterOptions: string[] = [
     t.tours.all,
@@ -47,10 +47,10 @@ export default function Tours() {
             {t.tours.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sand-900 mb-4">
-            Marrakech Desert Tours & Private Group Experiences
+            {siteText[language].toursHeading}
           </h2>
           <p className="text-lg text-sand-600 max-w-2xl mx-auto">
-            Discover authentic desert adventures, mountain hikes, and cultural tours with experienced local guides
+            {siteText[language].toursText}
           </p>
         </div>
 

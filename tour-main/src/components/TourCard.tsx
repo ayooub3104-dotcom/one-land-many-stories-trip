@@ -5,128 +5,128 @@ import { useLanguage } from "../i18n";
 import ImageCarousel from "./ImageCarousel";
 
 const AGAFAY_IMAGES = [
-  "/Agafay Desert 5.jpeg",
-  "/Agafay Desert 6.jpeg",
-  "/Agafay Desert 4.jpeg",
-  "/Agafay Desert 3.jpeg",
-  "/Agafay Desert 2.jpeg",
-  "/Agafay Desert 1.jpeg",
+  "/images/agafay-desert-5.webp",
+  "/images/agafay-desert-6.webp",
+  "/images/agafay-desert-4.webp",
+  "/images/agafay-desert-3.webp",
+  "/images/agafay-desert-2.webp",
+  "/images/agafay-desert-1.webp",
 ];
 
 const PALMERAIE_IMAGES = [
-  "/Palmeraie 1.jpeg",
-  "/Palmeraie 2.jpeg",
-  "/Palmeraie 3.jpeg",
-  "/Palmeraie 4.jpeg",
-  "/Palmeraie 5.jpeg",
+  "/images/palmeraie-1.webp",
+  "/images/palmeraie-2.webp",
+  "/images/palmeraie-3.webp",
+  "/images/palmeraie-4.webp",
+  "/images/palmeraie-5.webp",
 ];
 
 const HOT_AIR_BALLOON_IMAGES = [
-  "/hot air balloon 1.jpeg",
-  "/hot air balloon 2.jpeg",
-  "/hot air balloon 3.jpeg",
-  "/hot air balloon 4.jpeg",
-  "/hot air balloon 5.jpeg",
+  "/images/hot-air-balloon-1.webp",
+  "/images/hot-air-balloon-2.webp",
+  "/images/hot-air-balloon-3.webp",
+  "/images/hot-air-balloon-4.webp",
+  "/images/hot-air-balloon-5.webp",
 ];
 
 const OUZOUD_IMAGES = [
-  "/ouzoud waterfalls 1.jpeg",
-  "/ouzoud waterfalls 2.jpeg",
-  "/ouzoud waterfalls 3.jpeg",
-  "/ouzoud waterfalls 4.jpeg",
-  "/ouzoud waterfalls 5.jpeg",
+  "/images/ouzoud-waterfalls-1.webp",
+  "/images/ouzoud-waterfalls-2.webp",
+  "/images/ouzoud-waterfalls-3.webp",
+  "/images/ouzoud-waterfalls-4.webp",
+  "/images/ouzoud-waterfalls-5.webp",
 ];
 
 const OURIKA_IMAGES = [
-  "/Ourika Valley 1.jpeg",
-  "/Ourika Valley 2.jpeg",
-  "/Ourika Valley 3.jpeg",
-  "/Ourika Valley 4.jpeg",
-  "/Ourika Valley 5.jpeg",
+  "/images/ourika-valley-1.webp",
+  "/images/ourika-valley-2.webp",
+  "/images/ourika-valley-3.webp",
+  "/images/ourika-valley-4.webp",
+  "/images/ourika-valley-5.webp",
 ];
 
 const ESSAOUIRA_IMAGES = [
-  "/essaouira 1.jpg",
-  "/essaouira 2.webp",
-  "/Essaouira 3.webp",
-  "/Essaouira 6.webp",
-  "/essaouira 4.jpg",
+  "/images/essaouira-1.webp",
+  "/images/essaouira-2.webp",
+  "/images/essaouira-3.webp",
+  "/images/essaouira-6.webp",
+  "/images/essaouira-4.webp",
 ];
 
 const OUARZAZATE_IMAGES = [
-  "/Ouarzazate & Aït Ben Haddou 1.jpg",
-  "/Ouarzazate & Aït Ben Haddou 2.jpg",
-  "/Ouarzazate & Aït Ben Haddou 3.jpeg",
-  "/Ouarzazate & Aït Ben Haddou 4.jpg",
-  "/Ouarzazate & Aït Ben Haddou 5.avif",
+  "/images/ouarzazate-and-ait-ben-haddou-1.webp",
+  "/images/ouarzazate-and-ait-ben-haddou-2.webp",
+  "/images/ouarzazate-and-ait-ben-haddou-3.webp",
+  "/images/ouarzazate-and-ait-ben-haddou-4.webp",
+  "/images/ouarzazate-and-ait-ben-haddou-5.webp",
 ];
 
 const IMLIL_IMAGES = [
-  "/Imlil (Atlas Mountains) 1.webp",
-  "/Imlil (Atlas Mountains) 2.jpg",
-  "/Imlil (Atlas Mountains) 3.jpg",
-  "/Imlil (Atlas Mountains) 4.jpg",
-  "/Imlil (Atlas Mountains) 5.jpg",
+  "/images/imlil-atlas-mountains-1.webp",
+  "/images/imlil-atlas-mountains-2.webp",
+  "/images/imlil-atlas-mountains-3.webp",
+  "/images/imlil-atlas-mountains-4.webp",
+  "/images/imlil-atlas-mountains-5.webp",
 ];
 
 const CHEZ_ALI_IMAGES = [
-  "/Chez Ali Dinner Show 1.jpg",
-  "/Chez Ali Dinner Show 2.jpg",
-  "/Chez Ali Dinner Show 3.jpg",
-  "/Chez Ali Dinner Show 4.jpg",
-  "/Chez Ali Dinner Show 5.jpg",
-  "/Chez Ali Dinner Show 6.jpg",
+  "/images/chez-ali-dinner-show-1.webp",
+  "/images/chez-ali-dinner-show-2.webp",
+  "/images/chez-ali-dinner-show-3.webp",
+  "/images/chez-ali-dinner-show-4.webp",
+  "/images/chez-ali-dinner-show-5.webp",
+  "/images/chez-ali-dinner-show-6.webp",
 ];
 
 const DESERT_CHEGAGA_IMAGES = [
-  "/Desert Chegaga 1.jpg",
-  "/Desert Chegaga 2.jpg",
-  "/Desert Chegaga 3.jpg",
-  "/Desert Chegaga 4.jpg",
-  "/Desert Chegaga 5.jpg",
+  "/images/desert-chegaga-1.webp",
+  "/images/desert-chegaga-2.webp",
+  "/images/desert-chegaga-3.webp",
+  "/images/desert-chegaga-4.webp",
+  "/images/desert-chegaga-5.webp",
 ];
 
 const DESERT_MERZOUGA_IMAGES = [
-  "/Desert Merzouga 1.jpg",
-  "/Desert Merzouga 2.jpeg",
-  "/Desert Merzouga 3.webp",
-  "/Desert Merzouga 4.jpg",
-  "/Desert Merzouga 5.webp",
-  "/Desert Merzouga 6.jpg",
+  "/images/desert-merzouga-1.webp",
+  "/images/desert-merzouga-2.webp",
+  "/images/desert-merzouga-3.webp",
+  "/images/desert-merzouga-4.webp",
+  "/images/desert-merzouga-5.webp",
+  "/images/desert-merzouga-6.webp",
 ];
 
 const ELEVEN_DAY_IMAGES = [
-  "/fes 1.png",
-  "/fes 2.png",
-  "/fes 3.png",
-  "/fes 4.png",
-  "/fes 5.png",
-  "/fes 6.png",
+  "/images/fes-1.webp",
+  "/images/fes-tours-2.webp",
+  "/images/fes-tours-3.webp",
+  "/images/fes-tours-4.webp",
+  "/images/fes-tours-5.webp",
+  "/images/fes-tours-6.webp",
 ];
 
 const FES_DESERT_MARRAKECH_IMAGES = [
-  "/Fes Tours 1.png",
-  "/Fes Tours 2.png",
-  "/Fes Tours 3.png",
-  "/Fes Tours 4.png",
-  "/Fes Tours 5.png",
-  "/Fes Tours 6.png",
-  "/Fes Tours 7.png",
+  "/images/fes-tours-1.webp",
+  "/images/fes-tours-2.webp",
+  "/images/fes-tours-3.webp",
+  "/images/fes-tours-4.webp",
+  "/images/fes-tours-5.webp",
+  "/images/fes-tours-6.webp",
+  "/images/fes-tours-7.webp",
 ];
 
 const CASABLANCA_MOROCCO_IMAGES = [
-  "/Casablanca 1.png",
-  "/Fes Tours 1.png",
-  "/Fes Tours 2.png",
-  "/Fes Tours 3.png",
-  "/Fes Tours 4.png",
-  "/Fes Tours 5.png",
-  "/Fes Tours 6.png",
-  "/Fes Tours 7.png",
+  "/images/casablanca-1.webp",
+  "/images/fes-tours-1.webp",
+  "/images/fes-tours-2.webp",
+  "/images/fes-tours-3.webp",
+  "/images/fes-tours-4.webp",
+  "/images/fes-tours-5.webp",
+  "/images/fes-tours-6.webp",
+  "/images/fes-tours-7.webp",
 ];
 
 const MARRAKECH_GUIDE_IMAGES = [
-  "/local-guide.jpg",
+  "/images/local-guide.webp",
 ];
 
 interface TourCardProps {
@@ -136,7 +136,7 @@ interface TourCardProps {
 }
 
 export default function TourCard({ tour, index }: TourCardProps) {
-  const { t, language } = useLanguage();
+  const { t, language, path } = useLanguage();
   const formatPrice = (price: string) =>
     price === "On request" ? "On request" : `${t.tours.from} ${price}`;
 
@@ -161,7 +161,7 @@ export default function TourCard({ tour, index }: TourCardProps) {
   };
 
   const actionLabel = tour.options ? t.tours.viewActivities : t.tours.viewDetails;
-  const tourPath = `/tours/${tour.id}`;
+  const tourPath = path(`/tours/${tour.id}`);
   const carouselImages =
     tour.id === "agafay-desert"
       ? AGAFAY_IMAGES

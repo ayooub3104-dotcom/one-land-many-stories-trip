@@ -43,8 +43,13 @@ export const contactInfo = {
   address: "Marrakesh Derb Tizougarine rue Dar El Bacha, 40030",
 };
 
-export function getTourWhatsAppLink(tour: Pick<Tour, "name" | "duration" | "groupPrice">) {
-  const price = tour.groupPrice ? ` Price from ${tour.groupPrice}.` : "";
+export function getTourWhatsAppLink(tour: Pick<Tour, "name" | "duration" | "groupPrice" | "options">) {
+  // For tours with packages, quote the cheapest package (the price shown on the page).
+  const optionPrices = (tour.options ?? [])
+    .map((option) => Number.parseFloat(option.groupPrice.match(/\d+(?:\.\d+)?/)?.[0] ?? ""))
+    .filter((value) => Number.isFinite(value));
+  const fromPrice = optionPrices.length ? `${Math.min(...optionPrices)} €` : tour.groupPrice;
+  const price = fromPrice ? ` Price from ${fromPrice}.` : "";
   const message = `Hello! I'm interested in the tour: ${tour.name} (${tour.duration}).${price} Can you send me more information?`;
   return `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(message)}`;
 }
@@ -70,7 +75,7 @@ const baseTours: Tour[] = [
     privatePrice: "1500 €",
     pickUpTime: "Tangier",
     duration: "11 Days / 10 Nights",
-    image: "/Desert Merzouga 6.jpg",
+    image: "/images/desert-merzouga-6.webp",
     highlights: [
       "Chefchaouen and Akchour Waterfalls",
       "Fes medina and Marrakech souks",
@@ -91,7 +96,7 @@ const baseTours: Tour[] = [
     privatePrice: "1800 €",
     pickUpTime: "Casablanca",
     duration: "10 Days / 9 Nights",
-    image: "/Casablanca 1.png",
+    image: "/images/casablanca-1.webp",
     mapEmbedUrl:
       "https://maps.google.com/maps/d/embed?mid=1efZQbk4SW9PkskSyr5d7Kq2Egveg4FE&ehbc=2E312F",
     highlights: [
@@ -116,7 +121,7 @@ const baseTours: Tour[] = [
     privatePrice: "2000 €",
     pickUpTime: "Fes",
     duration: "11 Days / 10 Nights",
-    image: "/Fes Tours 1.png",
+    image: "/images/fes-tours-1.webp",
     mapEmbedUrl:
       "https://maps.google.com/maps/d/embed?mid=1PVEgup3feetdScwDWNCaI-HwNETWhGY&ehbc=2E312F",
     highlights: [
@@ -137,9 +142,9 @@ const baseTours: Tour[] = [
     description:
       "Just a short drive from Marrakech, the rocky Agafay Desert offers a stunning escape with a variety of activities. Ride camels across the stone desert landscape, feel the thrill of quad biking over rugged terrain, and enjoy time by the pool or a traditional dinner and live show under the stars.",
     inclusions: "Transportation + activity",
-    groupPrice: "20 €",
-    privatePrice: "80 €",
-    pickUpTime: "15:00 PM / 22:00 PM",
+    groupPrice: "30 €",
+    privatePrice: "90 €",
+    pickUpTime: "9 AM / 2 PM / 3 PM",
     duration: "Half / Full day",
     image:
       "https://images.pexels.com/photos/24193958/pexels-photo-24193958.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
@@ -210,8 +215,8 @@ const baseTours: Tour[] = [
     description:
       "Explore the lush Palmeraie — Marrakech's vast palm grove — on a half-day adventure. Choose from quad biking, dune buggy rides, camel treks through the oasis, or horseback riding along shaded trails. A perfect blend of adrenaline and natural beauty just outside the city.",
     inclusions: "Transportation + activity",
-    groupPrice: "20 €",
-    privatePrice: "40 €",
+    groupPrice: "30 €",
+    privatePrice: "50 €",
     pickUpTime: "9:00 AM / 2:00 PM",
     duration: "Half day",
     image:
@@ -505,7 +510,7 @@ const baseTours: Tour[] = [
     privatePriceLabel: "Full Day",
     pickUpTime: "Marrakech",
     duration: "Half Day / Full Day",
-    image: "/local-guide.jpg",
+    image: "/images/local-guide.webp",
     highlights: [
       "Local expert guide, born and raised in Marrakech",
       "Multilingual guide: English, French, Spanish, Arabic, and more",
@@ -615,7 +620,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       description:
         "À seulement une courte distance de Marrakech, le désert rocheux d'Agafay offre une escapade magnifique avec de nombreuses activités. Promenez-vous à dos de chameau dans le paysage désertique, ressentez l'adrénaline du quad sur des terrains accidentés, et profitez de la piscine ou d'un dîner traditionnel et d'un spectacle vivant sous les étoiles.",
       inclusions: "Transport + activité",
-      pickUpTime: "15:00 / 22:00",
+      pickUpTime: "9h / 14h / 15h",
       duration: "Demi / journée complète",
       highlights: [
         "Choisissez votre forfait Agafay préféré",
@@ -624,13 +629,13 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Horaires de prise en charge flexibles toute la journée",
       ],
       options: [
-        { title: "Transport + Quad + Chameau + piscine + dîner & spectacle", inclusions: "Balade en quad, chameau, accès piscine, dîner & spectacle", groupPrice: "40 €", privatePrice: "170 €", pickUpTime: "15h" },
-        { title: "Transport + Quad + piscine + dîner & spectacle", inclusions: "Quad, accès piscine, dîner & spectacle", groupPrice: "35 €", privatePrice: "150 €", pickUpTime: "15h" },
-        { title: "Transport + Chameau + piscine + dîner & spectacle", inclusions: "Chameau, accès piscine, dîner & spectacle", groupPrice: "30 €", privatePrice: "120 €", pickUpTime: "15h" },
-        { title: "Transport + piscine & déjeuner", inclusions: "Accès piscine et déjeuner", groupPrice: "45 €", privatePrice: "120 €", pickUpTime: "9h" },
-        { title: "Transport + piscine + dîner & spectacle", inclusions: "Accès piscine, dîner & spectacle", groupPrice: "25 €", privatePrice: "120 €", pickUpTime: "15h" },
-        { title: "Transport + Quad 2h", inclusions: "Aventure quad de 2 heures", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "9h / 14h" },
-        { title: "Transport + Chameau 1h", inclusions: "Trek chameau de 1 heure", groupPrice: "20 €", privatePrice: "80 €", pickUpTime: "9h / 14h" },
+        { title: "Transport + Quad + Chameau + piscine + dîner & spectacle", inclusions: "Balade en quad, chameau, accès piscine, dîner & spectacle", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "15h" },
+        { title: "Transport + Quad + piscine + dîner & spectacle", inclusions: "Quad, accès piscine, dîner & spectacle", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "15h" },
+        { title: "Transport + Chameau + piscine + dîner & spectacle", inclusions: "Chameau, accès piscine, dîner & spectacle", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "15h" },
+        { title: "Transport + piscine & déjeuner", inclusions: "Accès piscine et déjeuner", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9h" },
+        { title: "Transport + piscine + dîner & spectacle", inclusions: "Accès piscine, dîner & spectacle", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "15h" },
+        { title: "Transport + Quad 2h", inclusions: "Aventure quad de 2 heures", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9h / 14h" },
+        { title: "Transport + Chameau 1h", inclusions: "Trek chameau de 1 heure", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9h / 14h" },
       ],
     },
     palmeraie: {
@@ -648,12 +653,12 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Mélange idéal entre adrénaline et nature pittoresque",
       ],
       options: [
-        { title: "Transport + Quad 2H + Chameau 1H", inclusions: "Quad 2h + chameau 1h", groupPrice: "30 €", privatePrice: "80 €", pickUpTime: "9h / 14h" },
-        { title: "Transport & Quad 2H", inclusions: "Balade en quad 2h", groupPrice: "25 €", privatePrice: "70 €", pickUpTime: "9h / 14h" },
-        { title: "Transport & Chameau 1H", inclusions: "Trek chameau 1h", groupPrice: "20 €", privatePrice: "40 €", pickUpTime: "9h / 14h" },
-        { title: "Transport + Quad 2H & Cheval 1H", inclusions: "Quad 2h + cheval 1h", groupPrice: "50 €", privatePrice: "120 €", pickUpTime: "9h / 14h" },
-        { title: "Transport & Cheval 1h", inclusions: "Balade à cheval 1h", groupPrice: "30 €", privatePrice: "75 €", pickUpTime: "9h / 14h" },
-        { title: "Transport & Buggy 2h", inclusions: "Aventure buggy 2h", groupPrice: "40 €", privatePrice: "100 €", pickUpTime: "9h / 14h" },
+        { title: "Transport + Quad 2H + Chameau 1H", inclusions: "Quad 2h + chameau 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9h / 14h" },
+        { title: "Transport & Quad 2H", inclusions: "Balade en quad 2h", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9h / 14h" },
+        { title: "Transport & Chameau 1H", inclusions: "Trek chameau 1h", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9h / 14h" },
+        { title: "Transport + Quad 2H & Cheval 1H", inclusions: "Quad 2h + cheval 1h", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9h / 14h" },
+        { title: "Transport & Cheval 1h", inclusions: "Balade à cheval 1h", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9h / 14h" },
+        { title: "Transport & Buggy 2h", inclusions: "Aventure buggy 2h", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9h / 14h" },
       ],
     },
     "hot-air-balloon": {
@@ -747,7 +752,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       ],
     },
     "cooking-class": {
-      name: "Classe de cuisine",
+      name: "Cours de cuisine",
       shortDescription: "Achetez des ingrédients frais au marché et préparez des plats traditionnels — tagine, couscous et thé à la menthe — avec une famille locale.",
       description:
         "Plongez dans la cuisine marocaine avec un atelier de cuisine pratique. Commencez au marché local pour acheter des ingrédients frais, puis apprenez à préparer des plats traditionnels — tagine, couscous et thé à la menthe — dans la maison d'une famille locale.",
@@ -867,7 +872,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       description:
         "على بعد رحلة قصيرة من مراكش، تقدم صحراء أغافي الصخرية فرصة مذهلة بمجموعة متنوعة من الأنشطة. اركب الجمال عبر المناظر الصحراوية الحجرية، واستمتع بالإثارة في ركوب الكواد عبر التضاريس الوعرة، واستمتع بقضاء الوقت في المسبح أو عشاء تقليدي وعرض حي تحت النجوم.",
       inclusions: "النقل + النشاط",
-      pickUpTime: "15:00 / 22:00",
+      pickUpTime: "9 صباحًا / 2 بعد الزوال / 3 بعد الزوال",
       duration: "نصف / يوم كامل",
       highlights: [
         "اختر باقة أنشطة أغافي المفضلة",
@@ -876,17 +881,17 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "أوقات استلام مرنة طوال اليوم",
       ],
       options: [
-        { title: "النقل + كواد + جمل + مسبح + عشاء وعرض", inclusions: "ركوب كواد، ركوب جمل، الدخول إلى المسبح، عشاء وعرض", groupPrice: "40 €", privatePrice: "170 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + كواد + مسبح + عشاء وعرض", inclusions: "ركوب كواد، الوصول للمسبح، عشاء وعرض", groupPrice: "35 €", privatePrice: "150 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + جمل + مسبح + عشاء وعرض", inclusions: "ركوب جمل، الوصول للمسبح، عشاء وعرض", groupPrice: "30 €", privatePrice: "120 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + مسبح + غداء", inclusions: "وصول المسبح والغداء", groupPrice: "45 €", privatePrice: "120 €", pickUpTime: "9 صباحًا" },
-        { title: "النقل + مسبح + عشاء وعرض", inclusions: "وصول المسبح، عشاء وعرض", groupPrice: "25 €", privatePrice: "120 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + كواد لمدة ساعتين", inclusions: "مغامرة كواد لمدة ساعتين", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + جمل لمدة ساعة", inclusions: "رحلة جمل لمدة ساعة", groupPrice: "20 €", privatePrice: "80 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + كواد + جمل + مسبح + عشاء وعرض", inclusions: "ركوب كواد، ركوب جمل، الدخول إلى المسبح، عشاء وعرض", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "3 مساءً" },
+        { title: "النقل + كواد + مسبح + عشاء وعرض", inclusions: "ركوب كواد، الوصول للمسبح، عشاء وعرض", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "3 مساءً" },
+        { title: "النقل + جمل + مسبح + عشاء وعرض", inclusions: "ركوب جمل، الوصول للمسبح، عشاء وعرض", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "3 مساءً" },
+        { title: "النقل + مسبح + غداء", inclusions: "وصول المسبح والغداء", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9 صباحًا" },
+        { title: "النقل + مسبح + عشاء وعرض", inclusions: "وصول المسبح، عشاء وعرض", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "3 مساءً" },
+        { title: "النقل + كواد لمدة ساعتين", inclusions: "مغامرة كواد لمدة ساعتين", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + جمل لمدة ساعة", inclusions: "رحلة جمل لمدة ساعة", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9 صباحًا / 2 مساءً" },
       ],
     },
     palmeraie: {
-      name: "بالمرائي",
+      name: "واحة النخيل (Palmeraie)",
       shortDescription: "اختر مغامرة في النخيل مع خيارات الكواد والجمل والبوغي والخيول.",
       description:
         "استكشف بالمرائي الخصبة — غابة النخيل الواسعة في مراكش — في مغامرة نصف يومية. اختر بين ركوب الكواد، أو سيارات البوغي الصحراوية، أو رحلات الجمل عبر الواحة، أو ركوب الخيل على المسارات المظللة. مزيج مثالي من الإثارة والجمال الطبيعي خارج المدينة مباشرة.",
@@ -900,12 +905,12 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "مزيج مثالي من الإثارة والمناظر الطبيعية",
       ],
       options: [
-        { title: "النقل + كواد 2س + جمل 1س", inclusions: "كواد 2 ساعة + جمل 1 ساعة", groupPrice: "30 €", privatePrice: "80 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + كواد 2س", inclusions: "رحلة كواد 2 ساعة", groupPrice: "25 €", privatePrice: "70 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + جمل 1س", inclusions: "رحلة جمل 1 ساعة", groupPrice: "20 €", privatePrice: "40 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + كواد 2س + حصان 1س", inclusions: "كواد 2 ساعة + ركوب حصان 1 ساعة", groupPrice: "50 €", privatePrice: "120 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + حصان 1س", inclusions: "ركوب حصان 1 ساعة", groupPrice: "30 €", privatePrice: "75 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + بوغي 2س", inclusions: "مغامرة بوغي 2 ساعة", groupPrice: "40 €", privatePrice: "100 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + كواد 2س + جمل 1س", inclusions: "كواد 2 ساعة + جمل 1 ساعة", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + كواد 2س", inclusions: "رحلة كواد 2 ساعة", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + جمل 1س", inclusions: "رحلة جمل 1 ساعة", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + كواد 2س + حصان 1س", inclusions: "كواد 2 ساعة + ركوب حصان 1 ساعة", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + حصان 1س", inclusions: "ركوب حصان 1 ساعة", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + بوغي 2س", inclusions: "مغامرة بوغي 2 ساعة", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9 صباحًا / 2 مساءً" },
       ],
     },
     "hot-air-balloon": {
@@ -1014,7 +1019,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       ],
     },
     "chez-ali": {
-      name: "عشاء وشاشة Chez Ali",
+      name: "عشاء وعرض Chez Ali",
       shortDescription: "مساء من المطبخ المغربي تحت الخيام التقليدية مع عروض فلكلورية وموسيقيي Gnawa وعروض الفروسية.",
       description:
         "قضِ ليلة لا تُنسى في Chez Ali، وهو مكان عرض عشاء رائع خارج مراكش. تناول المأكولات المغربية التقليدية المقدم تحت الخيام المزخرفة الكبيرة، ثم استمتع بعرض متنوع يشمل العروض الفلكلورية وموسيقيي Gnawa والمشهد الفروسية المثير Fantasia.",
@@ -1119,7 +1124,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       description:
         "A solo unos minutos de Marrakech, el rocoso desierto de Agafay ofrece una escapada fascinante con una variedad de actividades. Pasea en camello por el paisaje desértico, siente la emoción del quad sobre terrenos accidentados y disfruta del tiempo en la piscina o de una cena tradicional con espectáculo bajo las estrellas.",
       inclusions: "Transporte + actividad",
-      pickUpTime: "15:00 / 22:00",
+      pickUpTime: "9:00 / 14:00 / 15:00",
       duration: "Media / jornada completa",
       highlights: [
         "Elige tu paquete de actividades de Agafay",
@@ -1128,13 +1133,13 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Horarios flexibles de recogida durante todo el día",
       ],
       options: [
-        { title: "Transporte + Quad + Camello + piscina + cena y espectáculo", inclusions: "Paseo en quad, paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "40 €", privatePrice: "170 €", pickUpTime: "3 PM" },
-        { title: "Transporte + Quad + piscina + cena y espectáculo", inclusions: "Quad, acceso a la piscina, cena y espectáculo", groupPrice: "35 €", privatePrice: "150 €", pickUpTime: "3 PM" },
-        { title: "Transporte + Camello + piscina + cena y espectáculo", inclusions: "Paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "30 €", privatePrice: "120 €", pickUpTime: "3 PM" },
-        { title: "Transporte + piscina y almuerzo", inclusions: "Acceso a la piscina y almuerzo", groupPrice: "45 €", privatePrice: "120 €", pickUpTime: "9 AM" },
-        { title: "Transporte + piscina + cena y espectáculo", inclusions: "Acceso a la piscina, cena y espectáculo", groupPrice: "25 €", privatePrice: "120 €", pickUpTime: "3 PM" },
-        { title: "Transporte + quad 2h", inclusions: "Aventura en quad de 2 horas", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + camello 1h", inclusions: "Paseo en camello de 1 hora", groupPrice: "20 €", privatePrice: "80 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Quad + Camello + piscina + cena y espectáculo", inclusions: "Paseo en quad, paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "3 PM" },
+        { title: "Transporte + Quad + piscina + cena y espectáculo", inclusions: "Quad, acceso a la piscina, cena y espectáculo", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "3 PM" },
+        { title: "Transporte + Camello + piscina + cena y espectáculo", inclusions: "Paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "3 PM" },
+        { title: "Transporte + piscina y almuerzo", inclusions: "Acceso a la piscina y almuerzo", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9 AM" },
+        { title: "Transporte + piscina + cena y espectáculo", inclusions: "Acceso a la piscina, cena y espectáculo", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "3 PM" },
+        { title: "Transporte + quad 2h", inclusions: "Aventura en quad de 2 horas", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + camello 1h", inclusions: "Paseo en camello de 1 hora", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9 AM / 2 PM" },
       ],
     },
     palmeraie: {
@@ -1152,12 +1157,12 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Combinación ideal de emoción y naturaleza escénica",
       ],
       options: [
-        { title: "Transporte + Quad 2H + Camello 1H", inclusions: "Quad 2h + camello 1h", groupPrice: "30 €", privatePrice: "80 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Quad 2H", inclusions: "Paseo en quad 2h", groupPrice: "25 €", privatePrice: "70 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Camello 1H", inclusions: "Paseo en camello 1h", groupPrice: "20 €", privatePrice: "40 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Quad 2H + Caballo 1H", inclusions: "Quad 2h + paseo a caballo 1h", groupPrice: "50 €", privatePrice: "120 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Caballo 1h", inclusions: "Paseo a caballo 1h", groupPrice: "30 €", privatePrice: "75 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Buggy 2h", inclusions: "Aventura en buggy 2h", groupPrice: "40 €", privatePrice: "100 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Quad 2H + Camello 1H", inclusions: "Quad 2h + camello 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Quad 2H", inclusions: "Paseo en quad 2h", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Camello 1H", inclusions: "Paseo en camello 1h", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Quad 2H + Caballo 1H", inclusions: "Quad 2h + paseo a caballo 1h", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Caballo 1h", inclusions: "Paseo a caballo 1h", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Buggy 2h", inclusions: "Aventura en buggy 2h", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9 AM / 2 PM" },
       ],
     },
     "hot-air-balloon": {
@@ -1371,7 +1376,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       description:
         "A breve distanza da Marrakech, il roccioso deserto di Agafay offre un'esperienza straordinaria con una varietà di attività. Fai un giro in cammello tra il paesaggio desertico, vivi l'adrenalina del quad tra terreno accidentato e goditi il tempo in piscina oppure una cena tradizionale e uno spettacolo sotto le stelle.",
       inclusions: "Trasporto + attività",
-      pickUpTime: "15:00 / 22:00",
+      pickUpTime: "9:00 / 14:00 / 15:00",
       duration: "Mezza / giornata intera",
       highlights: [
         "Scegli il tuo pacchetto preferito ad Agafay",
@@ -1380,13 +1385,13 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Orari di ritiro flessibili durante tutto il giorno",
       ],
       options: [
-        { title: "Trasporto + Quad + Cammello + piscina + cena & spettacolo", inclusions: "Giro in quad, giro in cammello, accesso piscina, cena & spettacolo", groupPrice: "40 €", privatePrice: "170 €", pickUpTime: "15:00" },
-        { title: "Trasporto + Quad + piscina + cena & spettacolo", inclusions: "Quad, accesso piscina, cena & spettacolo", groupPrice: "35 €", privatePrice: "150 €", pickUpTime: "15:00" },
-        { title: "Trasporto + Cammello + piscina + cena & spettacolo", inclusions: "Cammello, accesso piscina, cena & spettacolo", groupPrice: "30 €", privatePrice: "120 €", pickUpTime: "15:00" },
-        { title: "Trasporto + piscina & pranzo", inclusions: "Accesso piscina e pranzo", groupPrice: "45 €", privatePrice: "120 €", pickUpTime: "9:00" },
-        { title: "Trasporto + piscina + cena & spettacolo", inclusions: "Accesso piscina, cena & spettacolo", groupPrice: "25 €", privatePrice: "120 €", pickUpTime: "15:00" },
-        { title: "Trasporto + quad 2h", inclusions: "Avventura quad di 2 ore", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "9:00 / 14:00" },
-        { title: "Trasporto + cammello 1h", inclusions: "Trekking in cammello di 1 ora", groupPrice: "20 €", privatePrice: "80 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Quad + Cammello + piscina + cena & spettacolo", inclusions: "Giro in quad, giro in cammello, accesso piscina, cena & spettacolo", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "15:00" },
+        { title: "Trasporto + Quad + piscina + cena & spettacolo", inclusions: "Quad, accesso piscina, cena & spettacolo", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "15:00" },
+        { title: "Trasporto + Cammello + piscina + cena & spettacolo", inclusions: "Cammello, accesso piscina, cena & spettacolo", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "15:00" },
+        { title: "Trasporto + piscina & pranzo", inclusions: "Accesso piscina e pranzo", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9:00" },
+        { title: "Trasporto + piscina + cena & spettacolo", inclusions: "Accesso piscina, cena & spettacolo", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "15:00" },
+        { title: "Trasporto + quad 2h", inclusions: "Avventura quad di 2 ore", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + cammello 1h", inclusions: "Trekking in cammello di 1 ora", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9:00 / 14:00" },
       ],
     },
     palmeraie: {
@@ -1404,12 +1409,12 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
         "Combinazione ideale tra adrenalina e natura scenica",
       ],
       options: [
-        { title: "Trasporto + Quad 2H + Cammello 1H", inclusions: "Quad 2h + cammello 1h", groupPrice: "30 €", privatePrice: "80 €", pickUpTime: "9:00 / 14:00" },
-        { title: "Trasporto + Quad 2H", inclusions: "Giro in quad 2h", groupPrice: "25 €", privatePrice: "70 €", pickUpTime: "9:00 / 14:00" },
-        { title: "Trasporto + Cammello 1H", inclusions: "Trekking in cammello 1h", groupPrice: "20 €", privatePrice: "40 €", pickUpTime: "9:00 / 14:00" },
-        { title: "Trasporto + Quad 2H & Cavallo 1H", inclusions: "Quad 2h + giro a cavallo 1h", groupPrice: "50 €", privatePrice: "120 €", pickUpTime: "9:00 / 14:00" },
-        { title: "Trasporto + Cavallo 1h", inclusions: "Giro a cavallo 1h", groupPrice: "30 €", privatePrice: "75 €", pickUpTime: "9:00 / 14:00" },
-        { title: "Trasporto + Buggy 2h", inclusions: "Avventura buggy 2h", groupPrice: "40 €", privatePrice: "100 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Quad 2H + Cammello 1H", inclusions: "Quad 2h + cammello 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Quad 2H", inclusions: "Giro in quad 2h", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Cammello 1H", inclusions: "Trekking in cammello 1h", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Quad 2H & Cavallo 1H", inclusions: "Quad 2h + giro a cavallo 1h", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Cavallo 1h", inclusions: "Giro a cavallo 1h", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Trasporto + Buggy 2h", inclusions: "Avventura buggy 2h", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9:00 / 14:00" },
       ],
     },
     "hot-air-balloon": {

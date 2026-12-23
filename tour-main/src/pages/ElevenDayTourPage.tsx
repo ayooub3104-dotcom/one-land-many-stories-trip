@@ -3,15 +3,19 @@ import { Head } from "vite-react-ssg";
 import { ArrowDown, ArrowRight, Car, Check, ChevronDown, Clock3, Globe2, Heart, Languages, MapPin, MessageCircle, Moon, X, type LucideIcon } from "lucide-react";
 import { getLocalizedTours, getTourWhatsAppLink } from "../data/tours";
 import { useLanguage, type LanguageCode } from "../i18n";
+import MobileBookBar from "../components/MobileBookBar";
+import { absoluteUrl } from "../lang";
+import { siteText } from "../data/siteText";
 import ImageCarousel from "../components/ImageCarousel";
+import { seoDescription, seoTitle, toAbsoluteUrl } from "../seo";
 
 const heroImages = [
-  "/fes 1.png",
-  "/fes 2.png",
-  "/fes 3.png",
-  "/fes 4.png",
-  "/fes 5.png",
-  "/fes 6.png",
+  "/images/fes-1.webp",
+  "/images/fes-tours-2.webp",
+  "/images/fes-tours-3.webp",
+  "/images/fes-tours-4.webp",
+  "/images/fes-tours-5.webp",
+  "/images/fes-tours-6.webp",
 ];
 type TourPageContent = {
   eyebrow: string; heroTitle: string; heroDescription: string; book: string; explore: string;
@@ -78,14 +82,14 @@ function renderDayDescription(description: string): ReactNode {
 }
 
 function Accordion({ title, children, open, onClick }: { title: string; children: ReactNode; open: boolean; onClick: () => void }) {
-  return <div className="border-b border-sand-200 last:border-b-0"><button onClick={onClick} className="flex w-full items-center justify-between gap-4 py-5 text-left text-sand-900" aria-expanded={open}><span className="font-semibold">{title}</span><ChevronDown className={`h-5 w-5 flex-shrink-0 text-terracotta-500 transition-transform ${open ? "rotate-180" : ""}`} /></button>{open && <div className="pb-5 pr-8 text-sm leading-7 text-sand-700">{children}</div>}</div>;
+  return <div className="border-b border-sand-200 last:border-b-0"><button onClick={onClick} className="flex w-full items-center justify-between gap-4 py-5 text-left text-sand-900" aria-expanded={open}><span className="font-semibold">{title}</span><ChevronDown className={`h-5 w-5 flex-shrink-0 text-terracotta-500 transition-transform ${open ? "rotate-180" : ""}`} /></button><div hidden={!open} className="pb-5 pr-8 text-sm leading-7 text-sand-700">{children}</div></div>;
 }
 
 export default function ElevenDayTourPage() {
   const [openDay, setOpenDay] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const [openOptional, setOpenOptional] = useState(-1);
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const tour = getLocalizedTours(language).find((item) => item.id === "ultimate-11-day-moroccan-discovery");
   const content = pageContent[language];
 
@@ -94,42 +98,69 @@ export default function ElevenDayTourPage() {
   const whatsappLink = getTourWhatsAppLink(tour);
   return <>
     <Head>
-      <title>{tour.name} | One Land, Many Stories</title>
-      <meta name="description" content={tour.description} />
-      <link rel="canonical" href={`https://one-land-many-stories-trip.com/tours/${tour.id}`} />
+      <title>{seoTitle(tour.name, tour.id, language)}</title>
+      <meta name="description" content={seoDescription(tour.shortDescription, tour.description)} />
+      <link rel="canonical" href={absoluteUrl(`/tours/${tour.id}`, language)} />
       <meta property="og:type" content="website" />
-      <meta property="og:title" content={`${tour.name} | One Land, Many Stories`} />
-      <meta property="og:description" content={tour.description} />
-      <meta property="og:image" content={heroImages[0]} />
-      <meta property="og:url" content={`https://one-land-many-stories-trip.com/tours/${tour.id}`} />
+      <meta property="og:title" content={seoTitle(tour.name, tour.id, language)} />
+      <meta property="og:description" content={seoDescription(tour.shortDescription, tour.description)} />
+      <meta property="og:image" content={toAbsoluteUrl(heroImages[0])} />
+      <meta property="og:url" content={absoluteUrl(`/tours/${tour.id}`, language)} />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={`${tour.name} | One Land, Many Stories`} />
-      <meta name="twitter:description" content={tour.description} />
-      <meta name="twitter:image" content={heroImages[0]} />
+      <meta name="twitter:title" content={seoTitle(tour.name, tour.id, language)} />
+      <meta name="twitter:description" content={seoDescription(tour.shortDescription, tour.description)} />
+      <meta name="twitter:image" content={toAbsoluteUrl(heroImages[0])} />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
         "@type": "TouristTrip",
         name: tour.name,
         description: tour.description,
-        image: heroImages[0],
-        url: `https://one-land-many-stories-trip.com/tours/${tour.id}`,
+        image: toAbsoluteUrl(heroImages[0]),
+        url: absoluteUrl(`/tours/${tour.id}`, language),
         offers: {
           "@type": "Offer",
           priceCurrency: "EUR",
           price: Number.parseFloat(tour.groupPrice),
         },
+        provider: {
+          "@type": "TravelAgency",
+          "@id": "https://one-land-many-stories-trip.com/#organization",
+          name: "One Land, Many Stories trip",
+          url: "https://one-land-many-stories-trip.com",
+        },
+      })}</script>
+      <script type="application/ld+json">{JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.nav.home, item: absoluteUrl("/", language) },
+          { "@type": "ListItem", position: 2, name: t.nav.tours, item: absoluteUrl("/#tours", language) },
+          { "@type": "ListItem", position: 3, name: tour.name, item: absoluteUrl(`/tours/${tour.id}`, language) },
+        ],
+      })}</script>
+      <script type="application/ld+json">{JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: content.faqs
+          .filter(([, answer]) => typeof answer === "string")
+          .map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
       })}</script>
     </Head>
     <main className="bg-white text-sand-900">
-      <section className="relative flex min-h-[620px] items-end overflow-hidden bg-sand-900 sm:min-h-[700px]"><ImageCarousel images={heroImages} alt={tour.name} className="absolute inset-0 h-full w-full"><div className="absolute inset-0 bg-gradient-to-t from-sand-900 via-sand-900/45 to-sand-900/10" /><div className="container-px relative z-10 mx-auto w-full max-w-6xl pb-16 pt-40 sm:pb-24"><p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-sand-200">{content.eyebrow}</p><h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-6xl lg:text-7xl">{content.heroTitle}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-sand-100 sm:text-xl">{content.heroDescription}</p><a href={whatsappLink} target="_blank" rel="noopener noreferrer" onPointerDown={(event) => event.stopPropagation()} className="pointer-events-auto btn-primary mt-9"><MessageCircle className="h-5 w-5" />{content.book}<ArrowRight className="h-4 w-4" /></a></div><a href="#facts" className="pointer-events-auto absolute bottom-5 right-6 z-10 hidden items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-white/75 transition-colors hover:text-white sm:flex">{content.explore} <ArrowDown className="h-4 w-4" /></a></ImageCarousel></section>
+      <section className="relative h-[640px] overflow-hidden bg-sand-900 sm:h-[700px]"><ImageCarousel images={heroImages} alt={tour.name} className="h-full w-full" priority hideArrowsOnPhones><div className="absolute inset-0 bg-gradient-to-t from-sand-900 via-sand-900/45 to-sand-900/10" /><div className="container-px absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-6xl pb-14 sm:pb-24"><p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-sand-200">{content.eyebrow}</p><h1 className="max-w-4xl font-display text-3xl font-bold leading-[1.12] text-white sm:text-6xl lg:text-7xl">{content.heroTitle}</h1><p className="mt-6 max-w-2xl text-base leading-7 text-sand-100 sm:text-xl sm:leading-8">{content.heroDescription}</p><a href={whatsappLink} target="_blank" rel="noopener noreferrer" onPointerDown={(event) => event.stopPropagation()} className="pointer-events-auto btn-primary mt-9"><MessageCircle className="h-5 w-5" />{content.book}<ArrowRight className="h-4 w-4" /></a></div><a href="#facts" className="pointer-events-auto absolute bottom-5 right-6 z-10 hidden items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-white/75 transition-colors hover:text-white sm:flex">{content.explore} <ArrowDown className="h-4 w-4" /></a></ImageCarousel></section>
       <section id="facts" className="border-b border-sand-200 bg-sand-50"><div className="container-px mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-sand-200 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">{content.facts.map(([label, value, Icon]) => <div key={label} className="flex min-h-[132px] flex-col justify-center gap-3 px-4 py-6 first:pl-0 sm:px-6 lg:px-5"><Icon className="h-5 w-5 text-terracotta-500" /><div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-sand-500">{label}</p><p className="mt-1 text-sm font-semibold leading-5 text-sand-900">{value}</p></div></div>)}</div></section>
       <section className="section-py container-px mx-auto max-w-6xl"><div className="mb-10 max-w-2xl"><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">{content.highlightsEyebrow}</p><h2 className="font-display text-4xl font-bold text-sand-900 sm:text-5xl">{content.highlightsTitle}</h2></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{content.highlights.map(([title, text, icon]) => <article key={title} className="group rounded-xl border border-sand-200 bg-sand-50 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-terracotta-300 hover:bg-white hover:shadow-xl hover:shadow-sand-900/10"><span className="text-3xl" aria-hidden="true">{icon}</span><h3 className="mt-5 font-display text-xl font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-sand-700">{text}</p></article>)}</div></section>
       <section className="bg-sand-50 section-py"><div className="container-px mx-auto max-w-6xl"><div className="mb-10 max-w-2xl"><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">{content.routeEyebrow}</p><h2 className="font-display text-4xl font-bold sm:text-5xl">{content.routeTitle}</h2></div><div className="relative max-w-4xl border-l-2 border-sand-300 pl-7 sm:pl-10">{content.itinerary.map(([day, title, description], index) => <div key={day} className="relative"><span className="absolute -left-[39px] top-5 h-4 w-4 rounded-full border-4 border-sand-50 bg-terracotta-500 sm:-left-[51px]" /><Accordion title={`${day}: ${title}`} open={openDay === index} onClick={() => setOpenDay(openDay === index ? -1 : index)}>{description ? renderDayDescription(description) : <p>{index === 0 ? content.firstDay : content.otherDays}</p>}</Accordion></div>)}</div></div></section>
-      <section className="section-py bg-white"><div className="container-px mx-auto max-w-6xl"><div className="mb-8 max-w-2xl"><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">YOUR JOURNEY</p><h2 className="font-display text-4xl font-bold text-sand-900 sm:text-5xl">Your Journey Route</h2></div><div style={{ position: "relative", width: "100%", paddingBottom: "56.25%", height: 0, maxHeight: "500px", overflow: "hidden", borderRadius: "12px" }}><iframe src="https://maps.google.com/maps/d/embed?mid=18gD4slQsvFBoaktv4w3XZrTCjGSViG0&ehbc=2E312F" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} loading="lazy" allowFullScreen title="Tangier to Marrakech route map" /></div></div></section>
+      <section className="section-py bg-white"><div className="container-px mx-auto max-w-6xl"><div className="mb-8 max-w-2xl"><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">{siteText[language].routeEyebrow}</p><h2 className="font-display text-4xl font-bold text-sand-900 sm:text-5xl">{siteText[language].routeTitle}</h2></div><div style={{ position: "relative", width: "100%", paddingBottom: "56.25%", height: 0, maxHeight: "500px", overflow: "hidden", borderRadius: "12px" }}><iframe src="https://maps.google.com/maps/d/embed?mid=18gD4slQsvFBoaktv4w3XZrTCjGSViG0&ehbc=2E312F" style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} loading="lazy" allowFullScreen title="Tangier to Marrakech route map" /></div></div></section>
       <section className="section-py container-px mx-auto max-w-6xl"><div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start"><div><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">{content.paceEyebrow}</p><h2 className="font-display text-4xl font-bold sm:text-5xl">{content.paceTitle}</h2><p className="mt-5 max-w-md leading-7 text-sand-700">{content.paceDescription}</p></div><div className="overflow-hidden rounded-xl border border-sand-200"><table className="w-full text-left text-sm"><thead className="bg-sand-900 text-white"><tr><th className="px-4 py-4 font-semibold sm:px-6">{content.groupSize}</th><th className="px-4 py-4 font-semibold sm:px-6">{content.halfBoard}</th><th className="px-4 py-4 font-semibold sm:px-6">{content.fullBoard}</th></tr></thead><tbody>{prices.map(([, half, full], index) => <tr key={content.priceGroups[index]} className={index % 2 ? "bg-sand-50" : "bg-white"}><td className="px-4 py-4 font-semibold sm:px-6">{content.priceGroups[index]}</td><td className="px-4 py-4 text-sand-700 sm:px-6">{half}</td><td className="px-4 py-4 font-semibold text-terracotta-600 sm:px-6">{full}</td></tr>)}</tbody></table></div></div></section>
       <section className="bg-teal-50 section-py"><div className="container-px mx-auto max-w-6xl"><div className="grid gap-12 lg:grid-cols-2"><div><h2 className="font-display text-4xl font-bold sm:text-5xl">{content.detailsTitle}</h2><div className="mt-8 grid gap-8 sm:grid-cols-2"><div><h3 className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-sand-700">{content.included}</h3><ul className="space-y-3">{content.includedItems.map(item => <li key={item} className="flex items-start gap-3 text-sm text-sand-800"><Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-600" />{item}</li>)}</ul></div><div><h3 className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-sand-700">{content.excluded}</h3><ul className="space-y-3">{content.excludedItems.map(item => <li key={item} className="flex items-start gap-3 text-sm text-sand-800"><X className="mt-0.5 h-4 w-4 flex-shrink-0 text-terracotta-500" />{item}</li>)}</ul></div></div></div><div className="lg:pl-8"><h2 className="font-display text-3xl font-bold">{content.makeItYours}</h2><p className="mt-3 text-sand-700">{content.optionalDescription}</p><div className="mt-5 divide-y divide-teal-200 border-y border-teal-200">{content.optional.map((item, index) => <Accordion key={item} title={item} open={openOptional === index} onClick={() => setOpenOptional(openOptional === index ? -1 : index)}><span>{item} {content.optionalItemSuffix}</span></Accordion>)}</div></div></div></div></section>
       <section className="section-py container-px mx-auto max-w-4xl"><div className="text-center"><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">{content.goodToKnow}</p><h2 className="font-display text-4xl font-bold sm:text-5xl">{content.questions}</h2></div><div className="mt-10 border-t border-sand-200">{content.faqs.map(([question, answer], index) => <Accordion key={question} title={question} open={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>{answer}</Accordion>)}</div></section>
       <section className="bg-terracotta-500 px-5 py-20 text-center text-white sm:py-28"><Globe2 className="mx-auto h-8 w-8 text-terracotta-100" /><h2 className="mx-auto mt-5 max-w-2xl font-display text-4xl font-bold sm:text-5xl">{content.ready}</h2><a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-terracotta-600 transition-all hover:bg-sand-50 hover:shadow-xl active:scale-95"><MessageCircle className="h-5 w-5" />{content.bookTour}</a></section>
+      <MobileBookBar price={tour.groupPrice} href={whatsappLink} label="tour" />
     </main>
   </>;
 }

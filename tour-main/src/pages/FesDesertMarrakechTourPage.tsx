@@ -17,27 +17,30 @@ import {
 } from "lucide-react";
 import { getLocalizedTours, getTourWhatsAppLink } from "../data/tours";
 import { useLanguage } from "../i18n";
+import MobileBookBar from "../components/MobileBookBar";
+import { absoluteUrl } from "../lang";
 import ImageCarousel from "../components/ImageCarousel";
+import { seoDescription, seoTitle, toAbsoluteUrl } from "../seo";
 
 const images = [
-  "/Fes Tours 1.png",
-  "/Fes Tours 2.png",
-  "/Fes Tours 3.png",
-  "/Fes Tours 4.png",
-  "/Fes Tours 5.png",
-  "/Fes Tours 6.png",
-  "/Fes Tours 7.png",
+  "/images/fes-tours-1.webp",
+  "/images/fes-tours-2.webp",
+  "/images/fes-tours-3.webp",
+  "/images/fes-tours-4.webp",
+  "/images/fes-tours-5.webp",
+  "/images/fes-tours-6.webp",
+  "/images/fes-tours-7.webp",
 ];
 
 const casablancaImages = [
-  "/Casablanca 1.png",
-  "/Fes Tours 1.png",
-  "/Fes Tours 2.png",
-  "/Fes Tours 3.png",
-  "/Fes Tours 4.png",
-  "/Fes Tours 5.png",
-  "/Fes Tours 6.png",
-  "/Fes Tours 7.png",
+  "/images/casablanca-1.webp",
+  "/images/fes-tours-1.webp",
+  "/images/fes-tours-2.webp",
+  "/images/fes-tours-3.webp",
+  "/images/fes-tours-4.webp",
+  "/images/fes-tours-5.webp",
+  "/images/fes-tours-6.webp",
+  "/images/fes-tours-7.webp",
 ];
 
 const prices = [
@@ -160,7 +163,7 @@ function Accordion({ title, children, open, onClick }: { title: string; children
         <span className="font-semibold">{title}</span>
         <ChevronDown className={`h-5 w-5 flex-shrink-0 text-terracotta-500 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <div className="pb-5 pr-8 text-sm leading-7 text-sand-700">{children}</div>}
+      <div hidden={!open} className="pb-5 pr-8 text-sm leading-7 text-sand-700">{children}</div>
     </div>
   );
 }
@@ -172,7 +175,7 @@ interface MoroccanJourneyPageProps {
 export default function FesDesertMarrakechTourPage({ tourId = "fes-desert-marrakech-10-nights" }: MoroccanJourneyPageProps) {
   const [openDay, setOpenDay] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const tour = getLocalizedTours(language).find((item) => item.id === tourId);
   const isCasablancaTour = tourId === "casablanca-morocco-journey";
   const content = isCasablancaTour ? casablancaLocalizedContent[language] ?? casablancaLocalizedContent.en : pageContent[language] ?? pageContent.en;
@@ -182,46 +185,74 @@ export default function FesDesertMarrakechTourPage({ tourId = "fes-desert-marrak
   if (!tour) return null;
 
   const whatsappLink = getTourWhatsAppLink(tour);
-  const canonicalUrl = `https://one-land-many-stories-trip.com/tours/${tour.id}`;
+  const canonicalUrl = absoluteUrl(`/tours/${tour.id}`, language);
   const tourSchema = {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
-    name: tour.name,
+    name: tour.name.replace(/\s*\p{Extended_Pictographic}/gu, ""),
     description: tour.description,
-    image: tourImages[0],
+    image: toAbsoluteUrl(tourImages[0]),
     url: canonicalUrl,
     offers: {
       "@type": "Offer",
       priceCurrency: "EUR",
       price: Number.parseFloat(tour.groupPrice),
     },
+    provider: {
+      "@type": "TravelAgency",
+      "@id": "https://one-land-many-stories-trip.com/#organization",
+      name: "One Land, Many Stories trip",
+      url: "https://one-land-many-stories-trip.com",
+    },
   };
+  const breadcrumbSchema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.nav.home, item: absoluteUrl("/", language) },
+          { "@type": "ListItem", position: 2, name: t.nav.tours, item: absoluteUrl("/#tours", language) },
+          { "@type": "ListItem", position: 3, name: tour.name.replace(/\s*\p{Extended_Pictographic}/gu, ""), item: canonicalUrl },
+        ],
+      };
+  const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: content.faqs
+          .filter(([, answer]) => typeof answer === "string")
+          .map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+      };
 
   return (
     <>
       <Head>
-        <title>{tour.name} | One Land, Many Stories</title>
-        <meta name="description" content={tour.description} />
+        <title>{seoTitle(tour.name, tour.id, language)}</title>
+        <meta name="description" content={seoDescription(tour.shortDescription, tour.description)} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content={`${tour.name} | One Land, Many Stories`} />
-        <meta property="og:description" content={tour.description} />
-        <meta property="og:image" content={tourImages[0]} />
+        <meta property="og:title" content={seoTitle(tour.name, tour.id, language)} />
+        <meta property="og:description" content={seoDescription(tour.shortDescription, tour.description)} />
+        <meta property="og:image" content={toAbsoluteUrl(tourImages[0])} />
         <meta property="og:url" content={canonicalUrl} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${tour.name} | One Land, Many Stories`} />
-        <meta name="twitter:description" content={tour.description} />
-        <meta name="twitter:image" content={tourImages[0]} />
+        <meta name="twitter:title" content={seoTitle(tour.name, tour.id, language)} />
+        <meta name="twitter:description" content={seoDescription(tour.shortDescription, tour.description)} />
+        <meta name="twitter:image" content={toAbsoluteUrl(tourImages[0])} />
         <script type="application/ld+json">{JSON.stringify(tourSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Head>
       <main className="bg-white text-sand-900">
-        <section className="relative flex min-h-[620px] items-end overflow-hidden bg-sand-900 sm:min-h-[700px]">
-          <ImageCarousel images={tourImages} alt={tour.name} className="absolute inset-0 h-full w-full">
+        <section className="relative h-[640px] overflow-hidden bg-sand-900 sm:h-[700px]">
+          <ImageCarousel images={tourImages} alt={tour.name} className="h-full w-full" priority hideArrowsOnPhones>
             <div className="absolute inset-0 bg-gradient-to-t from-sand-900 via-sand-900/45 to-sand-900/10" />
-            <div className="container-px relative z-10 mx-auto w-full max-w-6xl pb-16 pt-40 sm:pb-24">
+            <div className="container-px absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-6xl pb-14 sm:pb-24">
               <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-sand-200">{content.eyebrow}</p>
-              <h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-6xl lg:text-7xl">{tour.name}</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-sand-100 sm:text-xl">{content.heroSubtitle}</p>
+              <h1 className="max-w-4xl font-display text-3xl font-bold leading-[1.12] text-white sm:text-6xl lg:text-7xl">{tour.name}</h1>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-sand-100 sm:text-xl sm:leading-8">{content.heroSubtitle}</p>
               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="pointer-events-auto btn-primary mt-9"><MessageCircle className="h-5 w-5" />{content.book}<ArrowRight className="h-4 w-4" /></a>
             </div>
             <a href="#facts" className="pointer-events-auto absolute bottom-5 right-6 z-10 hidden items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-white/75 sm:flex">{content.explore} <ArrowDown className="h-4 w-4" /></a>
@@ -243,6 +274,7 @@ export default function FesDesertMarrakechTourPage({ tourId = "fes-desert-marrak
         <section className="section-py container-px mx-auto max-w-4xl"><div className="text-center"><p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-terracotta-500">{content.faqEyebrow}</p><h2 className="font-display text-4xl font-bold sm:text-5xl">{content.faqTitle}</h2></div><div className="mt-10 border-t border-sand-200">{content.faqs.map(([question, answer], index) => <Accordion key={question} title={question} open={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>{answer}</Accordion>)}<Accordion title={content.cancellationTitle} open={openFaq === content.faqs.length} onClick={() => setOpenFaq(openFaq === content.faqs.length ? -1 : content.faqs.length)}>{content.cancellation}</Accordion></div></section>
 
         <section className="bg-terracotta-500 px-5 py-20 text-center text-white sm:py-28"><Globe2 className="mx-auto h-8 w-8 text-terracotta-100" /><h2 className="mx-auto mt-5 max-w-2xl font-display text-4xl font-bold sm:text-5xl">{content.ready}</h2><a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-terracotta-600 transition-all hover:bg-sand-50 hover:shadow-xl"><MessageCircle className="h-5 w-5" />{content.bookTour}</a></section>
+        <MobileBookBar price={tour.groupPrice} href={whatsappLink} label="tour" />
       </main>
     </>
   );

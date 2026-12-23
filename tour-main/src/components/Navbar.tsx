@@ -3,20 +3,22 @@ import { useLocation } from "react-router-dom";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { contactInfo } from "../data/tours";
 import { useLanguage } from "../i18n";
+import { stripLanguage } from "../lang";
 
 export default function Navbar() {
-  const { t, setLanguage, language, languages, dir } = useLanguage();
+  const { t, setLanguage, language, languages, dir, path } = useLanguage();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
 
   const navLinks = [
-    { label: t.nav.home, href: "/#home" },
-    { label: t.nav.tours, href: "/#tours" },
-    { label: t.nav.hammam, href: "/#hammam" },
-    { label: t.nav.about, href: "/#about" },
-    { label: t.nav.contact, href: "/#contact" },
+    { label: t.nav.home, href: path("/#home") },
+    { label: t.nav.tours, href: path("/#tours") },
+    { label: t.nav.hammam, href: path("/#hammam") },
+    { label: t.nav.about, href: path("/#about") },
+    { label: language === "ar" ? "المدونة" : language === "es" ? "Guías" : language === "it" ? "Guide" : language === "fr" ? "Guides" : "Guides", href: path("/blog") },
+    { label: t.nav.contact, href: path("/#contact") },
   ];
 
   // Reset navbar state when route changes
@@ -29,7 +31,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -46,7 +49,7 @@ export default function Navbar() {
   }, []);
 
   const selectedLanguage = languages.find((item) => item.code === language) ?? languages[0];
-  const headerScrolled = location.pathname !== "/" || scrolled;
+  const headerScrolled = stripLanguage(location.pathname) !== "/" || scrolled;
 
   return (
     <header
@@ -59,8 +62,8 @@ export default function Navbar() {
     >
       <nav className="container-px mx-auto flex items-center justify-between py-4 lg:py-5">
         <a
-          href="/"
-          className="flex items-center gap-2.5 group"
+          href={path("/")}
+          className="group flex min-w-0 items-center gap-2 sm:gap-2.5"
         >
           <span
             className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/10 shadow-sm transition-colors duration-500 sm:h-12 sm:w-12 ${
@@ -68,13 +71,15 @@ export default function Navbar() {
             }`}
           >
             <img
-              src="/logo.png"
+              src="/images/logo-96.webp"
               alt="One Land, Many Stories trip logo"
+              width={48}
+              height={48}
               className="h-full w-full rounded-full object-cover"
             />
           </span>
           <span
-            className={`truncate font-display text-sm font-bold leading-tight transition-colors duration-500 sm:text-base lg:text-lg ${
+            className={`min-w-0 font-display text-[13px] font-bold leading-tight transition-colors duration-500 sm:text-base lg:text-lg ${
               headerScrolled ? "text-sand-900" : "text-white"
             }`}
           >
@@ -98,7 +103,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-shrink-0 items-center gap-1 sm:gap-3">
           <div data-language-menu className="relative">
             <button
               type="button"
@@ -112,7 +117,7 @@ export default function Navbar() {
               aria-expanded={languageOpen}
             >
               <Globe className="h-3.5 w-3.5" />
-              <span>{selectedLanguage.flag}</span>
+              <span className="hidden sm:inline">{selectedLanguage.flag}</span>
               <span>{selectedLanguage.code.toUpperCase()}</span>
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -146,7 +151,11 @@ export default function Navbar() {
 
           <a
             href={`mailto:${contactInfo.email}`}
-            className="hidden lg:inline-flex items-center rounded-full border border-white/30 bg-white/5 px-3 py-2 text-sm font-medium text-white transition-colors hover:border-terracotta-300 hover:text-terracotta-200"
+            className={`hidden 2xl:inline-flex items-center rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
+              headerScrolled
+                ? "border-sand-200 bg-white text-sand-700 hover:border-terracotta-300 hover:text-terracotta-600"
+                : "border-white/30 bg-white/5 text-white hover:border-terracotta-300 hover:text-terracotta-200"
+            }`}
           >
             {contactInfo.email}
           </a>

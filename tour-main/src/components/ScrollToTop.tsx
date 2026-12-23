@@ -27,6 +27,13 @@ export default function ScrollToTop() {
   }, [location.key]);
 
   useEffect(() => {
+    // Links such as "/#tours" or "#book" go to that section, not to the top of the page.
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target && !(navigationType === "POP" && location.key !== "default" && scrollPositions.has(location.key))) {
+      target.scrollIntoView({ behavior: "instant" as unknown as ScrollBehavior });
+      return;
+    }
+
     const top = navigationType === "POP" ? scrollPositions.get(location.key) ?? 0 : 0;
 
     window.scrollTo({
@@ -40,7 +47,7 @@ export default function ScrollToTop() {
         window.scrollTo({ top, left: 0, behavior: "auto" });
       }
     }, 0);
-  }, [location.key, navigationType]);
+  }, [location.key, location.hash, navigationType]);
 
   return null;
 }

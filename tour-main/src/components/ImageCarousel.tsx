@@ -6,6 +6,10 @@ interface ImageCarouselProps {
   alt: string;
   className?: string;
   children?: React.ReactNode;
+  /** Set on the main (above-the-fold) image of a page so it loads first. */
+  priority?: boolean;
+  /** Tall headers with text over the photo: no arrows on phones (swipe and dots still work). */
+  hideArrowsOnPhones?: boolean;
 }
 
 export default function ImageCarousel({
@@ -13,6 +17,8 @@ export default function ImageCarousel({
   alt,
   className = "",
   children,
+  priority = false,
+  hideArrowsOnPhones = false,
 }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
@@ -71,6 +77,7 @@ export default function ImageCarousel({
       style={{ touchAction: "pan-y" }}
     >
       <div
+        dir="ltr" // slides move left to right in every language, Arabic included
         className="flex h-full"
         style={{
           transform: `translate3d(calc(${-currentIndex * 100}% + ${dragOffset}px), 0, 0)`,
@@ -82,7 +89,9 @@ export default function ImageCarousel({
             <img
               src={image}
               alt={`${alt} ${index + 1}`}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading={priority && index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              {...(priority && index === 0 ? { fetchpriority: "high" } : {})}
               draggable={false}
               className="block h-full w-full select-none object-cover object-center"
             />
@@ -104,7 +113,7 @@ export default function ImageCarousel({
               event.stopPropagation();
               prevSlide();
             }}
-            className="pointer-events-auto absolute left-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-sand-900/35 text-white shadow-lg backdrop-blur-sm transition hover:bg-sand-900/55"
+            className={`pointer-events-auto absolute left-3 top-1/2 z-40 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-sand-900/35 text-white shadow-lg backdrop-blur-sm transition hover:bg-sand-900/55 ${hideArrowsOnPhones ? "hidden sm:flex" : "flex"}`}
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -118,7 +127,7 @@ export default function ImageCarousel({
               event.stopPropagation();
               nextSlide();
             }}
-            className="pointer-events-auto absolute right-3 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-sand-900/35 text-white shadow-lg backdrop-blur-sm transition hover:bg-sand-900/55"
+            className={`pointer-events-auto absolute right-3 top-1/2 z-40 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-sand-900/35 text-white shadow-lg backdrop-blur-sm transition hover:bg-sand-900/55 ${hideArrowsOnPhones ? "hidden sm:flex" : "flex"}`}
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -136,7 +145,7 @@ export default function ImageCarousel({
                   setCurrentIndex(index);
                 }}
                 className={`h-2.5 rounded-full transition-all ${
-                  index === currentIndex ? "w-6 bg-white" : "bg-white/60 hover:bg-white/80"
+                  index === currentIndex ? "w-6 bg-white" : "w-2.5 bg-white/60 hover:bg-white/80"
                 }`}
               />
             ))}

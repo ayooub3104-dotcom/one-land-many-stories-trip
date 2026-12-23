@@ -9,9 +9,11 @@ import {
   Waves,
 } from "lucide-react";
 import { useLanguage } from "../i18n";
+import { reportLead } from "../lead";
+import { siteText } from "../data/siteText";
 
 export default function HammamExperience() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const hammamPackages = [
     {
@@ -75,6 +77,7 @@ export default function HammamExperience() {
 
     const message = `https://wa.me/212667855132?text=${whatsappText}`;
     window.open(message, "_blank", "noopener,noreferrer");
+    reportLead("hammam_form");
     setSelectedPackage(null);
     setName("");
     setEmail("");
@@ -196,9 +199,10 @@ export default function HammamExperience() {
                   className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#e8d5b7] bg-[#f0e2d0] shadow-sm"
                 >
                   <img
-                    src={`/Hammam ${imageNumber}.jpeg`}
+                    src={`/images/hammam-${imageNumber}.webp`}
                     alt={`Hammam experience ${imageNumber}`}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-[#5a3a2d]/0 transition duration-500 group-hover:bg-[#5a3a2d]/20" />
@@ -244,10 +248,9 @@ export default function HammamExperience() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.email}</label>
+                <label className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.email} <span className="font-normal">({siteText[language].optional})</span></label>
                 <input
                   type="email"
-                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-xl border border-[#e7d2b3] bg-[#fff] px-4 py-3 text-[#2d1d12] outline-none transition focus:border-[#b86f49] focus:ring-2 focus:ring-[#e7c0a3]"

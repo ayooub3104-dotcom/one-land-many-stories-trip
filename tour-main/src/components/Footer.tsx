@@ -1,9 +1,15 @@
-import { Phone, Mail, MapPin, Globe, Facebook, Instagram, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Globe, Facebook } from "lucide-react";
 import { contactInfo, getLocalizedTours } from "../data/tours";
+import { useLocation } from "react-router-dom";
+import { blogUi } from "../data/blogI18n";
 import { useLanguage } from "../i18n";
+import { PROFILES, localizePath, stripLanguage } from "../lang";
+
+const POPULAR = ["agafay-desert", "ouzoud-waterfalls", "hot-air-balloon", "essaouira", "desert-merzouga", "ourika-valley"];
 
 export default function Footer() {
-  const { t, language } = useLanguage();
+  const { t, language, languages, path } = useLanguage();
+  const { pathname } = useLocation();
   const localizedTours = getLocalizedTours(language);
   return (
     <footer className="bg-sand-900 border-t border-white/5">
@@ -13,8 +19,12 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-4">
               <span className="flex h-10 w-10 items-center justify-center rounded-full overflow-hidden bg-terracotta-500">
                 <img
-                  src="/logo.png"
+                  src="/images/logo-96.webp"
                   alt="One Land, Many Stories trip logo"
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full rounded-full object-cover"
                 />
               </span>
@@ -36,25 +46,15 @@ export default function Footer() {
               >
                 <Facebook className="h-5 w-5 text-white" />
               </a>
-              <a
-                href="https://instagram.com/onelandmanystories"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow us on Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-terracotta-500 transition-colors"
-              >
-                <Instagram className="h-5 w-5 text-white" />
-              </a>
-              <a
-                href="https://youtube.com/@onelandmanystories"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Subscribe on YouTube"
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-terracotta-500 transition-colors"
-              >
-                <Youtube className="h-5 w-5 text-white" />
-              </a>
             </div>
+            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <a href={PROFILES.googleMaps} target="_blank" rel="noopener noreferrer" className="text-sand-300 underline underline-offset-4 hover:text-terracotta-400">
+                Google Maps
+              </a>
+              <a href={PROFILES.tripadvisor} target="_blank" rel="noopener noreferrer" className="text-sand-300 underline underline-offset-4 hover:text-terracotta-400">
+                Tripadvisor
+              </a>
+            </p>
           </div>
 
           <div>
@@ -63,22 +63,27 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <a href="/#home" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href={path("/#home")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.home}
                 </a>
               </li>
               <li>
-                <a href="/#tours" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href={path("/#tours")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.tours}
                 </a>
               </li>
               <li>
-                <a href="/#about" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href={path("/#about")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.about}
                 </a>
               </li>
               <li>
-                <a href="/#contact" className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                <a href={path("/blog")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                  {blogUi[language].eyebrow}
+                </a>
+              </li>
+              <li>
+                <a href={path("/#contact")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.contact}
                 </a>
               </li>
@@ -90,9 +95,9 @@ export default function Footer() {
               {t.nav.popularTours}
             </h4>
             <ul className="space-y-2.5">
-              {localizedTours.slice(0, 5).map((tour) => (
+              {POPULAR.flatMap((id) => localizedTours.find((tour) => tour.id === id) ?? []).map((tour) => (
                 <li key={tour.id}>
-                  <a href={`/tours/${tour.id}`} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors text-left">
+                  <a href={path(`/tours/${tour.id}`)} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors text-left">
                     {tour.name}
                   </a>
                 </li>
@@ -145,6 +150,20 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/5 text-center">
+          {/* Plain links to each translation, so search engines can follow them. */}
+          <nav aria-label={t.nav.language} className="mb-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {languages.map((item) => (
+              <a
+                key={item.code}
+                href={localizePath(stripLanguage(pathname), item.code)}
+                hrefLang={item.code}
+                lang={item.code}
+                className={`text-sm transition-colors hover:text-terracotta-400 ${item.code === language ? "text-white" : "text-sand-400"}`}
+              >
+                {item.native}
+              </a>
+            ))}
+          </nav>
           <p className="text-sm text-sand-500">
             {t.footer.rights.replace("{year}", String(new Date().getFullYear()))}
           </p>

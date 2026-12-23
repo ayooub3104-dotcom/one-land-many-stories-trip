@@ -1,8 +1,10 @@
 import { Award, Users, Clock } from "lucide-react";
 import { useLanguage } from "../i18n";
+import { siteText } from "../data/siteText";
 
 export default function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const ui = siteText[language];
 
   const features = [
     {
@@ -30,10 +32,10 @@ export default function About() {
             {t.about.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sand-900 mb-6">
-            Why Choose Our Private & Group Marrakech Tours
+            {ui.aboutHeading}
           </h2>
           <p className="text-lg text-sand-700 max-w-3xl mx-auto leading-relaxed">
-            Experience authentic desert adventures in Marrakech with expert local guides offering personalized private tours and group desert trips
+            {ui.aboutText}
           </p>
         </div>
 

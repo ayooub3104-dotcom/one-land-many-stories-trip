@@ -1,4 +1,5 @@
-import { ChevronDown, MapPin } from "lucide-react";
+import { ChevronDown, MapPin, MessageCircle } from "lucide-react";
+import { contactInfo } from "../data/tours";
 import { useLanguage } from "../i18n";
 
 export default function Hero() {
@@ -18,6 +19,7 @@ export default function Hero() {
             alt="Agafay Desert at sunset with camels - Marrakech desert tours"
             loading="eager"
             decoding="async"
+            {...{ fetchpriority: "high" }}
             className="h-full w-full object-cover"
           />
         </picture>
@@ -44,8 +46,9 @@ export default function Hero() {
           <a href="#tours" className="btn-primary">
             {t.hero.exploreTours}
           </a>
-          <a href="#contact" className="btn-secondary">
-            {t.hero.contactUs}
+          <a href={`https://wa.me/${contactInfo.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+            <MessageCircle className="h-5 w-5" />
+            {t.nav.bookOnWhatsApp}
           </a>
         </div>
       </div>
