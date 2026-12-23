@@ -279,7 +279,7 @@ export default function TourDetailPage() {
                       <dd className="font-semibold text-sand-900">{guide.distance}</dd>
                     </div>
                     <div>
-                      <dt className="text-sm text-sand-600">{guideText.drive}</dt>
+                      <dt className="text-sm text-sand-600">{guide.multiDay ? guideText.driveTotal : guideText.drive}</dt>
                       <dd className="font-semibold text-sand-900">{guide.drive}</dd>
                     </div>
                   </dl>
@@ -383,7 +383,7 @@ export default function TourDetailPage() {
               {guide && (
                 <>
                   <section className="mb-10">
-                    <h2 className="mb-4 font-display text-2xl font-bold text-sand-900">{guideText.plan}</h2>
+                    <h2 className="mb-4 font-display text-2xl font-bold text-sand-900">{guide.multiDay ? guideText.planDays : guideText.plan}</h2>
                     <ol className="space-y-4">
                       {guide.plan.map((step, index) => (
                         <li key={step} className="flex gap-4">

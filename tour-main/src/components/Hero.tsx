@@ -33,7 +33,7 @@ export default function Hero() {
         </div>
 
         <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-          {t.hero.titleLine1}
+          {t.hero.titleLine1}{" "}
           <br />
           <span className="text-terracotta-300">{t.hero.titleLine2}</span> {t.hero.titleLine3}
         </h1>

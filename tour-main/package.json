@@ -7,6 +7,7 @@
     "dev": "vite",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "build": "npm run generate:sitemap && vite-react-ssg build",
+    "indexnow": "node scripts/indexnow.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

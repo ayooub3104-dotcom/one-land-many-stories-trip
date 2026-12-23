@@ -26,6 +26,8 @@ export interface Tour {
   currency?: string;
   groupPriceLabel?: string;
   privatePriceLabel?: string;
+  /** Private trips priced per person by group size: cards show only the lowest price. */
+  perPersonFrom?: boolean;
   pickUpTime: string;
   duration: string;
   image: string;
@@ -73,6 +75,7 @@ const baseTours: Tour[] = [
     inclusions: "Private transport + driver-guide + accommodation",
     groupPrice: "1500 €",
     privatePrice: "1500 €",
+    perPersonFrom: true,
     pickUpTime: "Tangier",
     duration: "11 Days / 10 Nights",
     image: "/images/desert-merzouga-6.webp",
@@ -94,6 +97,7 @@ const baseTours: Tour[] = [
     inclusions: "Transportation + guide + hotel, riad & camp accommodation",
     groupPrice: "800 €",
     privatePrice: "1800 €",
+    perPersonFrom: true,
     pickUpTime: "Casablanca",
     duration: "10 Days / 9 Nights",
     image: "/images/casablanca-1.webp",
@@ -119,6 +123,7 @@ const baseTours: Tour[] = [
     inclusions: "Transportation + guide + hotel, riad & camp accommodation",
     groupPrice: "1500 €",
     privatePrice: "2000 €",
+    perPersonFrom: true,
     pickUpTime: "Fes",
     duration: "11 Days / 10 Nights",
     image: "/images/fes-tours-1.webp",
@@ -1034,7 +1039,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       ],
     },
     "desert-chegaga": {
-      name: "صحراء شيكاكا (3 أيام / 2 ليال)",
+      name: "صحراء شكاكة (3 أيام / 2 ليال)",
       shortDescription: "تمر عبر تيزي نيتشكا وأغدز ووادي الدرى ومحميد وفوم زغيد مع إقامة في ضيافة ومخيم صحراوي مع موسيقى بدوية.",
       description:
         "انطلق في مغامرة صحراوية لمدة 3 أيام و2 ليلة عبر جنوب المغرب. عبر ممر تيزي نيتشكا، وزر أغدز ووادي الدرى الخضر، ثم وصل إلى كهوف محميد والعودة عبر طريق فوم زغيد النائي. قم بالإقامة في ضيافة ومخيم صحراوي مع ركوب الجمال وموسيقى بدوية حول نار المخيم.",
@@ -1049,7 +1054,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       ],
     },
     "desert-merzouga": {
-      name: "صحراء مرزوك (3 أيام / 2 ليال)",
+      name: "صحراء مرزوكة (3 أيام / 2 ليال)",
       shortDescription: "تمر عبر وادي دادس وتودرا وكثبان إرغ شبي مع ركوب الجمل وإقامة في مخيم صحراوي ليلًا.",
       description:
         "تجول عبر بعض أكثر المناظر روعة في المغرب في هذه الرحلة لمدة 3 أيام و2 ليلة. سافر عبر وادي دادس المهيب ووادي تودرا الشاهق، ثم وصل إلى كثبان إرغ شبي الذهبية قرب مرزوك. استمتع برحلة الجمل إلى الصحراء وقم بقضاء الليل في مخيم صحراوي تحت النجوم.",

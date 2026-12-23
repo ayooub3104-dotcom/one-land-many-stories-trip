@@ -8,18 +8,20 @@ export type TourGuide = {
   heading: string;
   distance?: string;
   drive?: string;
+  /** The plan lists days instead of the hours of one day. */
+  multiDay?: boolean;
   plan: string[];
   tips: string[];
 };
 
-type GuideUi = { distance: string; drive: string; plan: string; tips: string; guides: string; howFar: (place: string) => string };
+type GuideUi = { distance: string; drive: string; plan: string; planDays: string; driveTotal: string; tips: string; guides: string; howFar: (place: string) => string };
 
 export const guideUi: Record<LanguageCode, GuideUi> = {
-  en: { distance: "Distance", drive: "Drive each way", plan: "How the day goes", tips: "Good to know before you go", guides: "Read before you go", howFar: (p) => `${p}: how far is it from Marrakech?` },
-  fr: { distance: "Distance", drive: "Trajet (aller)", plan: "Déroulement de la journée", tips: "Bon à savoir avant de partir", guides: "À lire avant de partir", howFar: (p) => `${p} : à quelle distance de Marrakech ?` },
-  es: { distance: "Distancia", drive: "Trayecto (ida)", plan: "Cómo es el día", tips: "Qué saber antes de ir", guides: "Lee antes de ir", howFar: (p) => `${p}: ¿a qué distancia está de Marrakech?` },
-  it: { distance: "Distanza", drive: "Tragitto (andata)", plan: "Come si svolge la giornata", tips: "Da sapere prima di partire", guides: "Da leggere prima di partire", howFar: (p) => `${p}: quanto dista da Marrakech?` },
-  ar: { distance: "المسافة", drive: "مدة الطريق ذهابًا", plan: "برنامج اليوم", tips: "نصائح قبل الانطلاق", guides: "اقرأ قبل رحلتك", howFar: (p) => `${p}: كم تبعد عن مراكش؟` },
+  en: { distance: "Distance", drive: "Drive each way", plan: "How the day goes", planDays: "Day by day", driveTotal: "Driving time", tips: "Good to know before you go", guides: "Read before you go", howFar: (p) => `${p}: how far is it from Marrakech?` },
+  fr: { distance: "Distance", drive: "Trajet (aller)", plan: "Déroulement de la journée", planDays: "Le circuit jour par jour", driveTotal: "Temps de route", tips: "Bon à savoir avant de partir", guides: "À lire avant de partir", howFar: (p) => `${p} : à quelle distance de Marrakech ?` },
+  es: { distance: "Distancia", drive: "Trayecto (ida)", plan: "Cómo es el día", planDays: "Día a día", driveTotal: "Tiempo de viaje", tips: "Qué saber antes de ir", guides: "Lee antes de ir", howFar: (p) => `${p}: ¿a qué distancia está de Marrakech?` },
+  it: { distance: "Distanza", drive: "Tragitto (andata)", plan: "Come si svolge la giornata", planDays: "Giorno per giorno", driveTotal: "Tempo di viaggio", tips: "Da sapere prima di partire", guides: "Da leggere prima di partire", howFar: (p) => `${p}: quanto dista da Marrakech?` },
+  ar: { distance: "المسافة", drive: "مدة الطريق ذهابًا", plan: "برنامج اليوم", planDays: "البرنامج يومًا بيوم", driveTotal: "مدة الطريق", tips: "نصائح قبل الانطلاق", guides: "اقرأ قبل رحلتك", howFar: (p) => `${p}: كم تبعد عن مراكش؟` },
 };
 
 export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
@@ -139,6 +141,74 @@ export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
         "Flights depend on the wind. For your safety, the pilot can cancel or move a flight.",
         "Book it at the start of your stay, so there is still time for another date if the weather changes.",
         "Pregnant travellers and people with recent surgery or back problems should ask us first.",
+      ],
+    },
+    "desert-merzouga": {
+      heading: "3-day Merzouga desert tour from Marrakech",
+      distance: "about 560 km",
+      drive: "8 to 10 hours in total, split over the days",
+      multiDay: true,
+      plan: [
+        "Day 1: pickup at 7 AM in Marrakech, then the road over the High Atlas towards the Dades Gorge and its kasbahs. Dinner and night in a hotel on the way.",
+        "Day 2: the Todra Gorge, with canyon walls up to several hundred metres high, then on to Merzouga. Camel trek into the Erg Chebbi dunes, dinner and night in the desert camp.",
+        "Day 3: early start to see the sun rise over the dunes, breakfast, then the long drive back to Marrakech.",
+      ],
+      tips: [
+        "Three days is the minimum we recommend: the drive is too long for a one or two-day trip.",
+        "The dunes of Erg Chebbi rise to about 150 metres. This is the sand desert most people imagine.",
+        "Nights can drop close to freezing in winter and summer days are very hot. October to April is the most comfortable period.",
+        "For the camel trek, take a small bag with a warm layer, a scarf, a torch and water.",
+        "Only one free day? The Agafay desert is about 45 minutes from Marrakech.",
+      ],
+    },
+    "desert-chegaga": {
+      heading: "3-day Chegaga desert tour from Marrakech",
+      distance: "about 450 km to M'hamid, then 50 to 60 km to the dunes",
+      drive: "about 8 hours to M'hamid, split over the days",
+      multiDay: true,
+      plan: [
+        "Day 1: pickup at 7 AM in Marrakech, then the Tizi n'Tichka pass, Agdz and the palm groves of the Draa Valley. Dinner and night in a guesthouse.",
+        "Day 2: on to M'hamid, the last village before the desert. Camel trek, dinner, music around the campfire and night in the desert camp.",
+        "Day 3: breakfast in the desert, then the return to Marrakech by the remote Foum Zguid road.",
+      ],
+      tips: [
+        "Chegaga is wilder and less visited than Merzouga. Choose it if you prefer quiet and wide open spaces.",
+        "The road ends at M'hamid: the last part is on desert tracks.",
+        "Bring a warm layer for the evening, a scarf against the sand, sunglasses and a torch.",
+        "October to April is the best time. Summer days are very hot in the south.",
+        "Phone coverage is weak around the camp, so tell your family before you leave.",
+      ],
+    },
+    "chez-ali": {
+      heading: "Chez Ali dinner show in Marrakech with transport",
+      plan: [
+        "Pickup at 8 PM at your hotel or riad in Marrakech, and drive to Chez Ali, outside the city.",
+        "Traditional Moroccan dinner, served under large decorated tents.",
+        "Folklore groups and Gnawa musicians perform during the evening.",
+        "The Fantasia ends the night: riders on horseback in traditional dress. Then we drive you back.",
+      ],
+      tips: [
+        "The evening finishes late, so avoid it the night before an early trip such as the hot air balloon.",
+        "Part of the show is outdoors. Bring a jacket from November to March.",
+        "It is a big, lively show with many guests, popular with families and groups.",
+        "Tell us in advance if you are vegetarian or have an allergy.",
+        "Prefer dinner in the desert? The Agafay evening packages include dinner and a show too.",
+      ],
+    },
+    "cooking-class": {
+      heading: "Moroccan cooking class in Marrakech with a local family",
+      plan: [
+        "We start at 10 AM and go to the local market with your host to buy fresh ingredients.",
+        "Back at the family home, you learn how the spices are used and prepare a tagine.",
+        "You also learn about couscous and how to pour a real Moroccan mint tea.",
+        "You sit down with the family and eat what you cooked.",
+      ],
+      tips: [
+        "No experience is needed: you cook step by step with your host.",
+        "Come hungry. The class replaces lunch, and food is included in the price.",
+        "Tell us before the class if you are vegetarian or have an allergy.",
+        "It works well with children, who can help with the vegetables and the tea.",
+        "Free afternoon? Combine it with a half day with a private local guide in the medina.",
       ],
     },
     "private-local-guide-marrakech": {
@@ -275,6 +345,74 @@ export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
         "Femmes enceintes, opération récente ou problèmes de dos : demandez-nous conseil avant de réserver.",
       ],
     },
+    "desert-merzouga": {
+      heading: "Circuit de 3 jours dans le désert de Merzouga depuis Marrakech",
+      distance: "environ 560 km",
+      drive: "8 à 10 heures au total, réparties sur les journées",
+      multiDay: true,
+      plan: [
+        "Jour 1 : départ à 7h de Marrakech, puis la route du Haut Atlas vers les gorges du Dadès et leurs kasbahs. Dîner et nuit dans un hôtel en chemin.",
+        "Jour 2 : les gorges du Todra, avec des parois de plusieurs centaines de mètres, puis Merzouga. Balade à dos de chameau dans les dunes de l'Erg Chebbi, dîner et nuit au camp.",
+        "Jour 3 : réveil tôt pour le lever du soleil sur les dunes, petit-déjeuner, puis longue route de retour vers Marrakech.",
+      ],
+      tips: [
+        "Trois jours, c'est le minimum que nous conseillons : la route est trop longue pour un ou deux jours.",
+        "Les dunes de l'Erg Chebbi montent jusqu'à environ 150 mètres. C'est le désert de sable que l'on imagine.",
+        "Les nuits peuvent être proches de zéro en hiver et les journées d'été sont très chaudes. D'octobre à avril, c'est la meilleure période.",
+        "Pour la balade à dos de chameau : un petit sac avec un vêtement chaud, un foulard, une lampe et de l'eau.",
+        "Une seule journée libre ? Le désert d'Agafay est à environ 45 minutes de Marrakech.",
+      ],
+    },
+    "desert-chegaga": {
+      heading: "Circuit de 3 jours dans le désert de Chegaga depuis Marrakech",
+      distance: "environ 450 km jusqu'à M'hamid, puis 50 à 60 km jusqu'aux dunes",
+      drive: "environ 8 heures jusqu'à M'hamid, réparties sur les journées",
+      multiDay: true,
+      plan: [
+        "Jour 1 : départ à 7h de Marrakech, puis le col du Tizi n'Tichka, Agdz et les palmeraies de la vallée du Drâa. Dîner et nuit en maison d'hôtes.",
+        "Jour 2 : route vers M'hamid, le dernier village avant le désert. Balade à dos de chameau, dîner, musique autour du feu et nuit au camp.",
+        "Jour 3 : petit-déjeuner dans le désert, puis retour à Marrakech par la route isolée de Foum Zguid.",
+      ],
+      tips: [
+        "Chegaga est plus sauvage et moins fréquenté que Merzouga. À choisir si vous aimez le calme et les grands espaces.",
+        "La route goudronnée s'arrête à M'hamid : la dernière partie se fait sur des pistes.",
+        "Prévoyez un vêtement chaud pour le soir, un foulard contre le sable, des lunettes de soleil et une lampe.",
+        "La meilleure période va d'octobre à avril. En été, il fait très chaud dans le sud.",
+        "Le réseau est faible autour du camp : prévenez vos proches avant de partir.",
+      ],
+    },
+    "chez-ali": {
+      heading: "Dîner spectacle Chez Ali à Marrakech avec transport",
+      plan: [
+        "Prise en charge à 20h à votre hôtel ou riad à Marrakech, puis trajet jusqu'à Chez Ali, à l'extérieur de la ville.",
+        "Dîner marocain traditionnel, servi sous de grandes tentes décorées.",
+        "Des groupes folkloriques et des musiciens gnawa animent la soirée.",
+        "La Fantasia termine la soirée, avec ses cavaliers en tenue traditionnelle. Nous vous ramenons ensuite.",
+      ],
+      tips: [
+        "La soirée finit tard : évitez-la la veille d'un départ matinal, comme la montgolfière.",
+        "Une partie du spectacle est en plein air. Prenez une veste de novembre à mars.",
+        "C'est un grand spectacle animé, avec beaucoup de monde, apprécié des familles et des groupes.",
+        "Prévenez-nous à l'avance si vous êtes végétarien ou allergique.",
+        "Vous préférez dîner dans le désert ? Les formules du soir à Agafay comprennent aussi un dîner et un spectacle.",
+      ],
+    },
+    "cooking-class": {
+      heading: "Cours de cuisine marocaine à Marrakech avec une famille locale",
+      plan: [
+        "Rendez-vous à 10h, puis marché local avec votre hôte pour acheter des ingrédients frais.",
+        "De retour à la maison, vous découvrez les épices et préparez un tajine.",
+        "Vous apprenez aussi le couscous et l'art de servir le thé à la menthe.",
+        "Vous passez à table avec la famille pour goûter ce que vous avez cuisiné.",
+      ],
+      tips: [
+        "Aucune expérience n'est nécessaire : vous cuisinez pas à pas avec votre hôte.",
+        "Venez avec de l'appétit. Le cours remplace le déjeuner, et le repas est compris dans le prix.",
+        "Dites-nous avant le cours si vous êtes végétarien ou allergique.",
+        "C'est une bonne activité avec des enfants, qui peuvent aider pour les légumes et le thé.",
+        "Après-midi libre ? Ajoutez une demi-journée avec un guide local privé dans la médina.",
+      ],
+    },
     "private-local-guide-marrakech": {
       heading: "Guide local privé à Marrakech : demi-journée ou journée",
       plan: [
@@ -407,6 +545,74 @@ export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
         "Los vuelos dependen del viento. Por seguridad, el piloto puede cancelar o cambiar el vuelo.",
         "Resérvalo al principio de tu estancia, para tener otra fecha si cambia el tiempo.",
         "Embarazo, operación reciente o problemas de espalda: consúltanos antes.",
+      ],
+    },
+    "desert-merzouga": {
+      heading: "Excursión de 3 días al desierto de Merzouga desde Marrakech",
+      distance: "unos 560 km",
+      drive: "de 8 a 10 horas en total, repartidas entre los días",
+      multiDay: true,
+      plan: [
+        "Día 1: recogida a las 7:00 en Marrakech y ruta por el Alto Atlas hacia las gargantas del Dades y sus kasbahs. Cena y noche en un hotel del camino.",
+        "Día 2: las gargantas del Todra, con paredes de varios cientos de metros, y luego Merzouga. Paseo en camello por las dunas de Erg Chebbi, cena y noche en el campamento.",
+        "Día 3: madrugamos para ver el amanecer sobre las dunas, desayuno y largo regreso a Marrakech.",
+      ],
+      tips: [
+        "Tres días es el mínimo que recomendamos: el trayecto es demasiado largo para uno o dos días.",
+        "Las dunas de Erg Chebbi alcanzan unos 150 metros. Es el desierto de arena que casi todos imaginan.",
+        "En invierno las noches pueden acercarse a cero grados y los días de verano son muy calurosos. De octubre a abril es la mejor época.",
+        "Para el paseo en camello lleva una bolsa pequeña con ropa de abrigo, un pañuelo, una linterna y agua.",
+        "¿Solo tienes un día libre? El desierto de Agafay está a unos 45 minutos de Marrakech.",
+      ],
+    },
+    "desert-chegaga": {
+      heading: "Excursión de 3 días al desierto de Chegaga desde Marrakech",
+      distance: "unos 450 km hasta M'hamid y luego de 50 a 60 km hasta las dunas",
+      drive: "unas 8 horas hasta M'hamid, repartidas entre los días",
+      multiDay: true,
+      plan: [
+        "Día 1: recogida a las 7:00 en Marrakech, puerto de Tizi n'Tichka, Agdz y los palmerales del valle del Draa. Cena y noche en una casa de huéspedes.",
+        "Día 2: seguimos hasta M'hamid, el último pueblo antes del desierto. Paseo en camello, cena, música junto al fuego y noche en el campamento.",
+        "Día 3: desayuno en el desierto y regreso a Marrakech por la remota carretera de Foum Zguid.",
+      ],
+      tips: [
+        "Chegaga es más salvaje y menos visitado que Merzouga. Elígelo si prefieres la calma y los espacios abiertos.",
+        "La carretera termina en M'hamid: el último tramo se hace por pistas.",
+        "Lleva ropa de abrigo para la noche, un pañuelo contra la arena, gafas de sol y una linterna.",
+        "La mejor época es de octubre a abril. En verano hace mucho calor en el sur.",
+        "Hay poca cobertura cerca del campamento: avisa a tu familia antes de salir.",
+      ],
+    },
+    "chez-ali": {
+      heading: "Cena espectáculo Chez Ali en Marrakech con transporte",
+      plan: [
+        "Recogida a las 20:00 en tu hotel o riad de Marrakech y traslado a Chez Ali, en las afueras de la ciudad.",
+        "Cena marroquí tradicional bajo grandes tiendas decoradas.",
+        "Grupos folclóricos y músicos gnawa animan la velada.",
+        "La Fantasia cierra la noche, con jinetes vestidos con trajes tradicionales. Después te llevamos de vuelta.",
+      ],
+      tips: [
+        "La velada termina tarde: evítala la noche antes de una salida temprana, como el globo.",
+        "Parte del espectáculo es al aire libre. Lleva una chaqueta de noviembre a marzo.",
+        "Es un espectáculo grande y animado, con mucho público, popular entre familias y grupos.",
+        "Avísanos con antelación si eres vegetariano o tienes alguna alergia.",
+        "¿Prefieres cenar en el desierto? Los paquetes de noche en Agafay también incluyen cena y espectáculo.",
+      ],
+    },
+    "cooking-class": {
+      heading: "Clase de cocina marroquí en Marrakech con una familia local",
+      plan: [
+        "Empezamos a las 10:00 y vamos al mercado local con tu anfitrión para comprar ingredientes frescos.",
+        "De vuelta en la casa familiar, aprendes a usar las especias y preparas un tajín.",
+        "También aprendes sobre el cuscús y cómo servir un auténtico té de menta.",
+        "Te sientas a la mesa con la familia y comes lo que has cocinado.",
+      ],
+      tips: [
+        "No hace falta experiencia: cocinas paso a paso con tu anfitrión.",
+        "Ven con hambre. La clase sustituye al almuerzo y la comida está incluida en el precio.",
+        "Avísanos antes de la clase si eres vegetariano o tienes alguna alergia.",
+        "Es un buen plan con niños, que pueden ayudar con las verduras y el té.",
+        "¿Tarde libre? Combínalo con medio día con un guía local privado en la medina.",
       ],
     },
     "private-local-guide-marrakech": {
@@ -543,6 +749,74 @@ export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
         "Gravidanza, interventi recenti o problemi alla schiena: chiedici prima di prenotare.",
       ],
     },
+    "desert-merzouga": {
+      heading: "Tour di 3 giorni nel deserto di Merzouga da Marrakech",
+      distance: "circa 560 km",
+      drive: "da 8 a 10 ore in totale, suddivise tra i giorni",
+      multiDay: true,
+      plan: [
+        "Giorno 1: partenza alle 7:00 da Marrakech e strada attraverso l'Alto Atlante verso le gole del Dades e le loro kasbah. Cena e notte in hotel lungo il percorso.",
+        "Giorno 2: le gole del Todra, con pareti alte diverse centinaia di metri, poi Merzouga. Giro in cammello tra le dune dell'Erg Chebbi, cena e notte nel campo.",
+        "Giorno 3: sveglia presto per l'alba sulle dune, colazione e lungo rientro a Marrakech.",
+      ],
+      tips: [
+        "Tre giorni sono il minimo che consigliamo: il viaggio è troppo lungo per uno o due giorni.",
+        "Le dune dell'Erg Chebbi arrivano a circa 150 metri. È il deserto di sabbia che quasi tutti immaginano.",
+        "In inverno le notti possono avvicinarsi allo zero e d'estate le giornate sono molto calde. Da ottobre ad aprile è il periodo migliore.",
+        "Per il giro in cammello porta una piccola borsa con un capo caldo, una sciarpa, una torcia e acqua.",
+        "Hai solo un giorno libero? Il deserto di Agafay è a circa 45 minuti da Marrakech.",
+      ],
+    },
+    "desert-chegaga": {
+      heading: "Tour di 3 giorni nel deserto di Chegaga da Marrakech",
+      distance: "circa 450 km fino a M'hamid, poi 50-60 km fino alle dune",
+      drive: "circa 8 ore fino a M'hamid, suddivise tra i giorni",
+      multiDay: true,
+      plan: [
+        "Giorno 1: partenza alle 7:00 da Marrakech, passo Tizi n'Tichka, Agdz e i palmeti della valle del Draa. Cena e notte in una guesthouse.",
+        "Giorno 2: si prosegue fino a M'hamid, l'ultimo villaggio prima del deserto. Giro in cammello, cena, musica attorno al fuoco e notte nel campo.",
+        "Giorno 3: colazione nel deserto e rientro a Marrakech lungo la remota strada di Foum Zguid.",
+      ],
+      tips: [
+        "Chegaga è più selvaggio e meno visitato di Merzouga. Sceglilo se ami la calma e i grandi spazi.",
+        "La strada finisce a M'hamid: l'ultimo tratto è su piste.",
+        "Porta un capo caldo per la sera, una sciarpa contro la sabbia, occhiali da sole e una torcia.",
+        "Il periodo migliore va da ottobre ad aprile. In estate al sud fa molto caldo.",
+        "Vicino al campo la rete è debole: avvisa la famiglia prima di partire.",
+      ],
+    },
+    "chez-ali": {
+      heading: "Cena spettacolo Chez Ali a Marrakech con trasporto",
+      plan: [
+        "Pick-up alle 20:00 nel tuo hotel o riad a Marrakech e trasferimento da Chez Ali, fuori città.",
+        "Cena marocchina tradizionale servita sotto grandi tende decorate.",
+        "Gruppi folcloristici e musicisti gnawa animano la serata.",
+        "La Fantasia chiude la serata, con cavalieri in abiti tradizionali. Poi ti riaccompagniamo.",
+      ],
+      tips: [
+        "La serata finisce tardi: evitala la notte prima di una partenza all'alba, come la mongolfiera.",
+        "Una parte dello spettacolo è all'aperto. Porta una giacca da novembre a marzo.",
+        "È uno spettacolo grande e vivace, con molto pubblico, amato da famiglie e gruppi.",
+        "Avvisaci in anticipo se sei vegetariano o hai allergie.",
+        "Preferisci cenare nel deserto? Anche i pacchetti serali ad Agafay includono cena e spettacolo.",
+      ],
+    },
+    "cooking-class": {
+      heading: "Lezione di cucina marocchina a Marrakech con una famiglia locale",
+      plan: [
+        "Si comincia alle 10:00 con il mercato locale, insieme a chi ti ospita, per comprare ingredienti freschi.",
+        "Tornati a casa, impari a usare le spezie e prepari una tajine.",
+        "Impari anche a conoscere il couscous e a versare un vero tè alla menta.",
+        "Ti siedi a tavola con la famiglia e mangi quello che hai cucinato.",
+      ],
+      tips: [
+        "Non serve esperienza: cucini passo dopo passo con chi ti ospita.",
+        "Vieni con appetito. La lezione sostituisce il pranzo e il cibo è incluso nel prezzo.",
+        "Dicci prima della lezione se sei vegetariano o hai allergie.",
+        "È adatta anche ai bambini, che possono aiutare con le verdure e il tè.",
+        "Pomeriggio libero? Abbinala a mezza giornata con una guida locale privata nella medina.",
+      ],
+    },
     "private-local-guide-marrakech": {
       heading: "Guida locale privata a Marrakech: mezza giornata o giornata intera",
       plan: [
@@ -675,6 +949,74 @@ export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
         "الرحلات مرتبطة بالرياح. حفاظًا على سلامتكم قد يلغي الطيار الرحلة أو يؤجلها.",
         "احجزوها في بداية إقامتكم ليبقى موعد آخر ممكنًا إذا تغير الطقس.",
         "الحوامل ومن أجروا عملية حديثًا أو لديهم مشاكل في الظهر: اسألونا قبل الحجز.",
+      ],
+    },
+    "desert-merzouga": {
+      heading: "رحلة 3 أيام إلى صحراء مرزوكة من مراكش",
+      distance: "حوالي 560 كلم",
+      drive: "من 8 إلى 10 ساعات إجمالًا، موزعة على الأيام",
+      multiDay: true,
+      plan: [
+        "اليوم 1: الانطلاق الساعة 7 صباحًا من مراكش، ثم طريق الأطلس الكبير نحو مضايق دادس وقصباتها. العشاء والمبيت في فندق على الطريق.",
+        "اليوم 2: مضايق تودرا بجدرانها التي ترتفع مئات الأمتار، ثم مرزوكة. ركوب الجمال في كثبان عرق الشبي، والعشاء والمبيت في المخيم.",
+        "اليوم 3: الاستيقاظ باكرًا لمشاهدة شروق الشمس فوق الكثبان، ثم الفطور وطريق العودة الطويل إلى مراكش.",
+      ],
+      tips: [
+        "ثلاثة أيام هي أقل مدة ننصح بها، فالطريق طويل جدًا ليوم أو يومين.",
+        "ترتفع كثبان عرق الشبي إلى حوالي 150 مترًا، وهي الصحراء الرملية التي يتخيلها معظم الناس.",
+        "قد تقترب ليالي الشتاء من الصفر، وأيام الصيف حارة جدًا. أفضل فترة من أكتوبر إلى أبريل.",
+        "لركوب الجمال: حقيبة صغيرة فيها لباس دافئ ووشاح ومصباح وماء.",
+        "لديكم يوم واحد فقط؟ صحراء أغافي على بعد حوالي 45 دقيقة من مراكش.",
+      ],
+    },
+    "desert-chegaga": {
+      heading: "رحلة 3 أيام إلى صحراء شكاكة من مراكش",
+      distance: "حوالي 450 كلم إلى محاميد الغزلان، ثم 50 إلى 60 كلم إلى الكثبان",
+      drive: "حوالي 8 ساعات إلى محاميد الغزلان، موزعة على الأيام",
+      multiDay: true,
+      plan: [
+        "اليوم 1: الانطلاق الساعة 7 صباحًا من مراكش، ثم ممر تيزي ن تيشكا وأكدز وواحات وادي درعة. العشاء والمبيت في دار ضيافة.",
+        "اليوم 2: نواصل إلى محاميد الغزلان، آخر قرية قبل الصحراء. ركوب الجمال والعشاء والموسيقى حول النار والمبيت في المخيم.",
+        "اليوم 3: الفطور في الصحراء، ثم العودة إلى مراكش عبر طريق فم زكيد البعيدة.",
+      ],
+      tips: [
+        "شكاكة أكثر برية وأقل زوارًا من مرزوكة. اختاروها إذا كنتم تفضلون الهدوء والمساحات الواسعة.",
+        "تنتهي الطريق المعبدة في محاميد الغزلان، والجزء الأخير على مسالك صحراوية.",
+        "أحضروا لباسًا دافئًا للمساء ووشاحًا ضد الرمل ونظارات شمسية ومصباحًا.",
+        "أفضل فترة من أكتوبر إلى أبريل، فالصيف حار جدًا في الجنوب.",
+        "التغطية الهاتفية ضعيفة قرب المخيم، فأخبروا عائلتكم قبل الانطلاق.",
+      ],
+    },
+    "chez-ali": {
+      heading: "عشاء وعرض Chez Ali في مراكش مع النقل",
+      plan: [
+        "نأخذكم الساعة 8 مساءً من الفندق أو الرياض في مراكش إلى Chez Ali خارج المدينة.",
+        "عشاء مغربي تقليدي تحت خيام كبيرة مزينة.",
+        "فرق فلكلورية وموسيقيو كناوة ينشطون السهرة.",
+        "تختتم الفانتازيا السهرة بفرسان في لباس تقليدي، ثم نعيدكم إلى مراكش.",
+      ],
+      tips: [
+        "تنتهي السهرة في وقت متأخر، فتجنبوها قبل رحلة مبكرة مثل المنطاد.",
+        "جزء من العرض في الهواء الطلق، فأحضروا سترة من نوفمبر إلى مارس.",
+        "عرض كبير ومليء بالحيوية وفيه جمهور كثير، ويناسب العائلات والمجموعات.",
+        "أخبرونا مسبقًا إذا كنتم نباتيين أو لديكم حساسية.",
+        "تفضلون العشاء في الصحراء؟ الباقات المسائية في أغافي تشمل أيضًا العشاء والعرض.",
+      ],
+    },
+    "cooking-class": {
+      heading: "درس طبخ مغربي في مراكش مع عائلة محلية",
+      plan: [
+        "نبدأ الساعة 10 صباحًا بزيارة السوق المحلي مع مضيفكم لشراء مكونات طازجة.",
+        "في بيت العائلة تتعلمون استعمال التوابل وتحضّرون طاجينًا.",
+        "تتعرفون أيضًا على الكسكس وطريقة صب الشاي بالنعناع.",
+        "تجلسون إلى المائدة مع العائلة وتأكلون ما طبختموه.",
+      ],
+      tips: [
+        "لا تحتاجون إلى خبرة، فأنتم تطبخون خطوة بخطوة مع مضيفكم.",
+        "تعالوا جائعين، فالدرس يعوض وجبة الغداء والأكل مشمول في السعر.",
+        "أخبرونا قبل الدرس إذا كنتم نباتيين أو لديكم حساسية.",
+        "نشاط مناسب للأطفال، إذ يمكنهم المساعدة في الخضر والشاي.",
+        "بعد الظهر حر؟ أضيفوا نصف يوم مع مرشد محلي خاص في المدينة القديمة.",
       ],
     },
     "private-local-guide-marrakech": {

@@ -114,7 +114,7 @@ export function buildTourFaq(tour: Tour, language: LanguageCode, price: PriceInf
   const guide = (tourGuides[language] ?? tourGuides.en)[tour.id];
   const g = guideUi[language] ?? guideUi.en;
   const distance = guide?.distance && guide.drive
-    ? [{ question: g.howFar(tour.name), answer: `${g.distance}: ${guide.distance}. ${g.drive}: ${guide.drive}.` }]
+    ? [{ question: g.howFar(tour.name), answer: `${g.distance}: ${guide.distance}. ${guide.multiDay ? g.driveTotal : g.drive}: ${guide.drive}.` }]
     : [];
 
   return [

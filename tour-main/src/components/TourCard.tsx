@@ -2,6 +2,7 @@ import { Clock, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getLocalizedCategory, type Tour } from "../data/tours";
 import { useLanguage } from "../i18n";
+import { siteText } from "../data/siteText";
 import ImageCarousel from "./ImageCarousel";
 
 const AGAFAY_IMAGES = [
@@ -233,19 +234,33 @@ export default function TourCard({ tour, index }: TourCardProps) {
         </p>
 
         <div className="rounded-xl border border-sand-200 bg-sand-100/80 p-3 space-y-2.5">
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-white/80 px-2.5 py-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-sand-500">
-              {tour.groupPriceLabel ?? t.tours.group}
-            </span>
-            <span className="text-sm font-bold text-sand-900">{getRange("group")}</span>
-          </div>
+          {tour.perPersonFrom ? (
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-terracotta-50 px-2.5 py-2 ring-1 ring-terracotta-100">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-terracotta-700">
+                {t.tours.from}
+              </span>
+              <span className="text-end text-sm font-bold text-terracotta-700">
+                <span dir="ltr">{tour.groupPrice}</span>{" "}
+                <span className="text-xs font-normal">{siteText[language].booking.perPerson}</span>
+              </span>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center justify-between gap-3 rounded-lg bg-white/80 px-2.5 py-2">
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-sand-500">
+                  {tour.groupPriceLabel ?? t.tours.group}
+                </span>
+                <span className="text-sm font-bold text-sand-900">{getRange("group")}</span>
+              </div>
 
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-terracotta-50 px-2.5 py-2 ring-1 ring-terracotta-100">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-terracotta-700">
-              {tour.privatePriceLabel ?? t.tours.private}
-            </span>
-            <span className="text-sm font-bold text-terracotta-700">{getRange("private")}</span>
-          </div>
+              <div className="flex items-center justify-between gap-3 rounded-lg bg-terracotta-50 px-2.5 py-2 ring-1 ring-terracotta-100">
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-terracotta-700">
+                  {tour.privatePriceLabel ?? t.tours.private}
+                </span>
+                <span className="text-sm font-bold text-terracotta-700">{getRange("private")}</span>
+              </div>
+            </>
+          )}
         </div>
 
         <Link
