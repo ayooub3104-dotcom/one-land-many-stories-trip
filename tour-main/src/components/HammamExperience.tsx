@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Bath,
@@ -48,6 +48,23 @@ export default function HammamExperience() {
   const [email, setEmail] = useState("");
   const [date, setDate] = useState("");
   const [people, setPeople] = useState("2");
+
+  // Set after load so the prebuilt page and the browser agree.
+  const [today, setToday] = useState<string>();
+  useEffect(() => {
+    const now = new Date();
+    setToday(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+  }, []);
+
+  const formOpen = selectedPackage !== null;
+  useEffect(() => {
+    if (!formOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedPackage(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [formOpen]);
 
   const whatsappText = useMemo(() => {
     if (!selectedPackage) return "";
@@ -215,13 +232,13 @@ export default function HammamExperience() {
 
       {selectedPackage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f120e]/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-[28px] bg-[#fffaf3] p-6 shadow-2xl shadow-[#1f120e]/20 sm:p-8">
+          <div role="dialog" aria-modal="true" aria-labelledby="hammam-form-title" className="w-full max-w-lg rounded-[28px] bg-[#fffaf3] p-6 shadow-2xl shadow-[#1f120e]/20 sm:p-8">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8d6b53]">
                   {intent === "book" ? t.hammam.reserve : t.hammam.askAbout}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-bold text-[#2d1d12]">
+                <h3 id="hammam-form-title" className="mt-2 font-display text-2xl font-bold text-[#2d1d12]">
                   {selectedPackage.name}
                 </h3>
               </div>
@@ -236,9 +253,10 @@ export default function HammamExperience() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.name}</label>
+                <label htmlFor="hammam-name" className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.name}</label>
                 <input
                   type="text"
+                  id="hammam-name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -248,9 +266,10 @@ export default function HammamExperience() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.email} <span className="font-normal">({siteText[language].optional})</span></label>
+                <label htmlFor="hammam-email" className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.email} <span className="font-normal">({siteText[language].optional})</span></label>
                 <input
                   type="email"
+                  id="hammam-email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-xl border border-[#e7d2b3] bg-[#fff] px-4 py-3 text-[#2d1d12] outline-none transition focus:border-[#b86f49] focus:ring-2 focus:ring-[#e7c0a3]"
@@ -260,18 +279,21 @@ export default function HammamExperience() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.preferredDate}</label>
+                  <label htmlFor="hammam-date" className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.preferredDate}</label>
                   <input
                     type="date"
+                    id="hammam-date"
+                    min={today}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     className="w-full rounded-xl border border-[#e7d2b3] bg-[#fff] px-4 py-3 text-[#2d1d12] outline-none transition focus:border-[#b86f49] focus:ring-2 focus:ring-[#e7c0a3]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.guests}</label>
+                  <label htmlFor="hammam-people" className="mb-1.5 block text-sm font-medium text-[#4b3326]">{t.hammam.form.guests}</label>
                   <input
                     type="number"
+                    id="hammam-people"
                     min="1"
                     value={people}
                     onChange={(e) => setPeople(e.target.value)}
