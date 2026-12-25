@@ -367,6 +367,69 @@ const fr: Record<string, BlogTranslation> = {
       { q: "Quelles langues parlent les guides ?", a: "Anglais, français, espagnol, arabe et d'autres encore." },
     ],
   },
+  "spain-to-morocco-chefchaouen-sahara": {
+    title: "De l'Espagne à Chefchaouen et au Sahara : 10 à 12 jours au Maroc",
+    description:
+      "Vous venez d'Andalousie ? Un itinéraire de 10 à 12 jours de Tanger à Chefchaouen, Fès, le Sahara et Marrakech, avec distances, ferry et saisons.",
+    imageAlt: "Maisons bleues de Chefchaouen à flanc de montagne dans le Rif",
+    intro:
+      "Beaucoup de voyageurs passent une semaine en Andalousie, puis traversent vers le Maroc. Les circuits habituels partent de Marrakech ou de Casablanca et oublient Chefchaouen. Si vous arrivez en ferry, il est plus simple de commencer par le nord et de finir à Marrakech. Voici comment s'organise la route.",
+    sections: [
+      {
+        heading: "Est-ce faisable en 10 à 12 jours ?",
+        paragraphs: [
+          "Oui, si vous voyagez dans un seul sens, sans revenir au point de départ. De Tanger à Marrakech par Chefchaouen, Fès et le désert, c'est une ligne et non une boucle : aucune journée perdue au retour.",
+          "Avec moins de 9 jours, laissez de côté Chefchaouen ou le Sahara. Vouloir voir les deux, c'est passer l'essentiel du voyage en voiture.",
+        ],
+      },
+      {
+        heading: "Traverser depuis l'Espagne",
+        paragraphs: [
+          "Le ferry de Tarifa arrive à Tanger ville en une heure environ. Les ferries d'Algésiras vont en général à Tanger Med, un grand port à environ 45 km de la ville : prévoyez le temps du transfert.",
+          "Un vent fort peut retarder ou annuler le ferry de Tarifa. Ne prévoyez pas de longue route le même jour et passez la première nuit à Tanger.",
+        ],
+      },
+      {
+        heading: "L'itinéraire et les distances",
+        paragraphs: [
+          "Voici les temps de route habituels, sans les arrêts :",
+        ],
+        list: [
+          "Tanger à Chefchaouen : environ 110 km, 2 heures.",
+          "Chefchaouen à Fès : environ 200 km, 3h30 à 4h. Les cascades d'Akchour sont proches du départ.",
+          "Fès à Merzouga : environ 460 km, 7 à 8 heures, par Ifrane, Midelt et la vallée du Ziz.",
+          "Merzouga à la vallée du Dadès : par les gorges du Todra, une journée facile.",
+          "Dadès à Marrakech : une journée entière, avec Aït Ben Haddou et le col du Tizi n'Tichka.",
+        ],
+      },
+      {
+        heading: "Combien de nuits à chaque étape",
+        paragraphs: [
+          "Pour 11 jours, cette répartition marche bien : 1 nuit à Tanger, 1 à Chefchaouen, 2 à Fès, 2 autour de Merzouga, 1 dans la vallée du Dadès et 3 à Marrakech.",
+          "La deuxième nuit dans le désert vaut la peine. Après la longue route depuis Fès, vous avez une journée entière dans les dunes au lieu de repartir au lever du soleil.",
+        ],
+      },
+      {
+        heading: "Février, mars et le ramadan",
+        paragraphs: [
+          "En février et mars, le désert est agréable le jour et froid la nuit. Chefchaouen et le Rif sont verts mais souvent pluvieux : prenez une veste imperméable.",
+          "En 2027, le ramadan est prévu du 8 février au 9 mars environ. Vous pouvez voyager : les hôtels servent à manger toute la journée, mais beaucoup de petits restaurants n'ouvrent qu'après le coucher du soleil, et les soirées sont animées.",
+        ],
+      },
+      {
+        heading: "Chauffeur privé, circuit en groupe ou transports ?",
+        paragraphs: [
+          "Tanger, Chefchaouen et Fès sont reliées en bus, et c'est une façon économique de voyager. Après Fès, la partie désert est difficile sans voiture : longues distances et peu de liaisons.",
+          "Les circuits en petit groupe à dates fixes partent rarement de Tanger. Pour cette route, un voyage privé avec chauffeur est le plus simple, et le prix par personne baisse si vous partez entre amis.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Vaut-il mieux commencer à Tanger ou à Casablanca ?", a: "Si vous venez du sud de l'Espagne, à Tanger. Vous évitez un vol et vous êtes à 2 heures de Chefchaouen." },
+      { q: "Puis-je rentrer en avion depuis Marrakech ?", a: "Oui. Marrakech a beaucoup de vols directs vers l'Europe : réservez le retour depuis cette ville et non depuis Tanger." },
+      { q: "Faut-il un visa pour le Maroc ?", a: "Beaucoup de nationalités entrent sans visa pour un court séjour, mais le Maroc n'est pas dans l'espace Schengen. Vérifiez la règle pour votre passeport avant de réserver." },
+    ],
+  },
 };
 
 export default fr;

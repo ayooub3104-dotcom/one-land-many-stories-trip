@@ -367,6 +367,69 @@ const es: Record<string, BlogTranslation> = {
       { q: "¿Qué idiomas hablan los guías?", a: "Inglés, francés, español, árabe y otros." },
     ],
   },
+  "spain-to-morocco-chefchaouen-sahara": {
+    title: "De España a Chefchaouen y el Sáhara: 10 a 12 días en Marruecos",
+    description:
+      "¿Vienes desde Andalucía? Ruta de 10 a 12 días de Tánger a Chefchaouen, Fez, el Sáhara y Marrakech, con distancias, ferry y consejos de temporada.",
+    imageAlt: "Casas azules de Chefchaouen en la ladera de las montañas del Rif",
+    intro:
+      "Muchos viajeros pasan una semana en Andalucía y luego cruzan a Marruecos. Los circuitos habituales salen de Marrakech o Casablanca y dejan fuera Chefchaouen. Si llegas en ferry, es más fácil empezar por el norte y terminar en Marrakech. Así funciona la ruta.",
+    sections: [
+      {
+        heading: "¿Se puede hacer en 10 a 12 días?",
+        paragraphs: [
+          "Sí, si viajas en un solo sentido y no vuelves al punto de partida. De Tánger a Marrakech por Chefchaouen, Fez y el desierto es una línea, no un círculo, así que no pierdes ningún día en la vuelta.",
+          "Con menos de 9 días, deja fuera Chefchaouen o el Sáhara. Intentar ver los dos significa pasar casi todo el viaje en el coche.",
+        ],
+      },
+      {
+        heading: "Cruzar desde España",
+        paragraphs: [
+          "El ferry de Tarifa llega a la ciudad de Tánger en una hora aproximadamente. Los ferris de Algeciras suelen ir a Tánger Med, un gran puerto a unos 45 km de la ciudad, así que cuenta con el traslado.",
+          "El viento fuerte puede retrasar o cancelar el ferry de Tarifa. No planees un trayecto largo para el mismo día y pasa la primera noche en Tánger.",
+        ],
+      },
+      {
+        heading: "La ruta, con distancias",
+        paragraphs: [
+          "Estos son los tiempos normales de conducción, sin paradas:",
+        ],
+        list: [
+          "De Tánger a Chefchaouen: unos 110 km, 2 horas.",
+          "De Chefchaouen a Fez: unos 200 km, de 3,5 a 4 horas. Las cascadas de Akchour quedan cerca de la salida.",
+          "De Fez a Merzouga: unos 460 km, de 7 a 8 horas, por Ifrane, Midelt y el valle del Ziz.",
+          "De Merzouga al valle del Dades: por las gargantas del Todra, un día tranquilo.",
+          "Del Dades a Marrakech: un día completo, con Ait Ben Haddou y el puerto de Tizi n'Tichka.",
+        ],
+      },
+      {
+        heading: "Cuántas noches en cada lugar",
+        paragraphs: [
+          "Para 11 días, este reparto funciona bien: 1 noche en Tánger, 1 en Chefchaouen, 2 en Fez, 2 en la zona de Merzouga, 1 en el valle del Dades y 3 en Marrakech.",
+          "La segunda noche en el desierto merece la pena. Después del largo viaje desde Fez, tienes un día entero en las dunas en vez de irte al amanecer.",
+        ],
+      },
+      {
+        heading: "Febrero, marzo y Ramadán",
+        paragraphs: [
+          "En febrero y marzo el desierto es agradable de día y frío de noche. Chefchaouen y el Rif están verdes, pero llueve a menudo: lleva una chaqueta impermeable.",
+          "En 2027 se espera el Ramadán del 8 de febrero al 9 de marzo, aproximadamente. Se puede viajar: los hoteles sirven comida todo el día, pero muchos restaurantes pequeños abren solo tras la puesta de sol, y las noches son muy animadas.",
+        ],
+      },
+      {
+        heading: "¿Conductor privado, grupo o transporte público?",
+        paragraphs: [
+          "Tánger, Chefchaouen y Fez están conectadas por autobús, y es una forma barata de viajar. Después de Fez, la parte del desierto es difícil sin coche: largas distancias y pocas conexiones.",
+          "Los circuitos en grupo con fechas fijas rara vez salen de Tánger. Para esta ruta, un viaje privado con conductor es lo más sencillo, y el precio por persona baja si viajas con amigos.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "¿Es mejor empezar en Tánger o en Casablanca?", a: "Si vienes del sur de España, en Tánger. Te ahorras un vuelo y estás a 2 horas de Chefchaouen." },
+      { q: "¿Puedo volver en avión desde Marrakech?", a: "Sí. Marrakech tiene muchos vuelos directos a Europa, así que reserva la vuelta desde allí y no desde Tánger." },
+      { q: "¿Necesito visado para Marruecos?", a: "Muchas nacionalidades entran sin visado para una estancia corta, pero Marruecos no está en el espacio Schengen. Comprueba la norma de tu pasaporte antes de reservar." },
+    ],
+  },
 };
 
 export default es;

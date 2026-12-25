@@ -495,6 +495,75 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedTours: ["private-local-guide-marrakech", "cooking-class", "palmeraie"],
   },
+  {
+    slug: "spain-to-morocco-chefchaouen-sahara",
+    title: "From Spain to Morocco: Chefchaouen, Fes and the Sahara in 10 to 12 Days",
+    metaTitle: "Spain to Morocco: Chefchaouen, Fes & Sahara Route",
+    description:
+      "Coming from southern Spain? A 10 to 12-day Morocco route from Tangier to Chefchaouen, Fes, the Sahara and Marrakech, with distances, ferry and season tips.",
+    date: "2026-12-23",
+    image: "/images/fes-1.webp",
+    readMinutes: 3,
+    imageAlt: "Blue houses of Chefchaouen on the hillside in the Rif mountains",
+    intro:
+      "Many travellers spend a week in Andalusia, then cross to Morocco. The usual tours start in Marrakech or Casablanca and leave Chefchaouen out. If you arrive by ferry, it is easier to start in the north and finish in Marrakech. Here is how the route works, day by day.",
+    sections: [
+      {
+        heading: "Can you cover it in 10 to 12 days?",
+        paragraphs: [
+          "Yes, if you travel in one direction and do not come back to where you started. Tangier to Marrakech through Chefchaouen, Fes and the desert is a line, not a loop, so no day is lost on the way back.",
+          "With less than 9 days, drop either Chefchaouen or the Sahara. Trying to see both means spending most of the trip in the car.",
+        ],
+      },
+      {
+        heading: "Crossing from Spain",
+        paragraphs: [
+          "The ferry from Tarifa arrives in Tangier city and takes about one hour. Ferries from Algeciras usually go to Tanger Med, a large port about 45 km outside the city, so allow time for the transfer.",
+          "Strong wind can delay or cancel the Tarifa ferry. Do not plan a long drive for the same day, and spend your first night in Tangier.",
+        ],
+      },
+      {
+        heading: "The route, with distances",
+        paragraphs: [
+          "These are normal driving times without stops:",
+        ],
+        list: [
+          "Tangier to Chefchaouen: about 110 km, 2 hours.",
+          "Chefchaouen to Fes: about 200 km, 3.5 to 4 hours. The Akchour waterfalls are near the start of the day.",
+          "Fes to Merzouga: about 460 km, 7 to 8 hours, through Ifrane, Midelt and the Ziz Valley.",
+          "Merzouga to the Dades Valley: through the Todra Gorge, an easy day.",
+          "Dades to Marrakech: a full day, with Ait Ben Haddou and the Tizi n'Tichka pass.",
+        ],
+      },
+      {
+        heading: "How many nights in each place",
+        paragraphs: [
+          "For 11 days, this split works well: 1 night in Tangier, 1 in Chefchaouen, 2 in Fes, 2 around Merzouga, 1 in the Dades Valley and 3 in Marrakech.",
+          "The second night in the desert is worth it. After the long drive from Fes, you get a full day in the dunes instead of leaving at sunrise.",
+        ],
+      },
+      {
+        heading: "February, March and Ramadan",
+        paragraphs: [
+          "In February and March the desert is pleasant by day and cold at night. Chefchaouen and the Rif are green but often rainy, so bring a waterproof jacket.",
+          "In 2027, Ramadan is expected from about 8 February to 9 March. You can still travel: hotels serve food all day, but many small restaurants open only after sunset, and evenings are lively.",
+        ],
+      },
+      {
+        heading: "Private driver, group tour or public transport?",
+        paragraphs: [
+          "Tangier, Chefchaouen and Fes are linked by bus, and it is a cheap way to travel. After Fes, the desert part is hard without a car: long distances and few connections.",
+          "Small-group tours with fixed dates rarely start in Tangier. For this route, a private trip with a driver is the simplest choice, and the price per person drops when you travel with friends.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is it better to start in Tangier or in Casablanca?", a: "If you come from southern Spain, Tangier. You avoid a flight and you are 2 hours from Chefchaouen." },
+      { q: "Can I fly home from Marrakech?", a: "Yes. Marrakech has many direct flights to Europe, so book the return from there and not from Tangier." },
+      { q: "Do I need a visa for Morocco?", a: "Many nationalities can enter without a visa for a short stay, but Morocco is not in the Schengen area. Check the rule for your passport before you book." },
+    ],
+    relatedTours: ["ultimate-11-day-moroccan-discovery", "fes-desert-marrakech-10-nights", "desert-merzouga"],
+  },
 ];
 
 export const getBlogPost = (slug: string) => blogPosts.find((post) => post.slug === slug);

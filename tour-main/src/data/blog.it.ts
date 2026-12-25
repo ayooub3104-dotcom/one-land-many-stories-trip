@@ -367,6 +367,69 @@ const it: Record<string, BlogTranslation> = {
       { q: "Che lingue parlano le guide?", a: "Inglese, francese, spagnolo, arabo e altre." },
     ],
   },
+  "spain-to-morocco-chefchaouen-sahara": {
+    title: "Dalla Spagna a Chefchaouen e al Sahara: 10-12 giorni in Marocco",
+    description:
+      "Arrivi dall'Andalusia? Un itinerario di 10-12 giorni da Tangeri a Chefchaouen, Fes, il Sahara e Marrakech, con distanze, traghetto e stagioni.",
+    imageAlt: "Case blu di Chefchaouen sul fianco delle montagne del Rif",
+    intro:
+      "Molti viaggiatori passano una settimana in Andalusia e poi attraversano verso il Marocco. I tour più comuni partono da Marrakech o Casablanca e lasciano fuori Chefchaouen. Se arrivi in traghetto, è più semplice iniziare dal nord e finire a Marrakech. Ecco come funziona il percorso.",
+    sections: [
+      {
+        heading: "Si può fare in 10-12 giorni?",
+        paragraphs: [
+          "Sì, se viaggi in una sola direzione senza tornare al punto di partenza. Da Tangeri a Marrakech passando per Chefchaouen, Fes e il deserto è una linea, non un anello, quindi non perdi giorni per il ritorno.",
+          "Con meno di 9 giorni, rinuncia a Chefchaouen o al Sahara. Vederli entrambi significa passare gran parte del viaggio in auto.",
+        ],
+      },
+      {
+        heading: "Attraversare dalla Spagna",
+        paragraphs: [
+          "Il traghetto da Tarifa arriva a Tangeri città in circa un'ora. I traghetti da Algeciras vanno di solito a Tanger Med, un grande porto a circa 45 km dalla città: calcola il tempo del trasferimento.",
+          "Il vento forte può ritardare o cancellare il traghetto da Tarifa. Non programmare un lungo tragitto lo stesso giorno e passa la prima notte a Tangeri.",
+        ],
+      },
+      {
+        heading: "Il percorso, con le distanze",
+        paragraphs: [
+          "Questi sono i tempi normali di guida, senza soste:",
+        ],
+        list: [
+          "Da Tangeri a Chefchaouen: circa 110 km, 2 ore.",
+          "Da Chefchaouen a Fes: circa 200 km, da 3 ore e mezza a 4 ore. Le cascate di Akchour sono vicine alla partenza.",
+          "Da Fes a Merzouga: circa 460 km, 7-8 ore, passando per Ifrane, Midelt e la valle dello Ziz.",
+          "Da Merzouga alla valle del Dades: attraverso le gole del Todra, una giornata facile.",
+          "Dal Dades a Marrakech: una giornata intera, con Ait Ben Haddou e il passo Tizi n'Tichka.",
+        ],
+      },
+      {
+        heading: "Quante notti in ogni posto",
+        paragraphs: [
+          "Per 11 giorni questa divisione funziona bene: 1 notte a Tangeri, 1 a Chefchaouen, 2 a Fes, 2 nella zona di Merzouga, 1 nella valle del Dades e 3 a Marrakech.",
+          "La seconda notte nel deserto vale la pena. Dopo il lungo viaggio da Fes hai una giornata intera tra le dune, invece di ripartire all'alba.",
+        ],
+      },
+      {
+        heading: "Febbraio, marzo e il Ramadan",
+        paragraphs: [
+          "A febbraio e marzo il deserto è piacevole di giorno e freddo di notte. Chefchaouen e il Rif sono verdi ma spesso piovosi: porta una giacca impermeabile.",
+          "Nel 2027 il Ramadan è previsto dall'8 febbraio al 9 marzo circa. Si può viaggiare: gli hotel servono cibo tutto il giorno, ma molti piccoli ristoranti aprono solo dopo il tramonto, e le serate sono vivaci.",
+        ],
+      },
+      {
+        heading: "Autista privato, gruppo o mezzi pubblici?",
+        paragraphs: [
+          "Tangeri, Chefchaouen e Fes sono collegate in autobus, ed è un modo economico di viaggiare. Dopo Fes, la parte nel deserto è difficile senza auto: lunghe distanze e pochi collegamenti.",
+          "I tour in piccolo gruppo con date fisse partono raramente da Tangeri. Per questo percorso un viaggio privato con autista è la scelta più semplice, e il prezzo a persona scende se viaggi con amici.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "È meglio iniziare da Tangeri o da Casablanca?", a: "Se arrivi dal sud della Spagna, da Tangeri. Eviti un volo e sei a 2 ore da Chefchaouen." },
+      { q: "Posso tornare in aereo da Marrakech?", a: "Sì. Marrakech ha molti voli diretti per l'Europa, quindi prenota il ritorno da lì e non da Tangeri." },
+      { q: "Serve il visto per il Marocco?", a: "Molte nazionalità entrano senza visto per un breve soggiorno, ma il Marocco non fa parte dell'area Schengen. Controlla la regola per il tuo passaporto prima di prenotare." },
+    ],
+  },
 };
 
 export default it;
