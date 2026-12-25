@@ -1,7 +1,7 @@
 import { Phone, Mail, MapPin, Globe, Facebook } from "lucide-react";
 import { contactInfo, getLocalizedTours } from "../data/tours";
 import { useLocation } from "react-router-dom";
-import { blogUi } from "../data/blogI18n";
+import { blogUi } from "../data/blogUi";
 import { useLanguage } from "../i18n";
 import { PROFILES, localizePath, stripLanguage } from "../lang";
 
@@ -41,7 +41,7 @@ export default function Footer() {
                 href="https://facebook.com/profile.php?id=61593375271673"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow us on Facebook"
+                aria-label="Facebook"
                 className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 hover:bg-terracotta-500 transition-colors"
               >
                 <Facebook className="h-5 w-5 text-white" />
@@ -58,9 +58,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold text-white uppercase tracking-wide mb-4">
+            <h2 className="font-display text-sm font-semibold text-white uppercase tracking-wide mb-4">
               {t.footer.quickLinks}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               <li>
                 <a href={path("/#home")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
@@ -70,6 +70,11 @@ export default function Footer() {
               <li>
                 <a href={path("/#tours")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
                   {t.nav.tours}
+                </a>
+              </li>
+              <li>
+                <a href={path("/hammam")} className="text-sm text-sand-400 hover:text-terracotta-400 transition-colors">
+                  {t.nav.hammam}
                 </a>
               </li>
               <li>
@@ -91,9 +96,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold text-white uppercase tracking-wide mb-4">
+            <h2 className="font-display text-sm font-semibold text-white uppercase tracking-wide mb-4">
               {t.nav.popularTours}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {POPULAR.flatMap((id) => localizedTours.find((tour) => tour.id === id) ?? []).map((tour) => (
                 <li key={tour.id}>
@@ -106,9 +111,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold text-white uppercase tracking-wide mb-4">
+            <h2 className="font-display text-sm font-semibold text-white uppercase tracking-wide mb-4">
               {t.footer.contact}
-            </h4>
+            </h2>
             <ul className="space-y-3">
               <li>
                 <a href={`tel:${contactInfo.phoneRaw}`} className="flex items-start gap-2.5 text-sm text-sand-400 hover:text-terracotta-400 transition-colors">

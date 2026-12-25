@@ -4,6 +4,7 @@ import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { contactInfo } from "../data/tours";
 import { useLanguage } from "../i18n";
 import { stripLanguage } from "../lang";
+import { a11yText } from "../data/a11yText";
 
 export default function Navbar() {
   const { t, setLanguage, language, languages, dir, path } = useLanguage();
@@ -15,7 +16,7 @@ export default function Navbar() {
   const navLinks = [
     { label: t.nav.home, href: path("/#home") },
     { label: t.nav.tours, href: path("/#tours") },
-    { label: t.nav.hammam, href: path("/#hammam") },
+    { label: t.nav.hammam, href: path("/hammam") },
     { label: t.nav.about, href: path("/#about") },
     { label: language === "ar" ? "المدونة" : language === "es" ? "Guías" : language === "it" ? "Guide" : language === "fr" ? "Guides" : "Guides", href: path("/blog") },
     { label: t.nav.contact, href: path("/#contact") },
@@ -113,7 +114,7 @@ export default function Navbar() {
                   ? "border-sand-200 bg-white text-sand-700 hover:bg-sand-50"
                   : "border-white/25 bg-white/10 text-white hover:bg-white/15"
               }`}
-              aria-label={t.nav.language}
+              aria-label={`${selectedLanguage.code.toUpperCase()} ${t.nav.language}`}
               aria-expanded={languageOpen}
             >
               <Globe className="h-3.5 w-3.5" />
@@ -172,7 +173,8 @@ export default function Navbar() {
             className={`lg:hidden p-2 rounded-lg transition-colors ${
               headerScrolled ? "text-sand-900" : "text-white"
             }`}
-            aria-label="Toggle menu"
+            aria-label={a11yText[language].menu}
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>

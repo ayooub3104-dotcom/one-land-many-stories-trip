@@ -232,7 +232,7 @@ export default function TourDetailPage() {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Head>
 
-      <div className="min-h-screen bg-white">
+      <main className="min-h-screen bg-white">
         {/* Back link, below the fixed menu */}
         <div className="container-px mx-auto max-w-6xl pb-3 pt-24 lg:pt-28">
           <Link
@@ -464,7 +464,7 @@ export default function TourDetailPage() {
             label={tour.groupPriceLabel}
           />
         )}
-      </div>
+      </main>
     </>
   );
 }

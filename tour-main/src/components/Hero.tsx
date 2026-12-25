@@ -56,7 +56,7 @@ export default function Hero() {
       <a
         href="#tours"
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/70 hover:text-white transition-colors animate-bounce"
-        aria-label="Scroll down to tours section"
+        aria-label={t.hero.exploreTours}
       >
         <ChevronDown className="h-8 w-8" />
       </a>

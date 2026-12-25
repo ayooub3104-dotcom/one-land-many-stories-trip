@@ -2,7 +2,9 @@ import { Head } from "vite-react-ssg";
 import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 import { blogPosts } from "../data/blog";
-import { blogUi, localizedPosts } from "../data/blogI18n";
+import { localizedPosts } from "../data/blogI18n";
+import { blogUi } from "../data/blogUi";
+import { CARD_WIDTH, srcSetFor } from "../images";
 import { useLanguage } from "../i18n";
 import { toAbsoluteUrl } from "../seo";
 import { siteText } from "../data/siteText";
@@ -45,7 +47,7 @@ export default function BlogIndexPage() {
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Head>
 
-      <div className="min-h-screen bg-white" dir={dir}>
+      <main className="min-h-screen bg-white" dir={dir}>
         <div className="bg-sand-50 border-b border-sand-200 pt-24">
           <div className="container-px mx-auto max-w-6xl py-12">
             <p className="text-sm font-semibold uppercase tracking-wide text-terracotta-600">{ui.eyebrow}</p>
@@ -58,14 +60,17 @@ export default function BlogIndexPage() {
 
         <div className="container-px mx-auto max-w-6xl py-12">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
+            {posts.map((post, index) => (
               <article key={post.slug} className="group overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition hover:shadow-md">
                 <Link to={path(`/blog/${post.slug}`)} className="block">
                   <div className="aspect-[4/3] overflow-hidden bg-sand-100">
                     <img
                       src={post.image}
+                      srcSet={srcSetFor(post.image)}
+                      sizes={CARD_WIDTH}
                       alt={post.imageAlt}
-                      loading="lazy"
+                      loading={index < 3 ? "eager" : "lazy"}
+                      {...(index === 0 ? { fetchpriority: "high" } : {})}
                       decoding="async"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
@@ -82,7 +87,7 @@ export default function BlogIndexPage() {
             ))}
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 }

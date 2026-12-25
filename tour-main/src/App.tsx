@@ -10,7 +10,7 @@ import { LanguageProvider, useLanguage } from "./i18n";
 import { LANGUAGES, PREFIXED_LANGUAGES, absoluteUrl, localizePath, stripLanguage, type LanguageCode } from "./lang";
 import { siteText } from "./data/siteText";
 import { getLocalizedTours } from "./data/tours";
-import { blogPosts } from "./data/blog";
+import { blogSlugs } from "./data/blogCards";
 import { LEAD_EVENT, THANK_YOU_PATH, isWhatsAppHref, type LeadSource } from "./lead";
 
 declare global {
@@ -176,6 +176,13 @@ const pageRoutes = (): RouteRecord[] => [
     getStaticPaths: () =>
       getLocalizedTours().map((tour) => `tours/${tour.id}`),
   },
+  {
+    path: "hammam",
+    lazy: async () => {
+      const { default: Page } = await import("./pages/HammamPage");
+      return { Component: Page };
+    },
+  },
   // Ads conversion page, reached after WhatsApp clicks and form sends.
   {
     path: "thank-you",
@@ -198,7 +205,7 @@ const pageRoutes = (): RouteRecord[] => [
       const { default: Page } = await import("./pages/BlogPostPage");
       return { Component: Page };
     },
-    getStaticPaths: () => blogPosts.map((post) => `blog/${post.slug}`),
+    getStaticPaths: () => blogSlugs.map((slug) => `blog/${slug}`),
   },
 ];
 

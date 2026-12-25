@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-5C7PN8XG');
-    </script>
     <!-- Google tag: Google Ads (AW-18640470383) + Google Analytics 4 (G-LQ3CQD7263) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18640470383"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18640470383');
       gtag('config', 'G-LQ3CQD7263');
+      // Tag Manager and gtag.js are downloaded once the page is shown, so they do not slow it down.
+      // Everything pushed to dataLayer before that is kept and sent.
+      window.addEventListener('load', function () {
+        dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        ['gtm.js?id=GTM-5C7PN8XG', 'gtag/js?id=AW-18640470383'].forEach(function (file) {
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/' + file;
+          document.head.appendChild(script);
+        });
+      });
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +31,8 @@
     <link rel="preconnect" href="https://images.pexels.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
     
 </head>
   <body>

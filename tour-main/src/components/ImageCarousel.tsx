@@ -1,5 +1,8 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
+import { a11yText } from "../data/a11yText";
+import { useLanguage } from "../i18n";
+import { CARD_WIDTH, FULL_WIDTH, srcSetFor } from "../images";
 
 interface ImageCarouselProps {
   images: string[];
@@ -23,6 +26,7 @@ export default function ImageCarousel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const label = a11yText[useLanguage().language];
   const startXRef = useRef<number | null>(null);
 
   const goTo = (nextIndex: number) => {
@@ -88,6 +92,8 @@ export default function ImageCarousel({
           <div key={`${image}-${index}`} className="relative h-full w-full min-w-full flex-shrink-0">
             <img
               src={image}
+              srcSet={srcSetFor(image)}
+              sizes={priority ? FULL_WIDTH : CARD_WIDTH}
               alt={`${alt} ${index + 1}`}
               loading={priority && index === 0 ? "eager" : "lazy"}
               decoding="async"
@@ -106,7 +112,7 @@ export default function ImageCarousel({
         <>
           <button
             type="button"
-            aria-label="Previous image"
+            aria-label={label.previousImage}
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => {
               event.preventDefault();
@@ -120,7 +126,7 @@ export default function ImageCarousel({
 
           <button
             type="button"
-            aria-label="Next image"
+            aria-label={label.nextImage}
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => {
               event.preventDefault();
@@ -132,22 +138,26 @@ export default function ImageCarousel({
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="pointer-events-auto absolute bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5">
+          <div className="pointer-events-auto absolute bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-center">
             {images.map((image, index) => (
               <button
                 key={`${image}-dot-${index}`}
                 type="button"
-                aria-label={`Go to image ${index + 1}`}
+                aria-label={`${label.goToImage} ${index + 1}`}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
                   setCurrentIndex(index);
                 }}
-                className={`h-2.5 rounded-full transition-all ${
-                  index === currentIndex ? "w-6 bg-white" : "w-2.5 bg-white/60 hover:bg-white/80"
-                }`}
-              />
+                className="group/dot flex h-6 min-w-[18px] items-center justify-center px-[3px]" // larger than the dot: easier to tap
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all ${
+                    index === currentIndex ? "w-6 bg-white" : "w-2.5 bg-white/60 group-hover/dot:bg-white/80"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </>

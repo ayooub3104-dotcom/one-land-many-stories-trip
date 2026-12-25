@@ -2,7 +2,9 @@ import { Head } from "vite-react-ssg";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, Clock, MessageCircle } from "lucide-react";
 import { blogPosts, getBlogPost } from "../data/blog";
-import { blogUi, localizePost } from "../data/blogI18n";
+import { localizePost } from "../data/blogI18n";
+import { blogUi } from "../data/blogUi";
+import { FULL_WIDTH, srcSetFor } from "../images";
 import { contactInfo, getLocalizedTours, getTourWhatsAppLink } from "../data/tours";
 import { useLanguage } from "../i18n";
 import { fitTitle, seoDescription, toAbsoluteUrl } from "../seo";
@@ -84,7 +86,7 @@ export default function BlogPostPage() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Head>
 
-      <article className="min-h-screen bg-white" dir={dir}>
+      <main className="min-h-screen bg-white" dir={dir}>
         <div className="bg-sand-50 border-b border-sand-200 pt-24">
           <div className="container-px mx-auto max-w-3xl py-4">
             <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label="Breadcrumb">
@@ -110,6 +112,10 @@ export default function BlogPostPage() {
         <div className="container-px mx-auto mt-8 max-w-4xl">
           <img
             src={post.image}
+            srcSet={srcSetFor(post.image)}
+            sizes={FULL_WIDTH}
+            width={1200}
+            height={675}
             alt={post.imageAlt}
             className="aspect-[16/9] w-full rounded-2xl object-cover"
             decoding="async"
@@ -194,7 +200,7 @@ export default function BlogPostPage() {
             </ul>
           </section>
         </div>
-      </article>
+      </main>
     </>
   );
 }

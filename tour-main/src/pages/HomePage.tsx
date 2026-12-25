@@ -111,7 +111,7 @@ export default function HomePage() {
         <Tours />
         <HomeGuides />
         <FAQ />
-        <HammamExperience />
+        <HammamExperience showGuideLink />
         <Contact />
       </main>
       <MobileBookBar href={`https://wa.me/${contactInfo.whatsapp}`} />

@@ -9,17 +9,23 @@ import {
   Waves,
 } from "lucide-react";
 import { useLanguage } from "../i18n";
+import { Link } from "react-router-dom";
+import { HAMMAM_PACKAGES, hammamPhotos } from "../data/hammam";
+import { hammamGuideLink } from "../data/hammamLink";
+import { CARD_WIDTH, srcSetFor } from "../images";
 import { reportLead } from "../lead";
 import { siteText } from "../data/siteText";
 
-export default function HammamExperience() {
-  const { t, language } = useLanguage();
+const priceText = (index: number) => `${HAMMAM_PACKAGES[index].mad} MAD / €${HAMMAM_PACKAGES[index].eur}`;
+
+export default function HammamExperience({ showGuideLink = false }: { showGuideLink?: boolean }) {
+  const { t, language, path } = useLanguage();
 
   const hammamPackages = [
     {
       id: "essential-hammam",
       name: t.hammam.packages.essential,
-      price: "200 MAD / €20",
+      price: priceText(0),
       badge: t.hammam.classicRitual,
       accent: "from-[#d8b38b] via-[#c8895d] to-[#a8633f]",
       includes: t.hammam.includes.essential,
@@ -27,7 +33,7 @@ export default function HammamExperience() {
     {
       id: "rejuvenating-hammam",
       name: t.hammam.packages.rejuvenating,
-      price: "330 MAD / €33",
+      price: priceText(1),
       badge: t.hammam.mostLoved,
       accent: "from-[#c07c56] via-[#a55f3d] to-[#7a4330]",
       includes: t.hammam.includes.rejuvenating,
@@ -35,7 +41,7 @@ export default function HammamExperience() {
     {
       id: "vip-luxury-hammam",
       name: t.hammam.packages.vip,
-      price: "550 MAD / €55",
+      price: priceText(2),
       badge: t.hammam.bestValue,
       accent: "from-[#b77a4a] via-[#8f5237] to-[#613427]",
       includes: t.hammam.includes.vip,
@@ -121,6 +127,14 @@ export default function HammamExperience() {
           <p className="mt-4 text-base text-[#634832] sm:text-lg">
             {t.hammam.text}
           </p>
+          {showGuideLink && (
+            <Link
+              to={path("/hammam")}
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-[#7d3f22] underline underline-offset-4 hover:text-[#5a2c17]"
+            >
+              {hammamGuideLink[language]}
+            </Link>
+          )}
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -217,7 +231,9 @@ export default function HammamExperience() {
                 >
                   <img
                     src={`/images/hammam-${imageNumber}.webp`}
-                    alt={`Hammam experience ${imageNumber}`}
+                    srcSet={srcSetFor(`/images/hammam-${imageNumber}.webp`)}
+                    sizes={CARD_WIDTH}
+                    alt={hammamPhotos[language][index]}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
