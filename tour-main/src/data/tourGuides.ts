@@ -212,7 +212,7 @@ export const tourGuides: Record<LanguageCode, Record<string, TourGuide>> = {
       ],
     },
     "private-local-guide-marrakech": {
-      heading: "Private local guide in Marrakech: half day or full day",
+      heading: "Private tour guide in Marrakech: half day or full day",
       plan: [
         "You tell us on WhatsApp what you like: history, food, shopping, photography, hidden corners.",
         "Your guide, born and raised in Marrakech, plans the walk with you.",

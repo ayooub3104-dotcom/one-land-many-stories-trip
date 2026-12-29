@@ -501,7 +501,7 @@ const baseTours: Tour[] = [
   },
   {
     id: "private-local-guide-marrakech",
-    name: "Private Local Expert Guide in Marrakech",
+    name: "Private Tour Guide in Marrakech",
     category: "City & Culture",
     shortDescription:
       "Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.",
@@ -562,7 +562,7 @@ const categoryLabels: Record<LanguageCode, Record<TourCategory, string>> = {
 const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
   en: {
     "private-local-guide-marrakech": {
-      name: "Private Local Expert Guide in Marrakech",
+      name: "Private Tour Guide in Marrakech",
       shortDescription:
         "Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.",
       description:

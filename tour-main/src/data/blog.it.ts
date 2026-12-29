@@ -270,17 +270,24 @@ const it: Record<string, BlogTranslation> = {
     ],
   },
   "imlil-atlas-mountains-day-trip": {
-    title: "Gita a Imlil da Marrakech: l'Alto Atlante e il Toubkal",
+    title: "Cosa fare a Imlil: passeggiate, villaggi e il monte Toubkal",
     description:
       "Visita Imlil, villaggio berbero ai piedi del Toubkal: tragitto da Marrakech, escursioni facili, giro in mulo e pranzo con una famiglia locale.",
     imageAlt: "Il villaggio di Imlil e le montagne dell'Alto Atlante",
     intro:
-      "A poco più di un'ora dal caos di Marrakech, il villaggio di Imlil si trova in una valle verde ai piedi della montagna più alta del Nord Africa. È il modo più semplice per scoprire il vero Alto Atlante in un giorno.",
+      "A meno di due ore dal caos di Marrakech, il villaggio di Imlil si trova in una valle verde ai piedi della montagna più alta del Nord Africa. È il modo più semplice per scoprire il vero Alto Atlante in un giorno.",
     sections: [
       {
         heading: "Dove si trova Imlil?",
         paragraphs: [
-          "Imlil si trova a circa 65 km a sud di Marrakech, a circa 1.740 metri di altitudine. Il tragitto dura circa un'ora e mezza o due ore, e la temperatura scende man mano che si sale: una vera fortuna nelle giornate calde.",
+          "Imlil si trova a circa 64 km a sud di Marrakech, a circa 1.740 metri di altitudine. Il tragitto dura circa un'ora e mezza o due ore, e la temperatura scende man mano che si sale: una vera fortuna nelle giornate calde.",
+        ],
+      },
+      {
+        heading: "Come arrivare a Imlil da Marrakech",
+        paragraphs: [
+          "In taxi collettivo, prendi un grand taxi da Marrakech ad Asni e poi un altro da Asni a Imlil. È il modo più economico, ma i taxi partono quando sono pieni: tieni un margine per il ritorno.",
+          "In auto, la strada è asfaltata fino alla fine, con molte curve nell'ultimo tratto. Con una gita organizzata ti vengono a prendere in hotel o riad, e guida e pranzo sono inclusi.",
         ],
       },
       {
@@ -319,13 +326,20 @@ const it: Record<string, BlogTranslation> = {
     ],
   },
   "local-guide-marrakech": {
-    title: "Una guida locale a Marrakech: ne vale la pena?",
+    title: "Serve una guida a Marrakech? Quando aiuta e quanto costa",
     description:
       "Perché una guida privata rende più facile il primo giorno nella medina di Marrakech: souk, storia, cibo, come non perdersi e quanto costa.",
     imageAlt: "Una strada animata in una medina marocchina",
     intro:
       "La medina di Marrakech è un labirinto di vicoli stretti, souk animati e cortili nascosti. È emozionante, ma il primo giorno può anche disorientare. Ecco perché molti viaggiatori iniziano il viaggio con una guida locale.",
     sections: [
+      {
+        heading: "La risposta breve",
+        paragraphs: [
+          "No, non serve una guida per visitare Marrakech. La piazza principale, la Koutoubia e i souk più grandi sono facili da trovare, e la medina è animata di giorno.",
+          "Una guida aiuta soprattutto il primo giorno, se hai poco tempo, se vuoi capire quello che vedi o se viaggi con bambini. Dopo qualche ora con chi conosce i vicoli, il resto del soggiorno è più facile da soli.",
+        ],
+      },
       {
         heading: "Non ti perderai",
         paragraphs: [

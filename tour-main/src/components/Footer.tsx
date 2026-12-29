@@ -5,7 +5,7 @@ import { blogUi } from "../data/blogUi";
 import { useLanguage } from "../i18n";
 import { PROFILES, localizePath, stripLanguage } from "../lang";
 
-const POPULAR = ["agafay-desert", "ouzoud-waterfalls", "hot-air-balloon", "essaouira", "desert-merzouga", "ourika-valley"];
+const POPULAR = ["agafay-desert", "ouzoud-waterfalls", "hot-air-balloon", "essaouira", "desert-merzouga", "ourika-valley", "imlil", "private-local-guide-marrakech"];
 
 export default function Footer() {
   const { t, language, languages, path } = useLanguage();

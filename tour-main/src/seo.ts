@@ -25,7 +25,7 @@ const SEO_TITLES: Record<string, string> = {
   "chez-ali": "Chez Ali Marrakech: Dinner Show & Fantasia",
   "desert-chegaga": "3-Day Chegaga Desert Tour: Draa Valley & M'hamid",
   "desert-merzouga": "3-Day Merzouga Desert Tour: Dades, Todra & Erg Chebbi",
-  "private-local-guide-marrakech": "Private Local Guide in Marrakech: Tailor-Made Tours",
+  "private-local-guide-marrakech": "Private Tour Guide in Marrakech: Half or Full Day",
   "ultimate-11-day-moroccan-discovery": "11-Day Morocco Tour from Tangier to Marrakech",
   "casablanca-morocco-journey": "10-Day Morocco Tour from Casablanca: Sahara & Fes",
   "fes-desert-marrakech-10-nights": "10-Night Morocco Tour: Fes, Sahara Desert & Marrakech",
