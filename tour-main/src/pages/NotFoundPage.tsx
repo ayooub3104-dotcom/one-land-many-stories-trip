@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import { Link } from "react-router-dom";
 import { siteText } from "../data/siteText";
 import { useLanguage } from "../i18n";
@@ -9,10 +9,9 @@ export default function NotFoundPage() {
   const ui = siteText[language].notFound;
   return (
     <>
-      <Head>
+      <PageHead indexable={false}>
         <title>{`${ui.title} | One Land`}</title>
-        <meta name="robots" content="noindex" />
-      </Head>
+      </PageHead>
       <main className="container-px mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center pt-28 text-center">
         <h1 className="font-display text-4xl font-bold text-sand-900">{ui.title}</h1>
         <p className="mt-4 text-lg text-sand-700">{ui.text}</p>

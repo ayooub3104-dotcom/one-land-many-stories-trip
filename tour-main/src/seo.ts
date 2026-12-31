@@ -31,10 +31,14 @@ const SEO_TITLES: Record<string, string> = {
   "fes-desert-marrakech-10-nights": "10-Night Morocco Tour: Fes, Sahara Desert & Marrakech",
 };
 
+/** The words people type into Google for this tour, without the brand. */
+export function searchName(tourId: string, language: LanguageCode = "en"): string | undefined {
+  return (language === "en" ? SEO_TITLES : LOCAL_SEO_TITLES[language])[tourId];
+}
+
 /** Page title that stays under ~60 characters so Google does not cut it. */
 export function seoTitle(name: string, tourId?: string, language: LanguageCode = "en") {
-  const titles = language === "en" ? SEO_TITLES : LOCAL_SEO_TITLES[language];
-  return fitTitle((tourId && titles[tourId]) || name);
+  return fitTitle((tourId && searchName(tourId, language)) || name);
 }
 
 /** Adds the brand when there is room for it. */

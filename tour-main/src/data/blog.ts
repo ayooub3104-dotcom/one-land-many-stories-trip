@@ -23,6 +23,7 @@ export type BlogPost = {
   metaTitle: string; // <title>, under 60 characters
   description: string; // meta description, 110-160 characters
   date: string; // ISO date
+  updated?: string; // ISO date of the last real change to the text
   image: string;
   imageAlt: string;
   readMinutes: number;
@@ -374,6 +375,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Visit Imlil, the Berber village at the foot of Mount Toubkal: drive time from Marrakech, easy hikes, mule rides and lunch with a local family.",
     date: "2026-12-14",
+    updated: "2026-12-29",
     image: "/images/imlil-atlas-mountains-1.webp",
     imageAlt: "Imlil village and the High Atlas Mountains",
     readMinutes: 5,
@@ -445,6 +447,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Why a private local guide makes your first day in the Marrakech medina easier: souks, history, food, how to avoid getting lost, and what it costs.",
     date: "2026-12-14",
+    updated: "2026-12-29",
     image: "/images/essaouira-6.webp",
     imageAlt: "A busy street in a Moroccan medina",
     readMinutes: 5,

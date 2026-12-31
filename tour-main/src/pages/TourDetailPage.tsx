@@ -1,5 +1,5 @@
 import { useParams, Navigate } from "react-router-dom";
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import { Clock, CheckCircle2, Calendar, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getLocalizedCategory, getLocalizedTours, contactInfo } from "../data/tours";
@@ -208,7 +208,7 @@ export default function TourDetailPage() {
 
   return (
     <>
-      <Head>
+      <PageHead>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <link rel="canonical" href={canonicalUrl} />
@@ -230,7 +230,7 @@ export default function TourDetailPage() {
         <script type="application/ld+json">{JSON.stringify(tourSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-      </Head>
+      </PageHead>
 
       <main className="min-h-screen bg-white">
         {/* Back link, below the fixed menu */}

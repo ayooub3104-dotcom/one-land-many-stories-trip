@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Tours from "../components/Tours";
@@ -81,9 +81,20 @@ export default function HomePage() {
     ],
   };
 
+  // Questions shown in the FAQ block of this page.
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: siteText[language].faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
   return (
     <>
-      <Head>
+      <PageHead>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <link rel="canonical" href={canonicalUrl} />
@@ -103,7 +114,8 @@ export default function HomePage() {
 
         {/* JSON-LD */}
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
-      </Head>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </PageHead>
 
       <main>
         <Hero />

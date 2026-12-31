@@ -1,5 +1,4 @@
 import { ChevronDown } from "lucide-react";
-import { Head } from "vite-react-ssg";
 import { useLanguage } from "../i18n";
 import { siteText } from "../data/siteText";
 
@@ -8,26 +7,8 @@ export default function FAQ() {
   const ui = siteText[language];
   const faqData = ui.faq;
 
-  // JSON-LD FAQPage Schema
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqData.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <>
-      <Head>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-      </Head>
-
       <section id="faq" className="section-py bg-sand-50">
         <div className="container-px mx-auto max-w-4xl">
           <div className="text-center mb-12">

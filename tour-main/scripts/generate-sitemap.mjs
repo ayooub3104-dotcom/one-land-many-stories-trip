@@ -14,7 +14,7 @@ const vite = await createServer({
 });
 
 try {
-  const { tours } = await vite.ssrLoadModule("/src/data/tours.ts");
+  const { tours, TOURS_UPDATED } = await vite.ssrLoadModule("/src/data/tours.ts");
   const { LANGUAGES, SITE_URL, absoluteUrl } = await vite.ssrLoadModule("/src/lang.ts");
   const { blogPosts } = await vite.ssrLoadModule("/src/data/blog.ts");
   const { localizePost } = await vite.ssrLoadModule("/src/data/blogI18n.ts");
@@ -47,8 +47,12 @@ try {
     "/blog",
     ...blogPosts.map((post) => `/blog/${post.slug}`),
   ];
-  // Only the guides have a real date. Google ignores <lastmod> on a site where it always says "today".
-  const dates = new Map(blogPosts.map((post) => [`/blog/${post.slug}`, post.date]));
+  // Only real dates of change. Google ignores <lastmod> on a site where it always says "today".
+  const dates = new Map([
+    ["/", TOURS_UPDATED], // the home page shows every tour text
+    ...tours.map((tour) => [`/tours/${tour.id}`, TOURS_UPDATED]),
+    ...blogPosts.map((post) => [`/blog/${post.slug}`, post.updated ?? post.date]),
+  ]);
   const xmlEscape = (value) => value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

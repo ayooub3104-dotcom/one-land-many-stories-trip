@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 import { blogPosts } from "../data/blog";
@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
 
   return (
     <>
-      <Head>
+      <PageHead>
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
@@ -45,7 +45,7 @@ export default function BlogIndexPage() {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:image" content={toAbsoluteUrl(blogPosts[0].image)} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      </Head>
+      </PageHead>
 
       <main className="min-h-screen bg-white" dir={dir}>
         <div className="bg-sand-50 border-b border-sand-200 pt-24">

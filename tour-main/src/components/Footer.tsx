@@ -1,11 +1,13 @@
 import { Phone, Mail, MapPin, Globe, Facebook } from "lucide-react";
-import { contactInfo, getLocalizedTours } from "../data/tours";
+import { contactInfo, getLocalizedCategory, getLocalizedTours } from "../data/tours";
 import { useLocation } from "react-router-dom";
 import { blogUi } from "../data/blogUi";
 import { useLanguage } from "../i18n";
 import { PROFILES, localizePath, stripLanguage } from "../lang";
+import { searchName } from "../seo";
 
 const POPULAR = ["agafay-desert", "ouzoud-waterfalls", "hot-air-balloon", "essaouira", "desert-merzouga", "ourika-valley", "imlil", "private-local-guide-marrakech"];
+const MULTI_DAY = ["ultimate-11-day-moroccan-discovery", "casablanca-morocco-journey", "fes-desert-marrakech-10-nights", "desert-chegaga"];
 
 export default function Footer() {
   const { t, language, languages, path } = useLanguage();
@@ -92,6 +94,18 @@ export default function Footer() {
                   {t.nav.contact}
                 </a>
               </li>
+            </ul>
+            <h2 className="mb-4 mt-8 font-display text-sm font-semibold uppercase tracking-wide text-white">
+              {getLocalizedCategory("Multi-Day Desert Trips", language)}
+            </h2>
+            <ul className="space-y-2.5">
+              {MULTI_DAY.map((id) => (
+                <li key={id}>
+                  <a href={path(`/tours/${id}`)} className="text-sm text-sand-400 transition-colors hover:text-terracotta-400">
+                    {searchName(id, language)}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

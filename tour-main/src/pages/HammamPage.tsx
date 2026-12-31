@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import { Link } from "react-router-dom";
 import HammamExperience from "../components/HammamExperience";
 import { HAMMAM_PACKAGES, hammamPhotos } from "../data/hammam";
@@ -56,7 +56,7 @@ export default function HammamPage() {
 
   return (
     <>
-      <Head>
+      <PageHead>
         <title>{title}</title>
         <meta name="description" content={text.metaDescription} />
         <link rel="canonical" href={url} />
@@ -72,7 +72,7 @@ export default function HammamPage() {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-      </Head>
+      </PageHead>
 
       <main className="bg-white">
         <div className="container-px mx-auto max-w-3xl pb-10 pt-28">

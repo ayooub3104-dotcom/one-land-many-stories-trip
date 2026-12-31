@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, Clock, MessageCircle } from "lucide-react";
 import { blogPosts, getBlogPost } from "../data/blog";
@@ -23,7 +23,10 @@ export default function BlogPostPage() {
   const related = post.relatedTours
     .map((id) => tours.find((tour) => tour.id === id))
     .filter((tour): tour is NonNullable<typeof tour> => Boolean(tour));
-  const others = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3).map((p) => localizePost(p, language));
+  // The next three guides in the list, so every guide receives links and not only the first ones.
+  const position = blogPosts.findIndex((p) => p.slug === post.slug);
+  const others = [1, 2, 3].map((step) => localizePost(blogPosts[(position + step) % blogPosts.length], language));
+  const lastChange = post.updated ?? post.date;
 
   const canonicalUrl = absoluteUrl(`/blog/${post.slug}`, language);
   const metaTitle = language === "en" ? post.metaTitle : fitTitle(post.title);
@@ -37,7 +40,7 @@ export default function BlogPostPage() {
     inLanguage: language,
     image,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: lastChange,
     mainEntityOfPage: canonicalUrl,
     author: { "@type": "Organization", name: "One Land, Many Stories trip", url: SITE_URL },
     publisher: {
@@ -67,7 +70,7 @@ export default function BlogPostPage() {
 
   return (
     <>
-      <Head>
+      <PageHead>
         <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
         <link rel="canonical" href={canonicalUrl} />
@@ -84,7 +87,7 @@ export default function BlogPostPage() {
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-      </Head>
+      </PageHead>
 
       <main className="min-h-screen bg-white" dir={dir}>
         <div className="bg-sand-50 border-b border-sand-200 pt-24">
@@ -103,8 +106,8 @@ export default function BlogPostPage() {
           <h1 className="font-display text-3xl font-bold leading-tight text-sand-900 sm:text-4xl">{post.title}</h1>
           <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-sand-500">
             <Clock className="h-4 w-4" /> {post.readMinutes} {ui.minRead} ·{" "}
-            <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString(ui.locale, { day: "numeric", month: "long", year: "numeric" })}
+            <time dateTime={lastChange}>
+              {new Date(lastChange).toLocaleDateString(ui.locale, { day: "numeric", month: "long", year: "numeric" })}
             </time>
           </p>
         </header>

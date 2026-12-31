@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Head, type RouteRecord } from "vite-react-ssg";
+import type { RouteRecord } from "vite-react-ssg";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { LanguageProvider, useLanguage } from "./i18n";
-import { LANGUAGES, PREFIXED_LANGUAGES, absoluteUrl, localizePath, stripLanguage, type LanguageCode } from "./lang";
+import { LANGUAGES, PREFIXED_LANGUAGES, localizePath, stripLanguage, type LanguageCode } from "./lang";
 import { siteText } from "./data/siteText";
 import { getLocalizedTours } from "./data/tours";
 import { blogSlugs } from "./data/blogCards";
@@ -18,8 +18,6 @@ declare global {
     dataLayer?: Array<Record<string, unknown>>;
   }
 }
-
-const OG_LOCALE: Record<LanguageCode, string> = { en: "en_US", fr: "fr_FR", es: "es_ES", it: "it_IT", ar: "ar_MA" };
 
 /** Offers the visitor's own language once. Never redirects: Google advises against automatic redirects. */
 function LanguageSuggestion() {
@@ -69,7 +67,7 @@ function LanguageSuggestion() {
 }
 
 function AppShell() {
-  const { dir, language, path } = useLanguage();
+  const { dir, path } = useLanguage();
   const location = useLocation();
   const basePath = stripLanguage(location.pathname);
 
@@ -84,7 +82,6 @@ function AppShell() {
 
   const navigate = useNavigate();
   const onThankYouPage = basePath === THANK_YOU_PATH;
-  const indexable = !onThankYouPage && basePath !== "/404";
 
   // Any WhatsApp link on the site (tour cards, navbar, blog...) opens
   // WhatsApp in a new tab, and this tab moves to the thank-you page.
@@ -117,14 +114,6 @@ function AppShell() {
 
   return (
     <div className="min-h-screen bg-sand-50" dir={dir}>
-      <Head>
-        <html lang={language} dir={dir} />
-        <meta property="og:locale" content={OG_LOCALE[language]} />
-        {indexable && LANGUAGES.map((code) => (
-          <link key={code} rel="alternate" hrefLang={code} href={absoluteUrl(basePath, code)} />
-        ))}
-        {indexable && <link rel="alternate" hrefLang="x-default" href={absoluteUrl(basePath, "en")} />}
-      </Head>
       <ScrollToTop />
       <Navbar />
       <LanguageSuggestion />

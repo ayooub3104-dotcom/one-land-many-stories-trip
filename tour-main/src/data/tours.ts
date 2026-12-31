@@ -36,6 +36,9 @@ export interface Tour {
   options?: TourOption[];
 }
 
+/** Last real change to the tour texts or prices. Update it with them: the sitemap tells Google this date. */
+export const TOURS_UPDATED = "2026-12-31";
+
 export const contactInfo = {
   phone: "+212 667-855132",
   phoneRaw: "+212667855132",
@@ -69,7 +72,7 @@ const baseTours: Tour[] = [
     name: "From North to South: 11-Day Moroccan Discovery",
     category: "Multi-Day Desert Trips",
     shortDescription:
-      "A private journey from Tangier through Chefchaouen, Fes, the Sahara, Ait Ben Haddou, and Marrakech.",
+      "A private 11-day journey from Tangier to Marrakech through Chefchaouen, Fes, the Sahara dunes of Merzouga, the Dades Valley and Ait Ben Haddou.",
     description:
       "Travel from Tangier's Mediterranean charm to the golden dunes of the Sahara and the vibrant streets of Marrakech. Discover Morocco at a beautifully considered pace, with private transport, local guides, a camel trek, and two nights around Merzouga.",
     inclusions: "Private transport + driver-guide + accommodation",
@@ -143,7 +146,7 @@ const baseTours: Tour[] = [
     name: "Agafay Desert",
     category: "Desert Adventures",
     shortDescription:
-      "Choose a desert package with quad, camel, pool access, or dinner experiences.",
+      "Agafay desert tour from Marrakech: pick your package with quad, camel ride, pool, or dinner and a live show under the stars. Hotel pickup included.",
     description:
       "Just a short drive from Marrakech, the rocky Agafay Desert offers a stunning escape with a variety of activities. Ride camels across the stone desert landscape, feel the thrill of quad biking over rugged terrain, and enjoy time by the pool or a traditional dinner and live show under the stars.",
     inclusions: "Transportation + activity",
@@ -216,7 +219,7 @@ const baseTours: Tour[] = [
     name: "Palmeraie",
     category: "Desert Adventures",
     shortDescription:
-      "Choose a Palm Grove adventure with quad, camel, buggy, or horseback options.",
+      "Half-day adventure in the Marrakech palm grove: choose quad biking, a camel ride, a buggy or a horse ride, with pickup from your hotel or riad.",
     description:
       "Explore the lush Palmeraie — Marrakech's vast palm grove — on a half-day adventure. Choose from quad biking, dune buggy rides, camel treks through the oasis, or horseback riding along shaded trails. A perfect blend of adrenaline and natural beauty just outside the city.",
     inclusions: "Transportation + activity",
@@ -326,7 +329,7 @@ const baseTours: Tour[] = [
     name: "Ourika Valley",
     category: "Mountains & Nature",
     shortDescription:
-      "Visit Berber houses, explore weekly local markets, hike seven cascading waterfalls, and relax by the river.",
+      "Visit a Berber house and a local market, walk to the seven waterfalls and relax by the river on a day trip to the Ourika Valley from Marrakech.",
     description:
       "Escape to the beautiful Ourika Valley in the Atlas Mountains. Visit traditional Berber houses to learn about local life, explore vibrant weekly markets where locals buy and sell goods, hike to seven cascading waterfalls, and relax by the cool river waters surrounded by stunning mountain scenery.",
     inclusions: "Transportation & guide",
@@ -504,7 +507,7 @@ const baseTours: Tour[] = [
     name: "Private Tour Guide in Marrakech",
     category: "City & Culture",
     shortDescription:
-      "Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.",
+      "Explore the medina, the souks and the hidden corners of Marrakech with a private guide born and raised in the city. Half or full day, several languages.",
     description:
       "Discover Marrakech with a private local expert guide who was born and raised in the city. Explore the medina, souks, history, culture, and food with a flexible itinerary tailored to you. Choose a half-day or full-day experience, focused entirely on Marrakech.",
     inclusions: "Private local guide in Marrakech",
@@ -537,7 +540,7 @@ const categoryLabels: Record<LanguageCode, Record<TourCategory, string>> = {
     "Desert Adventures": "Aventures du désert",
     "Mountains & Nature": "Montagnes & Nature",
     "City & Culture": "Ville & Culture",
-    "Multi-Day Desert Trips": "Voyages désertiques sur plusieurs jours",
+    "Multi-Day Desert Trips": "Circuits désert de plusieurs jours",
   },
   ar: {
     "Desert Adventures": "مغامرات الصحراء",
@@ -549,7 +552,7 @@ const categoryLabels: Record<LanguageCode, Record<TourCategory, string>> = {
     "Desert Adventures": "Aventuras del desierto",
     "Mountains & Nature": "Montañas y naturaleza",
     "City & Culture": "Ciudad y cultura",
-    "Multi-Day Desert Trips": "Viajes de desierto de varios días",
+    "Multi-Day Desert Trips": "Viajes al desierto de varios días",
   },
   it: {
     "Desert Adventures": "Avventure del deserto",
@@ -564,7 +567,7 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     "private-local-guide-marrakech": {
       name: "Private Tour Guide in Marrakech",
       shortDescription:
-        "Explore Marrakech with a born-and-raised local guide who speaks several languages and knows the city inside out. Enjoy a tailor-made experience, from the medina and souks to hidden gems off the beaten path.",
+        "Explore the medina, the souks and the hidden corners of Marrakech with a private guide born and raised in the city. Half or full day, several languages.",
       description:
         "Discover Marrakech with a private local expert guide who was born and raised in the city. Explore the medina, souks, history, culture, and food with a flexible itinerary tailored to you. Choose a half-day or full-day experience, focused entirely on Marrakech.",
       inclusions: "Private local guide in Marrakech",
@@ -601,9 +604,9 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
   },
   fr: {
     "private-local-guide-marrakech": {
-      name: "Guide local privé expert à Marrakech",
+      name: "Guide local privé à Marrakech",
       shortDescription:
-        "Explorez Marrakech avec un guide local né et élevé dans la ville, qui parle plusieurs langues et la connaît parfaitement. Profitez d'une expérience sur mesure, de la médina et des souks aux lieux cachés hors des sentiers battus.",
+        "Visitez Marrakech avec un guide privé né dans la ville : médina, souks et lieux cachés, en plusieurs langues, sur une demi-journée ou une journée.",
       description:
         "Découvrez Marrakech avec un guide local privé, expert, né et élevé dans la ville. Explorez la médina, les souks, l'histoire, la culture et la gastronomie grâce à un itinéraire flexible adapté à vos envies. Choisissez une demi-journée ou une journée complète, entièrement consacrée à Marrakech.",
       inclusions: "Guide local privé à Marrakech",
@@ -621,16 +624,17 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     "agafay-desert": {
       name: "Désert d'Agafay",
-      shortDescription: "Choisissez un forfait désert avec quad, chameau, accès piscine ou expériences dîner.",
+      shortDescription:
+        "Excursion dans le désert d'Agafay depuis Marrakech : quad, balade à dos de chameau, piscine ou dîner-spectacle sous les étoiles, transport inclus.",
       description:
-        "À seulement une courte distance de Marrakech, le désert rocheux d'Agafay offre une escapade magnifique avec de nombreuses activités. Promenez-vous à dos de chameau dans le paysage désertique, ressentez l'adrénaline du quad sur des terrains accidentés, et profitez de la piscine ou d'un dîner traditionnel et d'un spectacle vivant sous les étoiles.",
+        "À courte distance de Marrakech, le désert rocheux d'Agafay offre une belle escapade et de nombreuses activités. Traversez ce paysage de pierre à dos de chameau, vivez l'adrénaline du quad sur les pistes, puis profitez de la piscine ou d'un dîner traditionnel avec spectacle sous les étoiles.",
       inclusions: "Transport + activité",
       pickUpTime: "9h / 14h / 15h",
-      duration: "Demi / journée complète",
+      duration: "Demi-journée / journée",
       highlights: [
-        "Choisissez votre forfait Agafay préféré",
-        "Accès piscine et options repas dans le désert",
-        "Expériences quad, chameau et spectacle du soir",
+        "Choisissez la formule Agafay qui vous convient",
+        "Accès à la piscine et repas dans le désert",
+        "Quad, chameau et spectacle en soirée",
         "Horaires de prise en charge flexibles toute la journée",
       ],
       options: [
@@ -645,17 +649,18 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     palmeraie: {
       name: "Palmeraie",
-      shortDescription: "Choisissez une aventure dans le Palm Grove avec options quad, chameau, buggy ou cheval.",
+      shortDescription:
+        "Une demi-journée dans la palmeraie de Marrakech : quad, balade à dos de chameau, buggy ou cheval, avec transport depuis votre hôtel ou riad.",
       description:
-        "Explorez la luxuriante Palmeraie — la vaste palmeraie de Marrakech — lors d'une aventure de demi-journée. Choisissez le quad, le buggy, le trek à chameau à travers l'oasis ou le cheval le long de sentiers ombragés. Un mélange parfait d'adrénaline et de beauté naturelle juste à la sortie de la ville.",
+        "Découvrez la Palmeraie, la vaste oasis de palmiers aux portes de Marrakech, lors d'une aventure d'une demi-journée. Au choix : quad, buggy, balade à dos de chameau entre les palmiers ou promenade à cheval sur des sentiers ombragés. Le bon mélange d'adrénaline et de nature, juste à la sortie de la ville.",
       inclusions: "Transport + activité",
       pickUpTime: "9:00 / 14:00",
       duration: "Demi-journée",
       highlights: [
-        "Aventures quad et chameau dans la palmeraie",
-        "Expériences buggy et cheval disponibles",
-        "Départs flexibles pour excursions demi-journée",
-        "Mélange idéal entre adrénaline et nature pittoresque",
+        "Quad et chameau dans la palmeraie",
+        "Buggy et cheval également possibles",
+        "Départs flexibles le matin ou l'après-midi",
+        "Un bon équilibre entre sensations et nature",
       ],
       options: [
         { title: "Transport + Quad 2H + Chameau 1H", inclusions: "Quad 2h + chameau 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9h / 14h" },
@@ -668,11 +673,12 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     "hot-air-balloon": {
       name: "Montgolfière",
-      shortDescription: "Vols au lever du soleil sur les plaines de la Palmeraie et villages berbères avec vue sur l'Atlas, plus un petit-déjeuner berbère.",
+      shortDescription:
+        "Vol en montgolfière à Marrakech au lever du soleil, au-dessus des plaines et des villages berbères, face à l'Atlas, avec petit-déjeuner berbère.",
       description:
         "Vivez la magie d'un vol en montgolfière au lever du soleil au-dessus des plaines de la Palmeraie et des villages berbères traditionnels. Profitez de vues panoramiques à couper le souffle sur l'Atlas tandis que la lumière dorée baigne le paysage. Après l'atterrissage, dégustez un petit-déjeuner berbère traditionnel au cœur de la campagne.",
       inclusions: "Transport + montgolfière + petit-déjeuner",
-      pickUpTime: "5:00 AM",
+      pickUpTime: "5:00",
       duration: "Demi-journée",
       highlights: [
         "Vol au lever du soleil",
@@ -682,144 +688,153 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       ],
     },
     "ouzoud-waterfalls": {
-      name: "Cascade d'Ouzoud",
-      shortDescription: "Sortie journée avec un trajet panoramique de 3h, randonnée guidée le long de cascades de 110 m, observation de singes, bateau optionnel et déjeuner avec vue.",
+      name: "Cascades d'Ouzoud",
+      shortDescription:
+        "Une journée aux cascades d'Ouzoud : 3 h de route panoramique, marche guidée le long des chutes de 110 m, singes en liberté et barque en option.",
       description:
-        "Parcourez la campagne marocaine lors d'un trajet panoramique de 3 heures jusqu'aux magnifiques cascades d'Ouzoud, les plus hautes chutes d'Afrique du Nord à 110 mètres. Faites une randonnée guidée le long des cascades, admirez les macaques de Barbarie dans leur habitat naturel, profitez d'un bateau optionnel au pied des cascades et savourez un déjeuner avec une vue imprenable.",
-      inclusions: "Transport + guide + bateau",
-      pickUpTime: "8:00",
-      duration: "Journée complète",
-      highlights: [
-        "Cascades de 110 mètres",
-        "Observation des macaques de Barbarie",
-        "Randonnée guidée le long des chutes",
-        "Bateau optionnel et déjeuner avec vue",
-      ],
-    },
-    "ourika-valley": {
-      name: "Vallée d'Ourika",
-      shortDescription: "Visitez des maisons berbères, explorez les marchés locaux hebdomadaires, randonnée jusqu'à sept cascades et détente au bord de la rivière.",
-      description:
-        "Échappez-vous à la magnifique vallée d'Ourika dans l'Atlas. Visitez les maisons berbères traditionnelles pour découvrir la vie locale, explorez les marchés hebdomadaires animés, randonnée jusqu'à sept cascades, puis détendez-vous au bord de la rivière au milieu d'un paysage montagneux spectaculaire.",
-      inclusions: "Transport & guide",
-      pickUpTime: "9:00",
-      duration: "Journée complète",
-      highlights: [
-        "Visites de maisons berbères traditionnelles",
-        "Exploration des marchés locaux",
-        "Randonnée jusqu'à sept cascades",
-        "Détente au bord de la rivière de montagne",
-      ],
-    },
-    essaouira: {
-      name: "Essaouira",
-      shortDescription: "Excursion côtière avec arrêts à l'association d'huile d'argan, temps libre à la médina et aux remparts, et dîner de fruits de mer au bord de la mer.",
-      description:
-        "Rendez-vous sur la côte atlantique pour une journée dans la charmante ville fortifiée d'Essaouira. Faites étape dans les coopératives d'huile d'argan pour voir la fabrication de cette huile réputée, profitez d'un temps libre pour explorer la médina classée UNESCO et les remparts historiques, puis dînez au bord de la mer.",
+        "Traversez la campagne marocaine pendant 3 heures jusqu'aux magnifiques cascades d'Ouzoud, les plus hautes d'Afrique du Nord avec 110 mètres. Suivez une marche guidée le long des chutes, observez les macaques de Barbarie dans leur milieu naturel, faites un tour en barque en option au pied des cascades et déjeunez avec une vue imprenable.",
       inclusions: "Transport",
       pickUpTime: "8:00",
       duration: "Journée complète",
       highlights: [
-        "Visites de coopératives d'huile d'argan",
-        "Temps libre à la médina & remparts UNESCO",
-        "Dîner de fruits de mer en bord de mer",
-        "Paysage côtier atlantique",
+        "Cascades de 110 mètres de haut",
+        "Macaques de Barbarie en liberté",
+        "Marche guidée le long des chutes",
+        "Barque en option et déjeuner avec vue",
+      ],
+    },
+    "ourika-valley": {
+      name: "Vallée de l'Ourika",
+      shortDescription:
+        "Visitez une maison berbère et un marché local, marchez jusqu'aux sept cascades et détendez-vous au bord de la rivière, dans l'Atlas près de Marrakech.",
+      description:
+        "Évadez-vous dans la belle vallée de l'Ourika, au cœur de l'Atlas. Visitez des maisons berbères traditionnelles pour découvrir la vie locale, parcourez les marchés hebdomadaires animés, marchez jusqu'aux sept cascades, puis détendez-vous au bord de la rivière, au milieu des montagnes.",
+      inclusions: "Transport + guide",
+      pickUpTime: "9:00",
+      duration: "Journée complète",
+      highlights: [
+        "Visite de maisons berbères traditionnelles",
+        "Découverte du marché hebdomadaire local",
+        "Marche jusqu'aux sept cascades",
+        "Détente au bord de la rivière",
+      ],
+    },
+    essaouira: {
+      name: "Essaouira",
+      shortDescription:
+        "Une journée sur la côte atlantique : coopérative d'huile d'argan, temps libre dans la médina et sur les remparts d'Essaouira, et poisson frais face à la mer.",
+      description:
+        "Direction la côte atlantique pour une journée dans la charmante ville fortifiée d'Essaouira. En chemin, arrêtez-vous dans des coopératives d'huile d'argan pour voir comment est fabriquée la célèbre huile du Maroc, explorez librement la médina classée à l'UNESCO et ses remparts historiques, puis savourez poisson et fruits de mer frais face à l'océan.",
+      inclusions: "Transport",
+      pickUpTime: "8:00",
+      duration: "Journée complète",
+      highlights: [
+        "Arrêt dans des coopératives d'huile d'argan",
+        "Temps libre dans la médina UNESCO et sur les remparts",
+        "Poisson et fruits de mer au bord de l'océan",
+        "Paysages de la côte atlantique",
       ],
     },
     "ouarzazate-ait-ben-haddou": {
       name: "Ouarzazate & Aït Ben Haddou",
-      shortDescription: "Route panoramique sur le col de Tizi n'Tichka, visite guidée de la Kasbah classée UNESCO Aït Ben Haddou, et Kasbah Taourirt ou Studios de cinéma.",
+      shortDescription:
+        "Route panoramique par le col du Tizi n'Tichka, visite guidée de la kasbah d'Aït Ben Haddou (UNESCO), puis kasbah Taourirt ou studios de cinéma.",
       description:
-        "Traversez le spectaculaire col de Tizi n'Tichka pour atteindre la célèbre Kasbah Aït Ben Haddou, site du patrimoine mondial de l'UNESCO. Profitez d'une visite guidée de la forteresse ancienne en boue, puis visitez la Kasbah Taourirt ou les célèbres studios de cinéma d'Ouarzazate, Hollywood d'Afrique.",
+        "Franchissez l'impressionnant col du Tizi n'Tichka pour rejoindre la célèbre kasbah d'Aït Ben Haddou, classée au patrimoine mondial de l'UNESCO et décor de nombreux films. Suivez une visite guidée de cette ancienne forteresse en pisé, puis découvrez la kasbah Taourirt ou les fameux studios de cinéma d'Ouarzazate, le Hollywood de l'Afrique.",
       inclusions: "Transport + guide",
       pickUpTime: "7:00",
       duration: "Journée complète",
       highlights: [
-        "Route panoramique du col de Tizi n'Tichka",
-        "Visite guidée de la Kasbah Aït Ben Haddou",
-        "Visite de la Kasbah Taourirt",
+        "Route panoramique du col du Tizi n'Tichka",
+        "Visite guidée de la kasbah d'Aït Ben Haddou, classée à l'UNESCO",
+        "Visite de la kasbah Taourirt",
         "Studios de cinéma d'Ouarzazate",
       ],
     },
     imlil: {
       name: "Imlil (Atlas)",
-      shortDescription: "Évasion dans un village berbère au pied du Mont Toubkal avec randonnée légère ou balade à mule et déjeuner familial traditionnel.",
+      shortDescription:
+        "Une journée dans un village berbère au pied du mont Toubkal : marche facile ou balade à dos de mule, puis déjeuner traditionnel dans une famille locale.",
       description:
-        "Retraite à Imlil, un village berbère pittoresque au pied du mont Toubkal, plus haut sommet d'Afrique du Nord. Profitez d'une randonnée légère ou d'une balade à mule à travers les vergers de noyers et les sentiers de montagne, et découvrez l'hospitalité berbère avec un déjeuner traditionnel partagé en famille.",
+        "Partez pour Imlil, un village berbère pittoresque au pied du mont Toubkal, le plus haut sommet d'Afrique du Nord. Au programme : marche facile ou balade à dos de mule entre les noyers et les sentiers de montagne, puis déjeuner traditionnel partagé avec une famille locale, chez elle, pour découvrir la vraie hospitalité berbère.",
       inclusions: "Transport + guide + déjeuner",
       pickUpTime: "9:00",
       duration: "Journée complète",
       highlights: [
         "Village berbère au pied du mont Toubkal",
-        "Randonnée légère ou balade à mule",
-        "Déjeuner traditionnel avec une famille locale",
-        "Scène magnifique de l'Atlas",
+        "Marche facile ou balade à dos de mule",
+        "Déjeuner traditionnel dans une famille locale",
+        "Magnifiques paysages de l'Atlas",
       ],
     },
     "cooking-class": {
       name: "Cours de cuisine",
-      shortDescription: "Achetez des ingrédients frais au marché et préparez des plats traditionnels — tagine, couscous et thé à la menthe — avec une famille locale.",
+      shortDescription:
+        "Cours de cuisine à Marrakech : achetez des produits frais au marché, puis préparez tajine, couscous et thé à la menthe chez une famille locale.",
       description:
-        "Plongez dans la cuisine marocaine avec un atelier de cuisine pratique. Commencez au marché local pour acheter des ingrédients frais, puis apprenez à préparer des plats traditionnels — tagine, couscous et thé à la menthe — dans la maison d'une famille locale.",
-      inclusions: "Achats + leçon + repas",
+        "Plongez dans la cuisine marocaine avec un cours pratique. Commencez au marché local, où vous choisissez les produits frais avec votre hôte, puis apprenez à préparer les plats traditionnels (tajine, couscous et thé à la menthe) dans la maison d'une famille locale. Une expérience culturelle savoureuse.",
+      inclusions: "Courses au marché + cours + repas",
       pickUpTime: "10:00",
       duration: "Demi-journée",
       highlights: [
-        "Achats de légumes au marché",
-        "Préparation pratique de tagine & couscous",
-        "Apprentissage du thé à la menthe marocain",
-        "Cuisine avec une famille locale chez elle",
+        "Achat de produits frais au marché",
+        "Préparation d'un tajine et d'un couscous",
+        "L'art du thé à la menthe marocain",
+        "Cuisine avec une famille locale, chez elle",
       ],
     },
     "chez-ali": {
-      name: "Dîner spectacle Chez Ali",
-      shortDescription: "Soirée de cuisine marocaine sous des tentes traditionnelles avec folklore, musiciens Gnawa et spectacles équestres.",
+      name: "Dîner-spectacle Chez Ali",
+      shortDescription:
+        "Soirée Chez Ali près de Marrakech : dîner marocain sous de grandes tentes, troupes folkloriques, musiciens gnaoua et fantasia à cheval.",
       description:
-        "Passez une soirée inoubliable chez Ali, un lieu de spectacle gastronomique spectaculaire hors de Marrakech. Dînez dans la cuisine marocaine traditionnelle servie sous de grandes tentes décorées, puis rejoignez un spectacle vibrant avec folklore, musiciens Gnawa et la spectaculaire Fantasia équestre.",
-      inclusions: "Transport + dîner & spectacle",
+        "Passez une soirée inoubliable Chez Ali, un lieu de dîner-spectacle hors du commun, aux portes de Marrakech. Dégustez la cuisine marocaine traditionnelle sous de grandes tentes décorées, puis assistez à un spectacle haut en couleur : troupes folkloriques, musiciens gnaoua et impressionnante fantasia à cheval.",
+      inclusions: "Transport + dîner-spectacle",
       pickUpTime: "20:00",
       duration: "Soirée",
       highlights: [
-        "Dîner marocain sous tentes traditionnelles",
-        "Performances folkloriques",
-        "Musiciens Gnawa",
-        "Spectacle équestre Fantasia",
+        "Dîner marocain sous des tentes traditionnelles",
+        "Troupes folkloriques",
+        "Musiciens gnaoua",
+        "Fantasia : spectacle équestre",
       ],
     },
     "desert-chegaga": {
-      name: "Désert Chegaga (3 jours / 2 nuits)",
-      shortDescription: "Traverse Tizi n'Tichka, Agdz, la vallée de Draa, M'hamid et Foum Zguid avec nuit en guesthouse et camp désertique avec musique nomade.",
+      name: "Désert de Chegaga (3 jours / 2 nuits)",
+      shortDescription:
+        "3 jours et 2 nuits par le Tizi n'Tichka, Agdz, la vallée du Drâa et M'hamid : nuit en maison d'hôtes, camp dans le désert et musique nomade.",
       description:
-        "Participez à une aventure de 3 jours et 2 nuits à travers le sud du Maroc. Traversez le col de Tizi n'Tichka, visitez Agdz et la verdoyante vallée de Draa, puis atteignez les dunes de M'hamid et revenez par la route isolée de Foum Zguid. Nuit dans une guesthouse et un camp désertique avec trek à chameau et musique nomade.",
+        "Partez pour une aventure de 3 jours et 2 nuits dans le sud du Maroc. Franchissez le col du Tizi n'Tichka, découvrez Agdz et la verdoyante vallée du Drâa, rejoignez les dunes de M'hamid, puis revenez par la route isolée de Foum Zguid. Nuits dans une maison d'hôtes confortable et dans un camp du désert, avec balade à dos de chameau et musique nomade autour du feu.",
       inclusions: "Transport + guide + chameau + hôtel/camp (dîner + petit-déjeuner)",
       pickUpTime: "7:00",
       duration: "3 jours / 2 nuits",
       highlights: [
-        "Tizi n'Tichka, Agdz & Vallée de Draa",
-        "Dunes de M'hamid & route de Foum Zguid",
-        "Guesthouse & camp désertique",
-        "Trek à chameau & musique nomade",
+        "Tizi n'Tichka, Agdz et vallée du Drâa",
+        "Dunes de M'hamid et route de Foum Zguid",
+        "Nuits en maison d'hôtes et en camp dans le désert",
+        "Balade à dos de chameau et musique nomade",
       ],
     },
     "desert-merzouga": {
-      name: "Désert Merzouga (3 jours / 2 nuits)",
-      shortDescription: "Traverse les gorges de Dades et Todra, les dunes d'Erg Chebbi avec trek à chameau et nuit en camp désertique.",
+      name: "Désert de Merzouga (3 jours / 2 nuits)",
+      shortDescription:
+        "Circuit de 3 jours par les gorges du Dadès et du Todra jusqu'aux dunes de l'Erg Chebbi, avec balade à dos de chameau et nuit en camp dans le désert.",
       description:
-        "Parcourez certains des paysages les plus spectaculaires du Maroc lors de ce voyage de 3 jours et 2 nuits. Traversez la spectaculaire gorge de Dades et la majestueuse gorge de Todra, puis atteignez les dunes dorées d'Erg Chebbi près de Merzouga. Profitez d'un trek à chameau dans le Sahara et passez la nuit dans un camp désertique sous les étoiles.",
+        "Parcourez quelques-uns des plus beaux paysages du Maroc lors de ce circuit de 3 jours et 2 nuits. Traversez les gorges du Dadès et du Todra, puis rejoignez les dunes dorées de l'Erg Chebbi, près de Merzouga. Partez à dos de chameau dans le Sahara et passez la nuit dans un camp sous les étoiles.",
       inclusions: "Transport + guide + chameau + hôtel/camp (dîner + petit-déjeuner)",
       pickUpTime: "7:00",
       duration: "3 jours / 2 nuits",
       highlights: [
-        "Gorge de Dades & Todra",
-        "Dunes dorées d'Erg Chebbi",
-        "Trek à chameau dans le Sahara",
-        "Nuit en camp désertique sous les étoiles",
+        "Gorges du Dadès et du Todra",
+        "Dunes dorées de l'Erg Chebbi",
+        "Balade à dos de chameau dans le Sahara",
+        "Nuit en camp sous les étoiles",
       ],
     },
     "ultimate-11-day-moroccan-discovery": {
       name: "Du Nord au Sud : l'ultime découverte du Maroc en 11 jours",
       shortDescription:
-        "Un voyage privé de Tanger à Marrakech, en passant par Chefchaouen, Fès, le Sahara et Aït Ben Haddou.",
+        "Un voyage privé de 11 jours de Tanger à Marrakech par Chefchaouen, Fès, les dunes de Merzouga dans le Sahara, le Dadès et Aït Ben Haddou.",
       description:
         "De la douceur méditerranéenne de Tanger aux dunes dorées du Sahara et aux rues animées de Marrakech, découvrez le Maroc à un rythme soigneusement pensé, avec transport privé, guides locaux, trek à dos de chameau et deux nuits près de Merzouga.",
       inclusions: "Transport privé + chauffeur-guide + hébergement",
@@ -853,9 +868,9 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
   },
   ar: {
     "private-local-guide-marrakech": {
-      name: "مرشد محلي خاص وخبير في مراكش",
+      name: "مرشد محلي خاص في مراكش",
       shortDescription:
-        "استكشف مراكش مع مرشد محلي وُلد ونشأ فيها، ويتحدث عدة لغات ويعرف المدينة جيدًا. استمتع بتجربة مصممة لك، من المدينة القديمة والأسواق إلى الأماكن الخفية بعيدًا عن المسارات المعتادة.",
+        "اكتشف المدينة العتيقة والأسواق والأماكن الخفية في مراكش مع مرشد محلي خاص وُلد ونشأ فيها. نصف يوم أو يوم كامل، وبعدة لغات.",
       description:
         "اكتشف مراكش برفقة مرشد محلي خاص وخبير وُلد ونشأ في المدينة. تعرّف على المدينة القديمة والأسواق والتاريخ والثقافة والمأكولات ضمن برنامج مرن يناسبك. اختر جولة لنصف يوم أو ليوم كامل، تركز بالكامل على مراكش.",
       inclusions: "مرشد محلي خاص في مراكش",
@@ -873,205 +888,217 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     "agafay-desert": {
       name: "صحراء أغافي",
-      shortDescription: "اختر باقة صحراوية مع كواد، جمل، وصول إلى المسبح أو تجارب العشاء.",
+      shortDescription:
+        "رحلة إلى صحراء أغافي من مراكش: كواد، أو ركوب الجمال، أو مسبح، أو عشاء مع عرض حي تحت النجوم، مع النقل من الفندق أو الرياض.",
       description:
-        "على بعد رحلة قصيرة من مراكش، تقدم صحراء أغافي الصخرية فرصة مذهلة بمجموعة متنوعة من الأنشطة. اركب الجمال عبر المناظر الصحراوية الحجرية، واستمتع بالإثارة في ركوب الكواد عبر التضاريس الوعرة، واستمتع بقضاء الوقت في المسبح أو عشاء تقليدي وعرض حي تحت النجوم.",
+        "على مسافة قصيرة من مراكش، تقدم صحراء أغافي الصخرية تجربة رائعة وأنشطة متنوعة. اركب الجمال وسط مناظر الصحراء الحجرية، وعش إثارة الكواد على المسارات الوعرة، ثم استمتع بالمسبح أو بعشاء تقليدي وعرض حي تحت النجوم.",
       inclusions: "النقل + النشاط",
       pickUpTime: "9 صباحًا / 2 بعد الزوال / 3 بعد الزوال",
-      duration: "نصف / يوم كامل",
+      duration: "نصف يوم / يوم كامل",
       highlights: [
-        "اختر باقة أنشطة أغافي المفضلة",
-        "وصول إلى المسبح وخيارات تناول الطعام الصحراوي",
-        "تجارب الكواد والجمل والعروض الليلية",
-        "أوقات استلام مرنة طوال اليوم",
+        "اختر باقة أغافي التي تناسبك",
+        "المسبح والأكل وسط الصحراء",
+        "كواد وجمال وعرض مسائي",
+        "أوقات انطلاق مرنة طوال اليوم",
       ],
       options: [
-        { title: "النقل + كواد + جمل + مسبح + عشاء وعرض", inclusions: "ركوب كواد، ركوب جمل، الدخول إلى المسبح، عشاء وعرض", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + كواد + مسبح + عشاء وعرض", inclusions: "ركوب كواد، الوصول للمسبح، عشاء وعرض", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + جمل + مسبح + عشاء وعرض", inclusions: "ركوب جمل، الوصول للمسبح، عشاء وعرض", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + مسبح + غداء", inclusions: "وصول المسبح والغداء", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9 صباحًا" },
-        { title: "النقل + مسبح + عشاء وعرض", inclusions: "وصول المسبح، عشاء وعرض", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "3 مساءً" },
-        { title: "النقل + كواد لمدة ساعتين", inclusions: "مغامرة كواد لمدة ساعتين", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + جمل لمدة ساعة", inclusions: "رحلة جمل لمدة ساعة", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + كواد + جمل + مسبح + عشاء وعرض", inclusions: "كواد، ركوب الجمل، دخول المسبح، عشاء وعرض", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "3 بعد الزوال" },
+        { title: "النقل + كواد + مسبح + عشاء وعرض", inclusions: "كواد، دخول المسبح، عشاء وعرض", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "3 بعد الزوال" },
+        { title: "النقل + جمل + مسبح + عشاء وعرض", inclusions: "ركوب الجمل، دخول المسبح، عشاء وعرض", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "3 بعد الزوال" },
+        { title: "النقل + مسبح + غداء", inclusions: "دخول المسبح والغداء", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9 صباحًا" },
+        { title: "النقل + مسبح + عشاء وعرض", inclusions: "دخول المسبح، عشاء وعرض", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "3 بعد الزوال" },
+        { title: "النقل + كواد لمدة ساعتين", inclusions: "مغامرة كواد لمدة ساعتين", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
+        { title: "النقل + جمل لمدة ساعة", inclusions: "جولة على الجمل لمدة ساعة", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
       ],
     },
     palmeraie: {
-      name: "واحة النخيل (Palmeraie)",
-      shortDescription: "اختر مغامرة في النخيل مع خيارات الكواد والجمل والبوغي والخيول.",
+      name: "واحة النخيل بمراكش",
+      shortDescription:
+        "نصف يوم في واحة النخيل بمراكش: اختر بين الكواد، وركوب الجمال، والباغي، وركوب الخيل، مع النقل من الفندق أو الرياض.",
       description:
-        "استكشف بالمرائي الخصبة — غابة النخيل الواسعة في مراكش — في مغامرة نصف يومية. اختر بين ركوب الكواد، أو سيارات البوغي الصحراوية، أو رحلات الجمل عبر الواحة، أو ركوب الخيل على المسارات المظللة. مزيج مثالي من الإثارة والجمال الطبيعي خارج المدينة مباشرة.",
+        "اكتشف واحة النخيل (Palmeraie) الشاسعة على أبواب مراكش في مغامرة لنصف يوم. اختر بين الكواد والباغي وركوب الجمال وسط النخيل أو ركوب الخيل على مسارات مظللة. مزيج مثالي من الإثارة وجمال الطبيعة على بعد خطوات من المدينة.",
       inclusions: "النقل + النشاط",
       pickUpTime: "9:00 / 14:00",
       duration: "نصف يوم",
       highlights: [
-        "مغامرات الكواد والجمل في النخيل",
-        "تجارب البوغي والخيول متاحة",
-        "مغادرة مرنة للرحلات نصف اليومية",
-        "مزيج مثالي من الإثارة والمناظر الطبيعية",
+        "كواد وجمال وسط النخيل",
+        "الباغي وركوب الخيل متاحان أيضًا",
+        "انطلاق مرن صباحًا أو بعد الزوال",
+        "إثارة وطبيعة في رحلة واحدة",
       ],
       options: [
-        { title: "النقل + كواد 2س + جمل 1س", inclusions: "كواد 2 ساعة + جمل 1 ساعة", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + كواد 2س", inclusions: "رحلة كواد 2 ساعة", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + جمل 1س", inclusions: "رحلة جمل 1 ساعة", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + كواد 2س + حصان 1س", inclusions: "كواد 2 ساعة + ركوب حصان 1 ساعة", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + حصان 1س", inclusions: "ركوب حصان 1 ساعة", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9 صباحًا / 2 مساءً" },
-        { title: "النقل + بوغي 2س", inclusions: "مغامرة بوغي 2 ساعة", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9 صباحًا / 2 مساءً" },
+        { title: "النقل + كواد ساعتان + جمل ساعة", inclusions: "كواد لمدة ساعتين + جمل لمدة ساعة", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
+        { title: "النقل + كواد ساعتان", inclusions: "جولة كواد لمدة ساعتين", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
+        { title: "النقل + جمل ساعة", inclusions: "جولة على الجمل لمدة ساعة", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
+        { title: "النقل + كواد ساعتان + حصان ساعة", inclusions: "كواد لمدة ساعتين + ركوب الخيل لمدة ساعة", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
+        { title: "النقل + حصان ساعة", inclusions: "ركوب الخيل لمدة ساعة", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
+        { title: "النقل + باغي ساعتان", inclusions: "جولة باغي لمدة ساعتين", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9 صباحًا / 2 بعد الزوال" },
       ],
     },
     "hot-air-balloon": {
-      name: "البالون الهوائي",
-      shortDescription: "رحلات شروق الشمس فوق سهول بالمرائي وقرى البربر مع إطلالات على جبال الأطلس، بالإضافة إلى إفطار بربري.",
+      name: "المنطاد (بالون الهواء الساخن)",
+      shortDescription:
+        "رحلة بالمنطاد في مراكش عند شروق الشمس فوق السهول والقرى الأمازيغية، مع إطلالة على جبال الأطلس وفطور أمازيغي تقليدي.",
       description:
-        "استمتع بسحر رحلة بالون الهواء الساخن عند شروق الشمس فوق سهول بالمرائي والقرى البربرية التقليدية. استمتع بإطلالات بانورامية خلابة على جبال الأطلس مع شروق الشمس الذهبي. وبعد الهبوط، استمتع بإفطار بربري تقليدي في قلب الريف.",
-      inclusions: "النقل + البالون + الإفطار",
+        "عش سحر رحلة بالمنطاد عند شروق الشمس فوق سهول واحة النخيل والقرى الأمازيغية التقليدية. استمتع بإطلالات بانورامية خلابة على جبال الأطلس والضوء الذهبي يغمر المكان. وبعد الهبوط، ينتظرك فطور أمازيغي تقليدي في قلب الريف.",
+      inclusions: "النقل + المنطاد + الفطور",
       pickUpTime: "5:00 صباحًا",
       duration: "نصف يوم",
       highlights: [
-        "رحلة بالون شروق الشمس",
-        "إطلالة جوية على بالمرائي والقرى البربرية",
+        "رحلة بالمنطاد عند شروق الشمس",
+        "مشاهدة واحة النخيل والقرى الأمازيغية من الجو",
         "بانوراما جبال الأطلس",
-        "إفطار بربري تقليدي",
+        "فطور أمازيغي تقليدي",
       ],
     },
     "ouzoud-waterfalls": {
       name: "شلالات أوزود",
-      shortDescription: "رحلة يومية مع رحلة بانورامية 3 ساعات، ومشي موجه على شلالات ارتفاع 110 متر، ومشاهدة القرود البرية، وقارب اختياري، وغداء مع إطلالة.",
+      shortDescription:
+        "يوم في شلالات أوزود: 3 ساعات من الطريق الجميلة، ومشي مع مرشد بجانب شلالات بارتفاع 110 أمتار، وقرود برية، وجولة قارب اختيارية.",
       description:
-        "سافر عبر الريف المغربي في رحلة بانورامية تستغرق 3 ساعات إلى شلالات أوزود الرائعة، وهي أعلى الشلالات في شمال إفريقيا بارتفاع 110 مترًا. استمتع بمشي موجه على طول الشلالات، وراقب قرود ماكاق البربري في بيئتها الطبيعية، واستمتع بقارب اختياري عند قاعدة الشلالات، وتذوق الغداء مع إطلالة رائعة على الشلالات.",
-      inclusions: "النقل + المرشد + القارب",
+        "اعبر الريف المغربي في طريق بانورامية مدتها 3 ساعات إلى شلالات أوزود الرائعة، وهي الأعلى في شمال إفريقيا بارتفاع 110 أمتار. امشِ مع مرشد على طول الشلالات، وشاهد قرود المكاك البربري في بيئتها الطبيعية، وخذ جولة اختيارية بالقارب أسفل الشلالات، وتناول الغداء أمام منظر خلاب.",
+      inclusions: "النقل",
       pickUpTime: "8:00 صباحًا",
       duration: "يوم كامل",
       highlights: [
-        "شلالات ارتفاع 110 متر",
-        "مراقبة قرود ماكاق البربري",
-        "مشي موجه على طول الشلالات",
+        "شلالات بارتفاع 110 أمتار",
+        "قرود المكاك البربري في الطبيعة",
+        "مشي مع مرشد على طول الشلالات",
         "قارب اختياري وغداء مع إطلالة",
       ],
     },
     "ourika-valley": {
       name: "وادي أوريكا",
-      shortDescription: "زر منازل البربر، واستكشف الأسواق المحلية الأسبوعية، وامشِ إلى سبع شلالات متتالية، واسترخِ على ضفاف النهر.",
+      shortDescription:
+        "زر بيتًا أمازيغيًا وسوقًا محليًا، وامشِ إلى الشلالات السبع، واسترخِ على ضفة النهر في وادي أوريكا بجبال الأطلس قرب مراكش.",
       description:
-        "اهرب إلى وادي أوريكا الجميل في جبال الأطلس. زر منازل البربر التقليدية لتتعرف على الحياة المحلية، واستكشف الأسواق الأسبوعية المفعمة بالحياة، وامشِ إلى سبع شلالات متتالية، ثم استرخِ على ضفاف النهر في بيئة جبلية ساحرة.",
+        "اهرب من صخب المدينة إلى وادي أوريكا الجميل في جبال الأطلس. زر البيوت الأمازيغية التقليدية لتتعرف على الحياة المحلية، وتجول في الأسواق الأسبوعية النابضة بالحياة، وامشِ إلى الشلالات السبع، ثم استرخِ على ضفة النهر وسط الجبال.",
       inclusions: "النقل + المرشد",
       pickUpTime: "9:00 صباحًا",
       duration: "يوم كامل",
       highlights: [
-        "زيارات إلى منازل البربر التقليدية",
-        "استكشاف السوق المحلي الأسبوعي",
-        "مشي إلى سبع شلالات متتالية",
-        "الاسترخاء على ضفاف نهر الجبل",
+        "زيارة البيوت الأمازيغية التقليدية",
+        "السوق الأسبوعي المحلي",
+        "المشي إلى الشلالات السبع",
+        "الاسترخاء على ضفة النهر",
       ],
     },
     essaouira: {
       name: "الصويرة",
-      shortDescription: "رحلة يومية ساحلية مع توقفات في تعاونيات زيت الأركان، ووقت حر في المدينة القديمة والسور، وعشاء بحر.",
+      shortDescription:
+        "يوم على ساحل الأطلسي: تعاونية لزيت الأركان، ووقت حر في المدينة العتيقة وعلى أسوار الصويرة، وسمك طازج أمام البحر.",
       description:
-        "انتقل إلى الساحل الأطلسي لقضاء يوم في مدينة الصويرة الساحرة المحصنة. توقف في تعاونيات زيت الأركان لرؤية كيف يُصنع زيت المغرب الشهير، واستمتع بوقت حر لاستكشاف المدينة القديمة المدرجة في اليونسكو والسور التاريخي، ثم تناول مأكولات بحرية طازجة على الشاطئ.",
+        "انطلق إلى ساحل الأطلسي لقضاء يوم في الصويرة، المدينة الساحرة ذات الأسوار. توقف في الطريق عند تعاونيات زيت الأركان لترى كيف يُصنع هذا الزيت المغربي الشهير، ثم تجول بحرية في المدينة العتيقة المصنفة لدى اليونسكو وعلى أسوارها التاريخية، وتذوق السمك وفواكه البحر الطازجة أمام البحر.",
       inclusions: "النقل",
       pickUpTime: "8:00 صباحًا",
       duration: "يوم كامل",
       highlights: [
-        "زيارات تعاونيات زيت الأركان",
-        "وقت حر في المدينة القديمة والسور",
-        "عشاء بحر في الساحل",
-        "مناظر ساحلية الأطلسية",
+        "زيارة تعاونيات زيت الأركان",
+        "وقت حر في المدينة العتيقة وعلى الأسوار",
+        "سمك وفواكه بحر طازجة أمام البحر",
+        "مناظر ساحل الأطلسي",
       ],
     },
     "ouarzazate-ait-ben-haddou": {
-      name: "ورزازات وأيت بن حدّو",
-      shortDescription: "رحلة بانورامية عبر ممر تيزي نيتشكا، زيارة مرشدة لقصة قلعة أيت بن حدّو، وقلعة تاوريرت أو استوديوهات الفيلم.",
+      name: "ورزازات وآيت بن حدو",
+      shortDescription:
+        "طريق بانورامية عبر ممر تيزي ن تيشكا، وزيارة مع مرشد لقصبة آيت بن حدو المصنفة لدى اليونسكو، ثم قصبة تاوريرت أو استوديوهات السينما.",
       description:
-        "مر عبر ممر تيزي نيتشكا المهيب للوصول إلى قلعة أيت بن حدّو الشهيرة، وهي موقع تراث عالمي لليونسكو، وقد ظهرت في أعمال سينمائية كثيرة. استمتع بزيارة موجهة للحصن القديم المبني بالطين، ثم زر قلعة تاوريرت أو استوديوهات السينما المشهورة في ورزازات، هوليوود أفريقيا.",
+        "اعبر ممر تيزي ن تيشكا المهيب لتصل إلى قصبة آيت بن حدو الشهيرة، المصنفة ضمن التراث العالمي لليونسكو والتي صُوّرت فيها أفلام كثيرة. اكتشف مع مرشد هذه القلعة الطينية القديمة، ثم زر قصبة تاوريرت التاريخية أو استوديوهات السينما الشهيرة في ورزازات، هوليوود إفريقيا.",
       inclusions: "النقل + المرشد",
       pickUpTime: "7:00 صباحًا",
       duration: "يوم كامل",
       highlights: [
-        "رحلة بانورامية عبر ممر تيزي نيتشكا",
-        "زيارة مرشدة لقلعة أيت بن حدّو",
-        "زيارة قلعة تاوريرت",
-        "استوديوهات سينما ورزازات",
+        "الطريق البانورامية عبر ممر تيزي ن تيشكا",
+        "زيارة قصبة آيت بن حدو مع مرشد",
+        "زيارة قصبة تاوريرت",
+        "استوديوهات السينما في ورزازات",
       ],
     },
     imlil: {
       name: "إمليل (جبال الأطلس)",
-      shortDescription: "تجربة في قرية بربرية عند سفح جبل توبقال مع تمشية خفيفة أو ركوب الحمير وغداء عائلي تقليدي.",
+      shortDescription:
+        "يوم في قرية أمازيغية عند سفح جبل توبقال: مشي سهل أو جولة على ظهر البغل، ثم غداء تقليدي في بيت عائلة محلية قرب مراكش.",
       description:
-        "قم بالاسترخاء في إمليل، قرية بربرية خلابة تقع عند سفح جبل توبقال، أعلى قمة في شمال إفريقيا. استمتع بالتنزه الخفيف أو ركوب الحمير عبر بساتين الجوز والممرات الجبلية، واستمتع بالضيافة البربرية الحقيقية مع غداء تقليدي يشاركه مع عائلة محلية في منزلها.",
+        "اكتشف إمليل، القرية الأمازيغية الجميلة عند سفح جبل توبقال، أعلى قمة في شمال إفريقيا. استمتع بمشي سهل أو بجولة على ظهر البغل بين أشجار الجوز والمسالك الجبلية، وعش كرم الضيافة الأمازيغية مع غداء تقليدي في بيت عائلة محلية.",
       inclusions: "النقل + المرشد + الغداء",
       pickUpTime: "9:00 صباحًا",
       duration: "يوم كامل",
       highlights: [
-        "قرية بربرية عند سفح جبل توبقال",
-        "تمشية خفيفة أو ركوب الحمير",
+        "قرية أمازيغية عند سفح جبل توبقال",
+        "مشي سهل أو جولة على ظهر البغل",
         "غداء تقليدي مع عائلة محلية",
-        "مناظر جميلة لجبال الأطلس",
+        "مناظر رائعة لجبال الأطلس",
       ],
     },
     "cooking-class": {
-      name: "دروس الطبخ",
-      shortDescription: "اشترِ مكونات طازجة في السوق ثم حضّر أطباقًا تقليدية — الطاجين والكوسكوس والشاي بالنعناع — مع عائلة محلية.",
+      name: "درس الطبخ المغربي",
+      shortDescription:
+        "درس طبخ في مراكش: اشترِ المكونات الطازجة من السوق، ثم حضّر الطاجين والكسكس والشاي بالنعناع في بيت عائلة محلية.",
       description:
-        "انغمس في المطبخ المغربي من خلال درس طبخ عملي. ابدأ في السوق المحلي لشراء مكونات طازجة، ثم تعلم إعداد الأطباق التقليدية — الطاجين والكوسكوس والشاي بالنعناع — في منزل عائلة محلية.",
-      inclusions: "الشراء + الدرس + الطعام",
+        "اكتشف المطبخ المغربي في درس عملي. ابدأ من السوق المحلي لشراء المكونات الطازجة مع مضيفك، ثم تعلّم تحضير الأطباق التقليدية (الطاجين والكسكس والشاي بالنعناع) في بيت عائلة محلية. تجربة ثقافية لذيذة.",
+      inclusions: "التسوق + الدرس + الأكل",
       pickUpTime: "10:00 صباحًا",
       duration: "نصف يوم",
       highlights: [
-        "تسوق من السوق للمكونات الطازجة",
-        "تحضير الطاجين والكوسكوس بشكل عملي",
-        "تعلم فن شاي النعناع المغربي",
-        "الطبخ مع عائلة محلية في منزلها",
+        "شراء المكونات الطازجة من السوق",
+        "تحضير الطاجين والكسكس بنفسك",
+        "فن تحضير الشاي المغربي بالنعناع",
+        "الطبخ مع عائلة محلية في بيتها",
       ],
     },
     "chez-ali": {
       name: "عشاء وعرض Chez Ali",
-      shortDescription: "مساء من المطبخ المغربي تحت الخيام التقليدية مع عروض فلكلورية وموسيقيي Gnawa وعروض الفروسية.",
+      shortDescription:
+        "سهرة في Chez Ali قرب مراكش: عشاء مغربي تحت الخيام الكبيرة، وفرق فلكلورية، وموسيقى كناوة، وعرض الفروسية التقليدية «التبوريدة».",
       description:
-        "قضِ ليلة لا تُنسى في Chez Ali، وهو مكان عرض عشاء رائع خارج مراكش. تناول المأكولات المغربية التقليدية المقدم تحت الخيام المزخرفة الكبيرة، ثم استمتع بعرض متنوع يشمل العروض الفلكلورية وموسيقيي Gnawa والمشهد الفروسية المثير Fantasia.",
+        "عش سهرة لا تُنسى في Chez Ali، وهو فضاء رائع للعشاء والعروض خارج مراكش. تذوق أطباق المطبخ المغربي التقليدي تحت خيام كبيرة مزينة، ثم استمتع بعرض حي يجمع الفرق الفلكلورية وموسيقى كناوة وعرض الفروسية المثير «التبوريدة» (الفانتازيا).",
       inclusions: "النقل + العشاء + العرض",
       pickUpTime: "8:00 مساءً",
-      duration: "مساء",
+      duration: "سهرة",
       highlights: [
         "عشاء مغربي تحت الخيام التقليدية",
-        "عروض فلكلورية",
-        "موسيقيون Gnawa",
-        "عرض الفروسية Fantasia",
+        "فرق فلكلورية",
+        "موسيقى كناوة",
+        "عرض الفروسية «التبوريدة»",
       ],
     },
     "desert-chegaga": {
-      name: "صحراء شكاكة (3 أيام / 2 ليال)",
-      shortDescription: "تمر عبر تيزي نيتشكا وأغدز ووادي الدرى ومحميد وفوم زغيد مع إقامة في ضيافة ومخيم صحراوي مع موسيقى بدوية.",
+      name: "صحراء شكاكة (3 أيام / ليلتان)",
+      shortDescription:
+        "3 أيام وليلتان عبر تيزي ن تيشكا وأكدز ووادي درعة ومحاميد الغزلان، مع المبيت في دار ضيافة ومخيم صحراوي وموسيقى الرحّل.",
       description:
-        "انطلق في مغامرة صحراوية لمدة 3 أيام و2 ليلة عبر جنوب المغرب. عبر ممر تيزي نيتشكا، وزر أغدز ووادي الدرى الخضر، ثم وصل إلى كهوف محميد والعودة عبر طريق فوم زغيد النائي. قم بالإقامة في ضيافة ومخيم صحراوي مع ركوب الجمال وموسيقى بدوية حول نار المخيم.",
-      inclusions: "النقل + المرشد + الجمل + الفندق/المخيم (العشاء + الإفطار)",
+        "انطلق في مغامرة صحراوية من 3 أيام وليلتين عبر جنوب المغرب. اعبر ممر تيزي ن تيشكا، وزر أكدز ووادي درعة الأخضر، ثم صل إلى كثبان محاميد الغزلان وعد عبر طريق فم زكيد الهادئة. تبيت في دار ضيافة مريحة ثم في مخيم صحراوي، مع ركوب الجمال وموسيقى الرحّل حول النار.",
+      inclusions: "النقل + المرشد + الجمل + الفندق/المخيم (العشاء + الفطور)",
       pickUpTime: "7:00 صباحًا",
-      duration: "3 أيام / 2 ليال",
+      duration: "3 أيام / ليلتان",
       highlights: [
-        "تيزي نيتشكا، أغدز ووادي الدرى",
-        "كثبان محميد وطريق فوم زغيد",
-        "إقامة في ضيافة ومخيم صحراوي",
-        "ركوب الجمال والموسيقى البدوية",
+        "تيزي ن تيشكا وأكدز ووادي درعة",
+        "كثبان محاميد الغزلان وطريق فم زكيد",
+        "المبيت في دار ضيافة ومخيم صحراوي",
+        "ركوب الجمال وموسيقى الرحّل",
       ],
     },
     "desert-merzouga": {
-      name: "صحراء مرزوكة (3 أيام / 2 ليال)",
-      shortDescription: "تمر عبر وادي دادس وتودرا وكثبان إرغ شبي مع ركوب الجمل وإقامة في مخيم صحراوي ليلًا.",
+      name: "صحراء مرزوكة (3 أيام / ليلتان)",
+      shortDescription:
+        "رحلة 3 أيام عبر مضايق دادس وتودرا إلى كثبان عرق الشبي، مع ركوب الجمال والمبيت في مخيم صحراوي تحت النجوم قرب مرزوكة.",
       description:
-        "تجول عبر بعض أكثر المناظر روعة في المغرب في هذه الرحلة لمدة 3 أيام و2 ليلة. سافر عبر وادي دادس المهيب ووادي تودرا الشاهق، ثم وصل إلى كثبان إرغ شبي الذهبية قرب مرزوك. استمتع برحلة الجمل إلى الصحراء وقم بقضاء الليل في مخيم صحراوي تحت النجوم.",
-      inclusions: "النقل + المرشد + الجمل + الفندق/المخيم (العشاء + الإفطار)",
+        "اكتشف بعضًا من أروع مناظر المغرب في هذه الرحلة من 3 أيام وليلتين. اعبر مضايق دادس ومضايق تودرا الشاهقة، ثم صل إلى كثبان عرق الشبي الذهبية قرب مرزوكة. اركب الجمال نحو قلب الصحراء واقضِ الليلة في مخيم تحت النجوم.",
+      inclusions: "النقل + المرشد + الجمل + الفندق/المخيم (العشاء + الفطور)",
       pickUpTime: "7:00 صباحًا",
-      duration: "3 أيام / 2 ليال",
+      duration: "3 أيام / ليلتان",
       highlights: [
-        "وادي دادس ووادي تودرا",
-        "كثبان إرغ شبي الذهبية",
-        "رحلة الجمل إلى الصحراء",
-        "مخيم صحراوي ليلًا تحت النجوم",
+        "مضايق دادس ومضايق تودرا",
+        "كثبان عرق الشبي الذهبية",
+        "رحلة على ظهر الجمال في الصحراء",
+        "ليلة في مخيم صحراوي تحت النجوم",
       ],
     },
     "ultimate-11-day-moroccan-discovery": {
       name: "من الشمال إلى الجنوب: اكتشاف المغرب في 11 يومًا",
       shortDescription:
-        "رحلة خاصة من طنجة عبر شفشاون وفاس والصحراء وآيت بن حدّو وصولًا إلى مراكش.",
+        "رحلة خاصة من 11 يومًا من طنجة إلى مراكش عبر شفشاون وفاس وكثبان مرزوكة في الصحراء الكبرى ووادي دادس وقصر آيت بن حدو.",
       description:
         "من سحر طنجة المتوسطي إلى كثبان الصحراء الذهبية وشوارع مراكش النابضة بالحياة، اكتشف المغرب بإيقاع متوازن ومدروس، مع نقل خاص ومرشدين محليين ورحلة على ظهر الجمل وليلتين في منطقة مرزوكة.",
       inclusions: "نقل خاص + سائق ومرشد + إقامة",
@@ -1090,24 +1117,24 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       description: "اكتشف المغرب من أزقة شفشاون الزرقاء ومدينة فاس العتيقة إلى الصحراء ومضايق دادس وآيت بن حدّو ومراكش.",
       inclusions: "النقل + المرشد + إقامة في الفنادق والرياض والمخيم",
       pickUpTime: "فاس",
-      duration: "١١ يومًا / ١٠ ليالٍ",
+      duration: "11 يومًا / 10 ليالٍ",
       highlights: ["المدن الإمبراطورية: مدينة فاس العتيقة وأسواق مراكش", "اللؤلؤة الزرقاء: شفشاون وشلالات أقشور", "تجربة الصحراء: ركوب الجمال وليلتان في الصحراء", "مواقع اليونسكو: آيت بن حدّو والمدن العتيقة", "مناظر مهيبة: جبال الأطلس ومضايق تودرا ودادس", "الحدائق والحمّامات التقليدية والحرف المغربية"],
     },
     "casablanca-morocco-journey": {
-      name: "رحلة مغربية لمدة ١٠ أيام – البداية والنهاية في الدار البيضاء 🌞",
+      name: "رحلة مغربية لمدة 10 أيام – البداية والنهاية في الدار البيضاء 🌞",
       shortDescription: "رحلة خاصة تبدأ وتنتهي في الدار البيضاء، مرورًا بشفشاون وفاس والصحراء ومضايق تودرا وآيت بن حدّو ومراكش.",
       description: "من الدار البيضاء إلى المدن الجبلية الزرقاء والمدن العتيقة الإمبراطورية وكثبان الصحراء والمضايق الساحرة ومراكش، ثم العودة إلى الدار البيضاء.",
       inclusions: "النقل + المرشد + الإقامة في الفنادق والرياض والمخيم",
       pickUpTime: "الدار البيضاء",
-      duration: "١٠ أيام / ٩ ليالٍ",
+      duration: "10 أيام / 9 ليالٍ",
       highlights: ["معالم الدار البيضاء ومسجد الحسن الثاني", "شفشاون وشلالات أقشور", "مدينة فاس العتيقة والأسواق وورش الحرف", "ركوب الجمال ومخيم فاخر في الصحراء", "مضايق تودرا وعبور الأطلس الكبير", "آيت بن حدّو وحدائق مراكش"],
     },
   },
   es: {
     "private-local-guide-marrakech": {
-      name: "Guía local privado experto en Marrakech",
+      name: "Guía local privado en Marrakech",
       shortDescription:
-        "Explora Marrakech con un guía local nacido y criado en la ciudad, que habla varios idiomas y la conoce a fondo. Disfruta de una experiencia a medida, desde la medina y los zocos hasta rincones ocultos fuera de las rutas habituales.",
+        "Descubre la medina, los zocos y los rincones ocultos de Marrakech con un guía privado nacido en la ciudad. Medio día o día completo, en varios idiomas.",
       description:
         "Descubre Marrakech con un guía local privado, experto y nacido en la ciudad. Explora la medina, los zocos, la historia, la cultura y la gastronomía con un itinerario flexible y personalizado. Elige una experiencia de medio día o día completo, centrada exclusivamente en Marrakech.",
       inclusions: "Guía local privado en Marrakech",
@@ -1125,205 +1152,217 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     "agafay-desert": {
       name: "Desierto de Agafay",
-      shortDescription: "Elige un paquete del desierto con quad, camello, acceso a la piscina o experiencias de cena.",
+      shortDescription:
+        "Excursión al desierto de Agafay desde Marrakech: quad, paseo en camello, piscina o cena con espectáculo bajo las estrellas, con transporte incluido.",
       description:
-        "A solo unos minutos de Marrakech, el rocoso desierto de Agafay ofrece una escapada fascinante con una variedad de actividades. Pasea en camello por el paisaje desértico, siente la emoción del quad sobre terrenos accidentados y disfruta del tiempo en la piscina o de una cena tradicional con espectáculo bajo las estrellas.",
+        "A poca distancia de Marrakech, el rocoso desierto de Agafay ofrece una escapada fascinante con muchas actividades. Pasea en camello por un paisaje de piedra, siente la emoción del quad sobre terreno accidentado y disfruta de la piscina o de una cena tradicional con espectáculo en vivo bajo las estrellas.",
       inclusions: "Transporte + actividad",
       pickUpTime: "9:00 / 14:00 / 15:00",
-      duration: "Media / jornada completa",
+      duration: "Media jornada / jornada completa",
       highlights: [
-        "Elige tu paquete de actividades de Agafay",
-        "Acceso a la piscina y opciones de cena en el desierto",
-        "Experiencias de quad, camello y espectáculo nocturno",
-        "Horarios flexibles de recogida durante todo el día",
+        "Elige el paquete de Agafay que prefieras",
+        "Piscina y comidas en el desierto",
+        "Quad, camello y espectáculo nocturno",
+        "Horarios de recogida flexibles durante todo el día",
       ],
       options: [
-        { title: "Transporte + Quad + Camello + piscina + cena y espectáculo", inclusions: "Paseo en quad, paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "3 PM" },
-        { title: "Transporte + Quad + piscina + cena y espectáculo", inclusions: "Quad, acceso a la piscina, cena y espectáculo", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "3 PM" },
-        { title: "Transporte + Camello + piscina + cena y espectáculo", inclusions: "Paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "3 PM" },
-        { title: "Transporte + piscina y almuerzo", inclusions: "Acceso a la piscina y almuerzo", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9 AM" },
-        { title: "Transporte + piscina + cena y espectáculo", inclusions: "Acceso a la piscina, cena y espectáculo", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "3 PM" },
-        { title: "Transporte + quad 2h", inclusions: "Aventura en quad de 2 horas", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + camello 1h", inclusions: "Paseo en camello de 1 hora", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Quad + Camello + piscina + cena y espectáculo", inclusions: "Paseo en quad, paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "15:00" },
+        { title: "Transporte + Quad + piscina + cena y espectáculo", inclusions: "Quad, acceso a la piscina, cena y espectáculo", groupPrice: "45 €", privatePrice: "160 €", pickUpTime: "15:00" },
+        { title: "Transporte + Camello + piscina + cena y espectáculo", inclusions: "Paseo en camello, acceso a la piscina, cena y espectáculo", groupPrice: "40 €", privatePrice: "130 €", pickUpTime: "15:00" },
+        { title: "Transporte + piscina y almuerzo", inclusions: "Acceso a la piscina y almuerzo", groupPrice: "55 €", privatePrice: "130 €", pickUpTime: "9:00" },
+        { title: "Transporte + piscina + cena y espectáculo", inclusions: "Acceso a la piscina, cena y espectáculo", groupPrice: "35 €", privatePrice: "130 €", pickUpTime: "15:00" },
+        { title: "Transporte + quad 2h", inclusions: "Aventura en quad de 2 horas", groupPrice: "45 €", privatePrice: "140 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Transporte + camello 1h", inclusions: "Paseo en camello de 1 hora", groupPrice: "30 €", privatePrice: "90 €", pickUpTime: "9:00 / 14:00" },
       ],
     },
     palmeraie: {
-      name: "Palmeraie",
-      shortDescription: "Elige una aventura en el oasis con opciones de quad, camello, buggy o caballo.",
+      name: "Palmeral de Marrakech",
+      shortDescription:
+        "Aventura de media jornada en el palmeral de Marrakech: elige entre quad, paseo en camello, buggy o caballo, con transporte desde tu hotel o riad.",
       description:
-        "Explora la exuberante Palmeraie: la gran palmera de Marrakech en una aventura de media jornada. Elige entre paseos en quad, buggy por dunas, paseos en camello a través del oasis o paseos a caballo por senderos sombreados. Una mezcla perfecta de adrenalina y belleza natural justo fuera de la ciudad.",
+        "Explora la Palmeraie, el gran palmeral de Marrakech, en una aventura de media jornada. Elige entre quad, buggy, paseo en camello entre las palmeras o paseo a caballo por senderos con sombra. Una mezcla perfecta de adrenalina y naturaleza a las puertas de la ciudad.",
       inclusions: "Transporte + actividad",
       pickUpTime: "9:00 / 14:00",
       duration: "Media jornada",
       highlights: [
-        "Aventuras en quad y camello en la palmeraie",
-        "Experiencias de buggy y caballo disponibles",
-        "Salidas flexibles para excursiones de media jornada",
-        "Combinación ideal de emoción y naturaleza escénica",
+        "Quad y camello en el palmeral",
+        "También en buggy o a caballo",
+        "Salidas flexibles por la mañana o por la tarde",
+        "Emoción y naturaleza en una sola excursión",
       ],
       options: [
-        { title: "Transporte + Quad 2H + Camello 1H", inclusions: "Quad 2h + camello 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Quad 2H", inclusions: "Paseo en quad 2h", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Camello 1H", inclusions: "Paseo en camello 1h", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Quad 2H + Caballo 1H", inclusions: "Quad 2h + paseo a caballo 1h", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Caballo 1h", inclusions: "Paseo a caballo 1h", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9 AM / 2 PM" },
-        { title: "Transporte + Buggy 2h", inclusions: "Aventura en buggy 2h", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9 AM / 2 PM" },
+        { title: "Transporte + Quad 2H + Camello 1H", inclusions: "Quad 2h + camello 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Transporte + Quad 2H", inclusions: "Paseo en quad 2h", groupPrice: "35 €", privatePrice: "80 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Transporte + Camello 1H", inclusions: "Paseo en camello 1h", groupPrice: "30 €", privatePrice: "50 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Transporte + Quad 2H + Caballo 1H", inclusions: "Quad 2h + paseo a caballo 1h", groupPrice: "60 €", privatePrice: "130 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Transporte + Caballo 1h", inclusions: "Paseo a caballo 1h", groupPrice: "40 €", privatePrice: "85 €", pickUpTime: "9:00 / 14:00" },
+        { title: "Transporte + Buggy 2h", inclusions: "Aventura en buggy 2h", groupPrice: "50 €", privatePrice: "110 €", pickUpTime: "9:00 / 14:00" },
       ],
     },
     "hot-air-balloon": {
       name: "Globo aerostático",
-      shortDescription: "Vuelos al amanecer sobre los llanos de Palmeraie y pueblos bereberes con vistas a las montañas del Atlas, además de desayuno bereber.",
+      shortDescription:
+        "Vuelo en globo en Marrakech al amanecer, sobre las llanuras y los pueblos bereberes, con vistas al Atlas y un desayuno bereber tradicional.",
       description:
-        "Disfruta de la magia de un vuelo en globo aerostático al amanecer sobre las llanuras de Palmeraie y los pueblos bereberes tradicionales. Contempla vistas panorámicas impresionantes del Atlas mientras la luz dorada ilumina el paisaje. Tras aterrizar, disfruta de un desayuno bereber tradicional en el corazón del campo.",
+        "Disfruta de la magia de un vuelo en globo al amanecer sobre las llanuras del palmeral y los pueblos bereberes tradicionales. Contempla unas vistas panorámicas impresionantes del Atlas mientras la luz dorada ilumina el paisaje. Después de aterrizar, te espera un desayuno bereber tradicional en plena naturaleza.",
       inclusions: "Transporte + globo + desayuno",
-      pickUpTime: "5:00 AM",
+      pickUpTime: "5:00",
       duration: "Media jornada",
       highlights: [
         "Vuelo en globo al amanecer",
-        "Vistas aéreas de Palmeraie y pueblos bereberes",
+        "Vistas aéreas del palmeral y de los pueblos bereberes",
         "Panorama del Atlas",
         "Desayuno bereber tradicional",
       ],
     },
     "ouzoud-waterfalls": {
       name: "Cascadas de Ouzoud",
-      shortDescription: "Excursión de día con un recorrido panorámico de 3 horas, caminata guiada por cascadas de 110 metros, avistamiento de monos, paseo en barco opcional y almuerzo con vistas.",
+      shortDescription:
+        "Un día en las cascadas de Ouzoud: 3 horas de ruta panorámica, caminata guiada junto a saltos de 110 m, monos en libertad y paseo en barca opcional.",
       description:
-        "Recorre el campo marroquí en un trayecto panorámico de 3 horas hasta las magníficas cascadas de Ouzoud, las cascadas más altas del norte de África con 110 metros. Haz una caminata guiada junto a las cataratas, observa monos magot en su hábitat natural, disfruta de un paseo en barco opcional y saborea un almuerzo con vistas espectaculares.",
-      inclusions: "Transporte + guía + barco",
-      pickUpTime: "8:00 AM",
+        "Cruza el campo marroquí en una ruta panorámica de 3 horas hasta las magníficas cascadas de Ouzoud, las más altas del norte de África, con 110 metros. Haz una caminata guiada junto a los saltos de agua, observa los macacos de Berbería en su hábitat natural, da un paseo opcional en barca al pie de las cascadas y almuerza con vistas espectaculares.",
+      inclusions: "Transporte",
+      pickUpTime: "8:00",
       duration: "Jornada completa",
       highlights: [
         "Cascadas de 110 metros",
-        "Avistamiento de monos magot",
+        "Macacos de Berbería en libertad",
         "Caminata guiada junto a las cascadas",
-        "Barco opcional y almuerzo con vistas",
+        "Barca opcional y almuerzo con vistas",
       ],
     },
     "ourika-valley": {
       name: "Valle de Ourika",
-      shortDescription: "Visita casas bereberes, explora mercados locales semanales, camina hasta siete cascadas y relájate junto al río.",
+      shortDescription:
+        "Visita una casa bereber y un mercado local, camina hasta las siete cascadas y relájate junto al río en el valle de Ourika, cerca de Marrakech.",
       description:
-        "Escápate al hermoso Valle de Ourika en el Atlas. Visita casas bereberes tradicionales para aprender sobre la vida local, explora mercados semanales vibrantes, camina hasta siete cascadas y relájate junto al río rodeado por un paisaje montañoso impresionante.",
+        "Escápate al precioso valle de Ourika, en las montañas del Atlas. Visita casas bereberes tradicionales para conocer la vida local, recorre los animados mercados semanales, camina hasta las siete cascadas y relájate junto al río, rodeado de montañas.",
       inclusions: "Transporte + guía",
-      pickUpTime: "9:00 AM",
+      pickUpTime: "9:00",
       duration: "Jornada completa",
       highlights: [
-        "Visitas a casas bereberes tradicionales",
-        "Exploración del mercado local semanal",
-        "Senderismo hasta siete cascadas",
-        "Relájate junto al río de la montaña",
+        "Visita a casas bereberes tradicionales",
+        "Mercado local semanal",
+        "Caminata hasta las siete cascadas",
+        "Descanso junto al río",
       ],
     },
     essaouira: {
       name: "Essaouira",
-      shortDescription: "Excursión costera con paradas en cooperativas de aceite de argán, tiempo libre en la medina y murallas, y cena de marisco junto al mar.",
+      shortDescription:
+        "Un día en la costa atlántica: cooperativa de aceite de argán, tiempo libre en la medina y las murallas de Essaouira, y pescado fresco junto al mar.",
       description:
-        "Dirígete a la costa atlántica para pasar un día en la encantadora ciudad fortificada de Essaouira. Visita cooperativas de aceite de argán para ver cómo se elabora el famoso aceite marroquí, disfruta de tiempo libre para explorar la medina declarada Patrimonio de la Humanidad y las murallas históricas, y cena con marisco fresco junto al mar.",
+        "Viaja a la costa atlántica para pasar el día en la encantadora ciudad amurallada de Essaouira. Por el camino, visita cooperativas de aceite de argán para ver cómo se elabora el famoso aceite marroquí; después, recorre a tu aire la medina, Patrimonio de la Humanidad, y sus murallas históricas, y disfruta de pescado y marisco frescos junto al mar.",
       inclusions: "Transporte",
-      pickUpTime: "8:00 AM",
+      pickUpTime: "8:00",
       duration: "Jornada completa",
       highlights: [
-        "Visitas a cooperativas de aceite de argán",
-        "Tiempo libre en la medina y murallas UNESCO",
-        "Cena de marisco junto al mar",
-        "Paisajes atlánticos costeros",
+        "Visita a cooperativas de aceite de argán",
+        "Tiempo libre en la medina UNESCO y las murallas",
+        "Pescado y marisco junto al mar",
+        "Paisajes de la costa atlántica",
       ],
     },
     "ouarzazate-ait-ben-haddou": {
-      name: "Ouarzazate y Aït Ben Haddou",
-      shortDescription: "Recorrido panorámico por el paso de Tizi n'Tichka, visita guiada a la Kasbah Aït Ben Haddou declarada Patrimonio de la Humanidad y Kasbah Taourirt o Estudios de cine.",
+      name: "Ouarzazate y Ait Ben Haddou",
+      shortDescription:
+        "Ruta panorámica por el puerto de Tizi n'Tichka, visita guiada a la kasbah de Ait Ben Haddou (UNESCO) y kasbah Taourirt o estudios de cine.",
       description:
-        "Viaja por el dramático paso montañoso de Tizi n'Tichka hasta la icónica Kasbah Aït Ben Haddou, Patrimonio Mundial de la UNESCO y escenario de incontables películas. Disfruta de una visita guiada a la antigua fortaleza de adobe y después visita la Kasbah Taourirt o los famosos estudios de cine de Ouarzazate, la Hollywood de África.",
+        "Cruza el espectacular puerto de Tizi n'Tichka hasta la icónica kasbah de Ait Ben Haddou, Patrimonio de la Humanidad de la UNESCO y escenario de muchas películas. Haz una visita guiada a esta antigua fortaleza de adobe y continúa con la histórica kasbah Taourirt o los famosos estudios de cine de Ouarzazate, el Hollywood de África.",
       inclusions: "Transporte + guía",
-      pickUpTime: "7:00 AM",
+      pickUpTime: "7:00",
       duration: "Jornada completa",
       highlights: [
-        "Recorrido panorámico por Tizi n'Tichka",
-        "Visita guiada a la Kasbah Aït Ben Haddou",
-        "Visita a la Kasbah Taourirt",
+        "Ruta panorámica por el puerto de Tizi n'Tichka",
+        "Visita guiada a la kasbah de Ait Ben Haddou",
+        "Visita a la kasbah Taourirt",
         "Estudios de cine de Ouarzazate",
       ],
     },
     imlil: {
       name: "Imlil (Atlas)",
-      shortDescription: "Escapa a un pueblo bereber al pie del monte Toubkal con caminata ligera o paseo a mula y un almuerzo tradicional familiar.",
+      shortDescription:
+        "Un día en un pueblo bereber al pie del monte Toubkal: caminata fácil o paseo en mula y almuerzo tradicional en casa de una familia local.",
       description:
-        "Retírate a Imlil, un pintoresco pueblo bereber al pie del monte Toubkal, la montaña más alta del norte de África. Disfruta de una caminata ligera o paseo a mula por huertos de nogal y senderos de montaña, y experimenta la auténtica hospitalidad bereber con un almuerzo tradicional compartido con una familia local.",
+        "Escápate a Imlil, un pintoresco pueblo bereber al pie del monte Toubkal, la montaña más alta del norte de África. Disfruta de una caminata fácil o de un paseo en mula entre nogales y senderos de montaña, y conoce la auténtica hospitalidad bereber con un almuerzo tradicional en casa de una familia local.",
       inclusions: "Transporte + guía + almuerzo",
-      pickUpTime: "9:00 AM",
+      pickUpTime: "9:00",
       duration: "Jornada completa",
       highlights: [
         "Pueblo bereber al pie del monte Toubkal",
-        "Senderismo ligero o paseo a mula",
+        "Caminata fácil o paseo en mula",
         "Almuerzo tradicional con una familia local",
         "Paisajes impresionantes del Atlas",
       ],
     },
     "cooking-class": {
       name: "Clase de cocina",
-      shortDescription: "Compra ingredientes frescos en el mercado y prepara platos tradicionales — tagine, couscous y té de menta — con una familia local.",
+      shortDescription:
+        "Clase de cocina en Marrakech: compra productos frescos en el mercado y prepara tajín, cuscús y té con menta en casa de una familia local.",
       description:
-        "Sumérgete en la cocina marroquí con una clase práctica. Empieza en el mercado local comprando ingredientes frescos con tu anfitrión y luego aprende a preparar platos tradicionales — tagine, couscous y una taza de té de menta — en casa de una familia local.",
+        "Sumérgete en la cocina marroquí con una clase práctica. Empieza en el mercado local, donde comprarás productos frescos con tu anfitrión, y aprende a preparar platos tradicionales (tajín, cuscús y té con menta) en casa de una familia local. Una experiencia cultural deliciosa.",
       inclusions: "Compra + clase + comida",
-      pickUpTime: "10:00 AM",
+      pickUpTime: "10:00",
       duration: "Media jornada",
       highlights: [
-        "Compra de ingredientes frescos en el mercado",
-        "Preparación práctica de tagine y couscous",
-        "Aprende el arte del té de menta marroquí",
+        "Compra de productos frescos en el mercado",
+        "Preparación de tajín y cuscús",
+        "El arte del té con menta marroquí",
         "Cocina con una familia local en su casa",
       ],
     },
     "chez-ali": {
       name: "Cena espectáculo Chez Ali",
-      shortDescription: "Noche de cocina marroquí bajo tiendas tradicionales con folklore, músicos Gnawa y espectáculo ecuestre.",
+      shortDescription:
+        "Noche en Chez Ali, cerca de Marrakech: cena marroquí bajo grandes jaimas, folclore, músicos gnawa y el espectáculo ecuestre de la fantasía.",
       description:
-        "Disfruta de una noche inolvidable en Chez Ali, un espectacular escenario de cena fuera de Marrakech. Cena cocina marroquí tradicional servida bajo grandes tiendas decoradas y luego disfruta de un vibrante espectáculo con folklore, músicos Gnawa y la emocionante Fantasia ecuestre.",
+        "Vive una noche inolvidable en Chez Ali, un espectacular recinto de cena con espectáculo a las afueras de Marrakech. Disfruta de la cocina marroquí tradicional bajo grandes jaimas decoradas y, después, de un vibrante espectáculo con folclore, músicos gnawa y la emocionante fantasía a caballo.",
       inclusions: "Transporte + cena y espectáculo",
       pickUpTime: "20:00",
       duration: "Noche",
       highlights: [
-        "Cena marroquí bajo tiendas tradicionales",
-        "Actuaciones de folklore",
-        "Músicos Gnawa",
-        "Espectáculo ecuestre Fantasia",
+        "Cena marroquí bajo jaimas tradicionales",
+        "Actuaciones folclóricas",
+        "Músicos gnawa",
+        "Fantasía: espectáculo ecuestre",
       ],
     },
     "desert-chegaga": {
-      name: "Desierto Chegaga (3 días / 2 noches)",
-      shortDescription: "Pasa por Tizi n'Tichka, Agdz, valle de Draa, M'hamid y Foum Zguid con estancia en guesthouse y campamento con música nómada.",
+      name: "Desierto de Chegaga (3 días / 2 noches)",
+      shortDescription:
+        "3 días y 2 noches por Tizi n'Tichka, Agdz, el valle del Draa y M'hamid: noche en casa de huéspedes, campamento en el desierto y música nómada.",
       description:
-        "Embarcate en una aventura de 3 días y 2 noches por el sur de Marruecos. Cruza el paso de Tizi n'Tichka, visita Agdz y el verde valle de Draa, llega a las dunas de M'hamid y regresa por la remota carretera de Foum Zguid. Pernocta en una guesthouse y un campamento del desierto con paseo en camello y música nómada alrededor de la hoguera.",
+        "Embárcate en una aventura de 3 días y 2 noches por el sur de Marruecos. Cruza el puerto de Tizi n'Tichka, visita Agdz y el verde valle del Draa, llega a las dunas de M'hamid y regresa por la remota carretera de Foum Zguid. Dormirás en una cómoda casa de huéspedes y en un campamento del desierto, con paseo en camello y música nómada alrededor de la hoguera.",
       inclusions: "Transporte + guía + camello + hotel/campamento (cena + desayuno)",
-      pickUpTime: "7:00 AM",
+      pickUpTime: "7:00",
       duration: "3 días / 2 noches",
       highlights: [
-        "Tizi n'Tichka, Agdz y valle de Draa",
+        "Tizi n'Tichka, Agdz y valle del Draa",
         "Dunas de M'hamid y carretera de Foum Zguid",
-        "Guesthouse y campamento del desierto",
+        "Noches en casa de huéspedes y campamento del desierto",
         "Paseo en camello y música nómada",
       ],
     },
     "desert-merzouga": {
-      name: "Desierto Merzouga (3 días / 2 noches)",
-      shortDescription: "Pasa por Dades Gorge, Todra Gorge y dunas Erg Chebbi con paseo en camello y estancia en campamento del desierto.",
+      name: "Desierto de Merzouga (3 días / 2 noches)",
+      shortDescription:
+        "Viaje de 3 días por las gargantas del Dades y del Todra hasta las dunas de Erg Chebbi, con paseo en camello y noche en un campamento del desierto.",
       description:
-        "Recorre algunos de los paisajes más espectaculares de Marruecos en este viaje de 3 días y 2 noches. Viaja por la dramática Dades Gorge y la imponente Todra Gorge, luego llega a las dunas doradas Erg Chebbi cerca de Merzouga. Disfruta de un paseo en camello hacia el Sahara y pasa la noche en un campamento bajo las estrellas.",
+        "Recorre algunos de los paisajes más espectaculares de Marruecos en este viaje de 3 días y 2 noches. Atraviesa las gargantas del Dades y del Todra y llega a las dunas doradas de Erg Chebbi, cerca de Merzouga. Adéntrate en el Sáhara en camello y pasa la noche en un campamento bajo las estrellas.",
       inclusions: "Transporte + guía + camello + hotel/campamento (cena + desayuno)",
-      pickUpTime: "7:00 AM",
+      pickUpTime: "7:00",
       duration: "3 días / 2 noches",
       highlights: [
-        "Dades Gorge y Todra Gorge",
+        "Gargantas del Dades y del Todra",
         "Dunas doradas de Erg Chebbi",
-        "Paseo en camello hacia el Sahara",
-        "Campamento del desierto bajo las estrellas",
+        "Paseo en camello por el Sáhara",
+        "Noche en un campamento bajo las estrellas",
       ],
     },
     "ultimate-11-day-moroccan-discovery": {
       name: "Del norte al sur: el descubrimiento definitivo de Marruecos en 11 días",
       shortDescription:
-        "Un viaje privado desde Tánger por Chefchaouen, Fez, el Sáhara y Ait Ben Haddou hasta Marrakech.",
+        "Un viaje privado de 11 días de Tánger a Marrakech por Chefchaouen, Fez, las dunas de Merzouga en el Sáhara, el Dades y Ait Ben Haddou.",
       description:
         "Desde el encanto mediterráneo de Tánger hasta las dunas doradas del Sáhara y las calles llenas de vida de Marrakech, descubre Marruecos a un ritmo cuidadosamente equilibrado, con transporte privado, guías locales, paseo en camello y dos noches en la zona de Merzouga.",
       inclusions: "Transporte privado + conductor-guía + alojamiento",
@@ -1357,9 +1396,9 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
   },
   it: {
     "private-local-guide-marrakech": {
-      name: "Guida locale privata esperta a Marrakech",
+      name: "Guida locale privata a Marrakech",
       shortDescription:
-        "Esplora Marrakech con una guida locale nata e cresciuta in città, poliglotta e profonda conoscitrice del luogo. Vivi un'esperienza su misura, dalla medina e i souk agli angoli nascosti fuori dai percorsi più battuti.",
+        "Scopri la medina, i souk e gli angoli nascosti di Marrakech con una guida privata nata in città. Mezza giornata o giornata intera, in più lingue.",
       description:
         "Scopri Marrakech con una guida locale privata, esperta, nata e cresciuta in città. Esplora la medina, i souk, la storia, la cultura e la cucina con un itinerario flessibile e personalizzato. Scegli un'esperienza di mezza giornata o giornata intera, interamente dedicata a Marrakech.",
       inclusions: "Guida locale privata a Marrakech",
@@ -1377,17 +1416,18 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     "agafay-desert": {
       name: "Deserto di Agafay",
-      shortDescription: "Scegli un pacchetto desertico con quad, cammello, accesso alla piscina o esperienze a cena.",
+      shortDescription:
+        "Escursione nel deserto di Agafay da Marrakech: quad, giro in cammello, piscina o cena con spettacolo sotto le stelle, trasporto incluso.",
       description:
-        "A breve distanza da Marrakech, il roccioso deserto di Agafay offre un'esperienza straordinaria con una varietà di attività. Fai un giro in cammello tra il paesaggio desertico, vivi l'adrenalina del quad tra terreno accidentato e goditi il tempo in piscina oppure una cena tradizionale e uno spettacolo sotto le stelle.",
+        "A breve distanza da Marrakech, il deserto roccioso di Agafay regala una fuga straordinaria con tante attività. Attraversa in cammello un paesaggio di pietra, prova l'adrenalina del quad su terreni accidentati e goditi la piscina oppure una cena tradizionale con spettacolo dal vivo sotto le stelle.",
       inclusions: "Trasporto + attività",
       pickUpTime: "9:00 / 14:00 / 15:00",
-      duration: "Mezza / giornata intera",
+      duration: "Mezza giornata / giornata intera",
       highlights: [
-        "Scegli il tuo pacchetto preferito ad Agafay",
-        "Accesso piscina e opzioni di cena nel deserto",
-        "Esperienze quad, cammello e spettacolo serale",
-        "Orari di ritiro flessibili durante tutto il giorno",
+        "Scegli il pacchetto Agafay che preferisci",
+        "Piscina e pasti nel deserto",
+        "Quad, cammello e spettacolo serale",
+        "Orari di partenza flessibili per tutta la giornata",
       ],
       options: [
         { title: "Trasporto + Quad + Cammello + piscina + cena & spettacolo", inclusions: "Giro in quad, giro in cammello, accesso piscina, cena & spettacolo", groupPrice: "50 €", privatePrice: "180 €", pickUpTime: "15:00" },
@@ -1400,18 +1440,19 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
       ],
     },
     palmeraie: {
-      name: "Palmeraie",
-      shortDescription: "Scegli un'avventura nel Palm Grove con opzioni quad, cammello, buggy o cavallo.",
+      name: "Palmeto di Marrakech",
+      shortDescription:
+        "Mezza giornata nel palmeto di Marrakech: scegli tra quad, giro in cammello, buggy o passeggiata a cavallo, con trasporto dal tuo hotel o riad.",
       description:
-        "Esplora la lussureggiante Palmeraie — la vasta oasi di Marrakech — in un'avventura di mezza giornata. Scegli tra quad, buggy, trekking in cammello attraverso l'oasi o passeggiate a cavallo tra sentieri ombreggiati. Un mix perfetto di adrenalina e bellezza naturale appena fuori città.",
+        "Scopri la Palmeraie, il grande palmeto alle porte di Marrakech, in un'avventura di mezza giornata. Scegli tra quad, buggy, giro in cammello tra le palme o passeggiata a cavallo su sentieri ombreggiati. Il giusto mix di adrenalina e natura, appena fuori città.",
       inclusions: "Trasporto + attività",
       pickUpTime: "9:00 / 14:00",
       duration: "Mezza giornata",
       highlights: [
-        "Avventure in quad e cammello nella palmeraie",
-        "Disponibili esperienze buggy e cavallo",
-        "Partenze flessibili per escursioni di mezza giornata",
-        "Combinazione ideale tra adrenalina e natura scenica",
+        "Quad e cammello nel palmeto",
+        "Anche in buggy o a cavallo",
+        "Partenze flessibili al mattino o al pomeriggio",
+        "Adrenalina e natura in una sola escursione",
       ],
       options: [
         { title: "Trasporto + Quad 2H + Cammello 1H", inclusions: "Quad 2h + cammello 1h", groupPrice: "40 €", privatePrice: "90 €", pickUpTime: "9:00 / 14:00" },
@@ -1424,158 +1465,168 @@ const localizedTourText: Record<LanguageCode, Record<string, Partial<Tour>>> = {
     },
     "hot-air-balloon": {
       name: "Mongolfiera",
-      shortDescription: "Voli all'alba sopra le pianure di Palmeraie e villaggi berberi con vista sulle montagne dell'Atlas, più colazione berbera.",
+      shortDescription:
+        "Volo in mongolfiera a Marrakech all'alba, sopra le pianure e i villaggi berberi, con vista sull'Atlante e colazione berbera tradizionale.",
       description:
-        "Vivi la magia di un volo in mongolfiera all'alba sopra le pianure di Palmeraie e i tradizionali villaggi berberi. Ammira panorami mozzafiato sulle montagne dell'Atlas mentre la luce dorata illumina il paesaggio. Dopo l'atterraggio, goditi una colazione berbera tradizionale nel cuore della campagna.",
+        "Vivi la magia di un volo in mongolfiera all'alba sopra le pianure della Palmeraie e i tradizionali villaggi berberi. Ammira panorami mozzafiato sulle montagne dell'Atlante mentre la luce dorata illumina il paesaggio. Dopo l'atterraggio, ti aspetta una colazione berbera tradizionale in mezzo alla campagna.",
       inclusions: "Trasporto + mongolfiera + colazione",
-      pickUpTime: "5:00 AM",
+      pickUpTime: "5:00",
       duration: "Mezza giornata",
       highlights: [
         "Volo in mongolfiera all'alba",
-        "Vista aerea di Palmeraie e villaggi berberi",
-        "Panorama delle montagne dell'Atlas",
+        "Vista dall'alto sulla Palmeraie e sui villaggi berberi",
+        "Panorama sulle montagne dell'Atlante",
         "Colazione berbera tradizionale",
       ],
     },
     "ouzoud-waterfalls": {
       name: "Cascate di Ouzoud",
-      shortDescription: "Giornata con un viaggio panoramico di 3 ore, trekking guidato lungo cascate di 110 metri, osservazione di scimmie, battello opzionale e pranzo con vista.",
+      shortDescription:
+        "Un giorno alle cascate di Ouzoud: 3 ore di strada panoramica, camminata guidata lungo salti di 110 m, bertucce in libertà e giro in barca facoltativo.",
       description:
-        "Attraversa la campagna marocchina in un viaggio panoramico di 3 ore fino alle magnifiche cascate di Ouzoud, le cascate più alte del Nord Africa con 110 metri. Fai un trekking guidato lungo le cascate, osserva le scimmie berbere nel loro habitat naturale, goditi un giro in barca opzionale e assapora un pranzo con una vista mozzafiato.",
-      inclusions: "Trasporto + guida + barca",
-      pickUpTime: "8:00 AM",
+        "Attraversa la campagna marocchina per 3 ore fino alle magnifiche cascate di Ouzoud, le più alte del Nord Africa con i loro 110 metri. Fai una camminata guidata lungo le cascate, osserva le bertucce nel loro habitat naturale, concediti un giro in barca facoltativo ai piedi dei salti d'acqua e pranza con una vista mozzafiato.",
+      inclusions: "Trasporto",
+      pickUpTime: "8:00",
       duration: "Giornata intera",
       highlights: [
-        "Cascate di 110 metri",
-        "Osservazione di scimmie berbere",
-        "Trekking guidato lungo le cascate",
-        "Barca opzionale e pranzo con vista",
+        "Cascate alte 110 metri",
+        "Bertucce in libertà",
+        "Camminata guidata lungo le cascate",
+        "Barca facoltativa e pranzo con vista",
       ],
     },
     "ourika-valley": {
-      name: "Valle di Ourika",
-      shortDescription: "Visita case berbere, esplora i mercati locali settimanali, cammina fino a sette cascate e rilassati sul fiume.",
+      name: "Valle dell'Ourika",
+      shortDescription:
+        "Visita una casa berbera e un mercato locale, cammina fino alle sette cascate e rilassati lungo il fiume nella valle dell'Ourika, vicino a Marrakech.",
       description:
-        "Fuggi verso la bella Valle di Ourika nelle montagne dell'Atlas. Visita case berbere tradizionali per conoscere la vita locale, esplora i vivaci mercati settimanali, cammina fino a sette cascate e rilassati sulle rive del fiume circondato da uno scenario montano spettacolare.",
+        "Scopri la splendida valle dell'Ourika, tra le montagne dell'Atlante. Visita case berbere tradizionali per conoscere la vita locale, esplora i vivaci mercati settimanali, cammina fino alle sette cascate e rilassati sulla riva del fiume, circondato dalle montagne.",
       inclusions: "Trasporto + guida",
-      pickUpTime: "9:00 AM",
+      pickUpTime: "9:00",
       duration: "Giornata intera",
       highlights: [
-        "Visite alle case berbere tradizionali",
-        "Esplorazione del mercato locale settimanale",
-        "Caminata fino a sette cascate",
-        "Relax sul fiume di montagna",
+        "Visita a case berbere tradizionali",
+        "Mercato locale settimanale",
+        "Camminata fino alle sette cascate",
+        "Relax in riva al fiume",
       ],
     },
     essaouira: {
       name: "Essaouira",
-      shortDescription: "Giornata costiera con soste alle cooperative dell'olio d'argan, tempo libero nella medina e sulle mura, e cena di pesce sul mare.",
+      shortDescription:
+        "Un giorno sulla costa atlantica: cooperativa dell'olio d'argan, tempo libero nella medina e sui bastioni di Essaouira, e pesce fresco in riva al mare.",
       description:
-        "Dirigiti verso la costa atlantica per passare una giornata nella bella cittadina fortificata di Essaouira. Fai una sosta nelle cooperative dell'olio d'argan per vedere come viene prodotto il famoso olio marocchino, goditi del tempo libero per esplorare la medina patrimonio UNESCO e le fortificazioni storiche, e cena con pesce fresco sul mare.",
+        "Raggiungi la costa atlantica per una giornata nella graziosa città fortificata di Essaouira. Lungo la strada, fermati nelle cooperative dell'olio d'argan per vedere come nasce il famoso olio marocchino; poi esplora liberamente la medina, patrimonio UNESCO, e i bastioni storici, e gusta pesce fresco in riva al mare.",
       inclusions: "Trasporto",
-      pickUpTime: "8:00 AM",
+      pickUpTime: "8:00",
       duration: "Giornata intera",
       highlights: [
-        "Visite alle cooperative dell'olio d'argan",
-        "Tempo libero nella medina e sulle mura UNESCO",
-        "Cena di pesce sul mare",
-        "Paesaggi costieri atlantici",
+        "Sosta nelle cooperative dell'olio d'argan",
+        "Tempo libero nella medina UNESCO e sui bastioni",
+        "Pesce fresco in riva al mare",
+        "Paesaggi della costa atlantica",
       ],
     },
     "ouarzazate-ait-ben-haddou": {
-      name: "Ouarzazate e Aït Ben Haddou",
-      shortDescription: "Percorso panoramico sul passo di Tizi n'Tichka, visita guidata della Kasbah UNESCO Aït Ben Haddou e Kasbah Taourirt o Studios cinematografici.",
+      name: "Ouarzazate e Ait Ben Haddou",
+      shortDescription:
+        "Strada panoramica sul passo Tizi n'Tichka, visita guidata della kasbah di Ait Ben Haddou (UNESCO), poi kasbah Taourirt o studi cinematografici.",
       description:
-        "Attraversa il suggestivo passo montano di Tizi n'Tichka per raggiungere la iconica Kasbah Aït Ben Haddou, patrimonio mondiale UNESCO e set di innumerevoli film. Goditi una visita guidata della fortezza antica in fango e poi visita la Kasbah Taourirt o i famosi studi cinematografici di Ouarzazate, Hollywood dell'Africa.",
+        "Supera lo spettacolare passo Tizi n'Tichka per raggiungere l'iconica kasbah di Ait Ben Haddou, patrimonio mondiale dell'UNESCO e set di tanti film. Fai una visita guidata dell'antica fortezza in terra cruda, poi scopri la storica kasbah Taourirt o i famosi studi cinematografici di Ouarzazate, la Hollywood d'Africa.",
       inclusions: "Trasporto + guida",
-      pickUpTime: "7:00 AM",
+      pickUpTime: "7:00",
       duration: "Giornata intera",
       highlights: [
-        "Percorso panoramico sul passo di Tizi n'Tichka",
-        "Visita guidata della Kasbah Aït Ben Haddou",
-        "Visita alla Kasbah Taourirt",
+        "Strada panoramica sul passo Tizi n'Tichka",
+        "Visita guidata della kasbah di Ait Ben Haddou",
+        "Visita della kasbah Taourirt",
         "Studi cinematografici di Ouarzazate",
       ],
     },
     imlil: {
-      name: "Imlil (Monti Atlas)",
-      shortDescription: "Fuggi in un villaggio berbero ai piedi del Monte Toubkal con escursione leggera o passeggiata su mulo e pranzo familiare tradizionale.",
+      name: "Imlil (Monti dell'Atlante)",
+      shortDescription:
+        "Un giorno in un villaggio berbero ai piedi del monte Toubkal: camminata facile o giro a dorso di mulo e pranzo tradizionale da una famiglia locale.",
       description:
-        "Ritirati a Imlil, un pittoresco villaggio berbero ai piedi del Monte Toubkal, la vetta più alta del Nord Africa. Goditi un'escursione leggera o una passeggiata a mulo tra i frutteti di noci e i sentieri montani, e sperimenta l'autentica ospitalità berbera con un pranzo tradizionale condiviso con una famiglia locale.",
+        "Raggiungi Imlil, un pittoresco villaggio berbero ai piedi del monte Toubkal, la vetta più alta del Nord Africa. Goditi una camminata facile o un giro a dorso di mulo tra noci e sentieri di montagna, e scopri la vera ospitalità berbera con un pranzo tradizionale a casa di una famiglia locale.",
       inclusions: "Trasporto + guida + pranzo",
-      pickUpTime: "9:00 AM",
+      pickUpTime: "9:00",
       duration: "Giornata intera",
       highlights: [
-        "Villaggio berbero ai piedi del Monte Toubkal",
-        "Escursione leggera o passeggiata a mulo",
+        "Villaggio berbero ai piedi del monte Toubkal",
+        "Camminata facile o giro a dorso di mulo",
         "Pranzo tradizionale con una famiglia locale",
-        "Panorami mozzafiato dell'Atlas",
+        "Splendidi paesaggi dell'Atlante",
       ],
     },
     "cooking-class": {
       name: "Lezione di cucina",
-      shortDescription: "Compra ingredienti freschi al mercato e prepara piatti tradizionali — tagine, couscous e tè alla menta — con una famiglia locale.",
+      shortDescription:
+        "Corso di cucina a Marrakech: compra ingredienti freschi al mercato e prepara tajine, couscous e tè alla menta a casa di una famiglia locale.",
       description:
-        "Immergiti nella cucina marocchina con una lezione pratica. Inizia al mercato locale acquistando ingredienti freschi insieme all'host, poi impara a preparare piatti tradizionali — tagine, couscous e il perfetto tè alla menta — nella casa di una famiglia locale.",
-      inclusions: "Shopping + lezione + cibo",
-      pickUpTime: "10:00 AM",
+        "Immergiti nella cucina marocchina con una lezione pratica. Si parte dal mercato locale, dove compri ingredienti freschi insieme a chi ti ospita, poi impari a preparare i piatti tradizionali (tajine, couscous e tè alla menta) a casa di una famiglia locale. Un'esperienza culturale tutta da gustare.",
+      inclusions: "Spesa al mercato + lezione + pasto",
+      pickUpTime: "10:00",
       duration: "Mezza giornata",
       highlights: [
-        "Shopping di ingredienti freschi al mercato",
-        "Preparazione pratica di tagine e couscous",
-        "Impara l'arte del tè alla menta marocchino",
-        "Cucina con una famiglia locale a casa sua",
+        "Spesa di ingredienti freschi al mercato",
+        "Preparazione di tajine e couscous",
+        "L'arte del tè alla menta marocchino",
+        "In cucina con una famiglia locale, a casa sua",
       ],
     },
     "chez-ali": {
       name: "Cena spettacolo Chez Ali",
-      shortDescription: "Serata di cucina marocchina sotto tende tradizionali con folklore, musicisti Gnawa e spettacoli equestres.",
+      shortDescription:
+        "Serata da Chez Ali, vicino a Marrakech: cena marocchina sotto grandi tende, gruppi folkloristici, musicisti gnawa e la fantasia a cavallo.",
       description:
-        "Passa una serata indimenticabile a Chez Ali, un suggestivo locale di spettacolo fuori Marrakech. Cena cucina marocchina tradizionale servita sotto grandi tende decorate, poi goditi uno spettacolo vibrante con folklore, musicisti Gnawa e la spettacolare Fantasia equestre.",
-      inclusions: "Trasporto + cena & spettacolo",
+        "Vivi una serata indimenticabile da Chez Ali, uno spettacolare locale per cene con spettacolo alle porte di Marrakech. Assapora la cucina marocchina tradizionale sotto grandi tende decorate, poi goditi uno show vivace con gruppi folkloristici, musicisti gnawa e l'emozionante fantasia a cavallo.",
+      inclusions: "Trasporto + cena e spettacolo",
       pickUpTime: "20:00",
       duration: "Serata",
       highlights: [
         "Cena marocchina sotto tende tradizionali",
-        "Spettacoli folkloristici",
-        "Musicisti Gnawa",
-        "Spettacolo equestre Fantasia",
+        "Gruppi folkloristici",
+        "Musicisti gnawa",
+        "Fantasia: spettacolo equestre",
       ],
     },
     "desert-chegaga": {
-      name: "Deserto Chegaga (3 giorni / 2 notti)",
-      shortDescription: "Attraversa Tizi n'Tichka, Agdz, valle del Draa, M'hamid e Foum Zguid con pernottamento in guesthouse e campo del deserto con musica nomade.",
+      name: "Deserto di Chegaga (3 giorni / 2 notti)",
+      shortDescription:
+        "3 giorni e 2 notti tra Tizi n'Tichka, Agdz, valle del Draa e M'hamid: notte in guesthouse, campo nel deserto e musica nomade.",
       description:
-        "Intraprendi un'avventura nel deserto di 3 giorni e 2 notti nel sud del Marocco. Attraversa il passo di Tizi n'Tichka, visita Agdz e la rigogliosa valle del Draa, raggiungi le dune di M'hamid e torna lungo la remota strada di Foum Zguid. Pernotta in una guesthouse e in un campo del deserto, con trekking in cammello e musica nomade attorno al fuoco.",
+        "Parti per un'avventura di 3 giorni e 2 notti nel sud del Marocco. Supera il passo Tizi n'Tichka, visita Agdz e la verde valle del Draa, raggiungi le dune di M'hamid e rientra lungo la remota strada di Foum Zguid. Si dorme in una confortevole guesthouse e in un campo nel deserto, con giro in cammello e musica nomade attorno al fuoco.",
       inclusions: "Trasporto + guida + cammello + hotel/campo (cena + colazione)",
-      pickUpTime: "7:00 AM",
+      pickUpTime: "7:00",
       duration: "3 giorni / 2 notti",
       highlights: [
         "Tizi n'Tichka, Agdz e valle del Draa",
         "Dune di M'hamid e strada di Foum Zguid",
-        "Guesthouse e campo del deserto",
-        "Trekking in cammello e musica nomade",
+        "Notti in guesthouse e in un campo nel deserto",
+        "Giro in cammello e musica nomade",
       ],
     },
     "desert-merzouga": {
-      name: "Deserto Merzouga (3 giorni / 2 notti)",
-      shortDescription: "Attraversa Dades Gorge, Todra Gorge e le dune Erg Chebbi con trekking in cammello e pernottamento in campo del deserto.",
+      name: "Deserto di Merzouga (3 giorni / 2 notti)",
+      shortDescription:
+        "Viaggio di 3 giorni attraverso le gole del Dades e del Todra fino alle dune di Erg Chebbi, con giro in cammello e notte in un campo nel deserto.",
       description:
-        "Viaggia attraverso alcuni dei paesaggi più spettacolari del Marocco in questo tour di 3 giorni e 2 notti. Attraversa la spettacolare Dades Gorge e la maestosa Todra Gorge, poi raggiungi le dune dorate di Erg Chebbi vicino a Merzouga. Goditi un trekking a cammello nel Sahara e passa la notte in un campo del deserto sotto le stelle.",
+        "Attraversa alcuni dei paesaggi più spettacolari del Marocco in questo viaggio di 3 giorni e 2 notti. Percorri le gole del Dades e del Todra, poi raggiungi le dune dorate di Erg Chebbi, vicino a Merzouga. Inoltrati nel Sahara in cammello e passa la notte in un campo sotto le stelle.",
       inclusions: "Trasporto + guida + cammello + hotel/campo (cena + colazione)",
-      pickUpTime: "7:00 AM",
+      pickUpTime: "7:00",
       duration: "3 giorni / 2 notti",
       highlights: [
-        "Dades Gorge e Todra Gorge",
+        "Gole del Dades e del Todra",
         "Dune dorate di Erg Chebbi",
-        "Trekking in cammello nel Sahara",
-        "Campo del deserto sotto le stelle",
+        "In cammello nel Sahara",
+        "Notte in un campo sotto le stelle",
       ],
     },
     "ultimate-11-day-moroccan-discovery": {
       name: "Da nord a sud: la scoperta definitiva del Marocco in 11 giorni",
       shortDescription:
-        "Un viaggio privato da Tangeri attraverso Chefchaouen, Fes, il Sahara e Ait Ben Haddou fino a Marrakech.",
+        "Un viaggio privato di 11 giorni da Tangeri a Marrakech attraverso Chefchaouen, Fes, le dune di Merzouga nel Sahara, il Dades e Ait Ben Haddou.",
       description:
         "Dal fascino mediterraneo di Tangeri alle dune dorate del Sahara e alle strade vivaci di Marrakech, scopri il Marocco con un ritmo ben calibrato, trasporto privato, guide locali, un'escursione in cammello e due notti nella zona di Merzouga.",
       inclusions: "Trasporto privato + autista-guida + alloggio",
@@ -1629,6 +1680,7 @@ export function getLocalizedTours(language: LanguageCode = "en"): Tour[] {
       groupPrice: translation.groupPrice ?? tour.groupPrice,
       privatePrice: translation.privatePrice ?? tour.privatePrice,
       currency: translation.currency ?? tour.currency,
+      groupPriceLabel: translation.groupPriceLabel ?? tour.groupPriceLabel,
       privatePriceLabel: translation.privatePriceLabel ?? tour.privatePriceLabel,
       pickUpTime: translation.pickUpTime ?? tour.pickUpTime,
       duration: translation.duration ?? tour.duration,

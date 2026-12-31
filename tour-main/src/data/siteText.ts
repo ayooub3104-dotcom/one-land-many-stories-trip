@@ -476,8 +476,11 @@ export const RELATED_TOURS: Record<string, string[]> = {
   imlil: ["ourika-valley", "ouzoud-waterfalls", "agafay-desert"],
   "cooking-class": ["private-local-guide-marrakech", "chez-ali", "ourika-valley"],
   "chez-ali": ["agafay-desert", "cooking-class", "palmeraie"],
-  "desert-chegaga": ["desert-merzouga", "agafay-desert", "ouarzazate-ait-ben-haddou"],
-  "desert-merzouga": ["desert-chegaga", "agafay-desert", "ouarzazate-ait-ben-haddou"],
+  "desert-chegaga": ["desert-merzouga", "fes-desert-marrakech-10-nights", "ouarzazate-ait-ben-haddou"],
+  "desert-merzouga": ["desert-chegaga", "casablanca-morocco-journey", "ouarzazate-ait-ben-haddou"],
+  "ultimate-11-day-moroccan-discovery": ["fes-desert-marrakech-10-nights", "casablanca-morocco-journey", "desert-merzouga"],
+  "fes-desert-marrakech-10-nights": ["casablanca-morocco-journey", "ultimate-11-day-moroccan-discovery", "desert-merzouga"],
+  "casablanca-morocco-journey": ["fes-desert-marrakech-10-nights", "ultimate-11-day-moroccan-discovery", "desert-merzouga"],
   "private-local-guide-marrakech": ["cooking-class", "chez-ali", "agafay-desert"],
 };
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Head } from "vite-react-ssg";
+import PageHead from "../components/PageHead";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, MessageCircle, Home, BookOpen } from "lucide-react";
 import { contactInfo } from "../data/tours";
@@ -146,10 +146,9 @@ export default function ThankYouPage() {
 
   return (
     <>
-      <Head>
+      <PageHead indexable={false}>
         <title>Thank you | One Land, Many Stories trip</title>
-        <meta name="robots" content="noindex, nofollow" />
-      </Head>
+      </PageHead>
 
       <main className="min-h-screen bg-sand-50 pt-28 pb-20" dir={dir}>
         <div className="container-px mx-auto max-w-2xl">
